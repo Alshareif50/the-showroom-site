@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Showroom Atelier</title>
+<meta name="description" content="The Showroom: a bespoke abaya commissioning prototype. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in a private Salon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Light "atelier" identity: ivory + fine gold line, replacing a dark couture
+  look the client found heavy. Every product/sketch uses one shared pen-ink
+  SVG drawer so Home, Designers, the Atelier canvas and the Salon all feel
+  like one hand drew them. Two roles (client/designer) and two languages
+  (EN/AR, RTL) share one state; screens toggle via [hidden].
+*/
+:root{
+  --bg:#FEFAF2; --surface:#FFFFFF; --surface-2:#F7F0E1; --surface-3:#F1E6CC;
+  --ink:#2B2017; --muted:#8C7E67; --line:#EDE1C6;
+  --gold:#CB9C43; --gold-ink:#8A6626; --gold-soft:#F5E8C8; --gold-bright:#E7C374;
+  --rose:#D98F85; --rose-soft:#F9E3DE;
+  --mark:#7A3344; --mark-soft:#F1DCE0;
+  --good:#4C7A5B; --good-soft:#E3EEE4;
+  --shadow:0 2px 6px rgba(43,32,23,.05), 0 16px 36px -18px rgba(43,32,23,.24);
+  --shadow-hover:0 4px 10px rgba(43,32,23,.07), 0 22px 44px -16px rgba(43,32,23,.3);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --ease:cubic-bezier(.22,.9,.3,1);
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --font-serif-ar:'Amiri','Cormorant Garamond',serif;
+  --font-body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body-ar:'IBM Plex Sans Arabic','Jost',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1611; --surface:#221C16; --surface-2:#2A2219; --surface-3:#332A1F;
+    --ink:#F2E9D7; --muted:#B7A98C; --line:#3B3123;
+    --gold:#D9B068; --gold-ink:#F0D9A0; --gold-soft:#3A2E1A;
+    --mark:#CB8C98; --mark-soft:#3B232A;
+    --good:#8FC29D; --good-soft:#223027;
+    --gold-bright:#E7C374; --rose:#CB8F89; --rose-soft:#3A2622;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.6);
+    --shadow-hover:0 4px 14px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.65);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1611; --surface:#221C16; --surface-2:#2A2219; --surface-3:#332A1F;
+  --ink:#F2E9D7; --muted:#B7A98C; --line:#3B3123;
+  --gold:#D9B068; --gold-ink:#F0D9A0; --gold-soft:#3A2E1A;
+  --mark:#CB8C98; --mark-soft:#3B232A;
+  --good:#8FC29D; --good-soft:#223027;
+  --gold-bright:#E7C374; --rose:#CB8F89; --rose-soft:#3A2622;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.6);
+  --shadow-hover:0 4px 14px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(1100px 560px at 10% -10%, color-mix(in srgb, var(--gold-bright, var(--gold)) 20%, transparent) 0%, transparent 55%),
+    radial-gradient(900px 480px at 108% 4%, color-mix(in srgb, var(--rose) 22%, transparent) 0%, transparent 52%),
+    radial-gradient(1000px 700px at 50% 120%, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--font-body); font-size:15.5px; line-height:1.6;
+  padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+}
+@media (prefers-reduced-motion:no-preference){
+  .section-enter{animation:fadeUp .45s var(--ease) both}
+}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+body[dir="rtl"]{font-family:var(--font-body-ar)}
+h1,h2,h3{font-family:var(--font-serif); font-weight:600; margin:0; text-wrap:balance}
+body[dir="rtl"] h1, body[dir="rtl"] h2, body[dir="rtl"] h3{font-family:var(--font-serif-ar)}
+p{margin:0}
+button,input,select,textarea{font-family:inherit; font-size:inherit; color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1180px; margin-inline:auto}
+[hidden]{display:none!important}
+.eyebrow{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-ink)}
+.lede{color:var(--muted); font-size:15px}
+.btn{display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 22px; border-radius:999px; font-weight:600; font-size:14px; cursor:pointer; border:1px solid transparent; transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease)}
+.btn-dark{background:linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 80%, var(--gold-ink))); color:var(--bg)}
+.btn-gold{background:linear-gradient(135deg, var(--gold-bright, var(--gold)), var(--gold)); color:#2B2017}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn:not(:disabled):hover{transform:translateY(-2px); box-shadow:var(--shadow-hover); filter:brightness(1.03)}
+.btn:not(:disabled):active{transform:translateY(0)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px; background:var(--surface)}
+.seg button{border:0; background:transparent; border-radius:999px; min-height:36px; padding:0 16px; font-size:13px; font-weight:600; cursor:pointer; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+
+/* role bar */
+.rolebar{background:var(--surface-2); border-block-end:1px solid var(--line)}
+.rolebar-in{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding-block:9px}
+.rolebar-label{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.rolebar-note{font-size:12.5px; color:var(--muted); flex:1 1 280px}
+
+/* header */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--surface)}
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-block-end:1px solid var(--line)}
+.nav-in{display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; padding-block:14px}
+.brand{background:none; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:0}
+.brand .mark{font-family:var(--font-serif); font-size:20px; font-weight:600; letter-spacing:.22em}
+.brand .sub{font-size:11px; color:var(--muted); letter-spacing:.05em}
+.nav-links{display:none; flex-wrap:wrap; gap:4px; flex:1 1 320px}
+@media (min-width:920px){.nav-links{display:flex}}
+.nav-links button{border:0; background:transparent; min-height:40px; padding:0 13px; font-size:14.5px; font-weight:500; cursor:pointer; color:var(--muted); border-radius:8px}
+.nav-links button[aria-current="page"]{color:var(--gold-ink); font-weight:600}
+.nav-links button:hover{background:var(--surface-2)}
+.lang-seg button{min-width:40px}
+
+/* sections */
+.section{padding-block:48px}
+.section-head{max-width:640px; margin-block-end:28px; display:flex; flex-direction:column; gap:10px}
+.section-head h1,.section-head h2{font-size:clamp(28px,4vw,42px); line-height:1.12}
+
+/* home hero */
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding-block:30px 10px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,5.6vw,58px); line-height:1.08}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-block-start:22px}
+.hero-art{width:100%; aspect-ratio:3/4; max-width:420px; margin-inline:auto; border-radius:28px; background:
+  radial-gradient(130% 110% at 25% -5%, var(--gold-soft), transparent 58%),
+  radial-gradient(110% 90% at 85% 105%, var(--rose-soft), transparent 55%),
+  var(--surface);
+  border:1px solid var(--line); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; padding:26px; position:relative; overflow:hidden}
+.hero-art::before{content:""; position:absolute; inset:14px; border:1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius:999px 999px 18px 18px; pointer-events:none}
+
+/* pillars */
+.pillars{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden}
+.pillar{background:var(--surface); padding:32px 28px; display:flex; flex-direction:column; gap:12px; min-height:240px; text-align:start; border:0; cursor:pointer; color:var(--ink); transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease); position:relative; z-index:0}
+.pillar:hover{transform:translateY(-4px); box-shadow:var(--shadow-hover); z-index:1; background:color-mix(in srgb, var(--surface) 92%, var(--gold-soft))}
+.pillar .n{font-family:var(--font-serif); font-size:38px; color:var(--gold)}
+.pillar h3{font-size:24px}
+.pillar .cta{margin-block-start:auto; font-size:13.5px; font-weight:600; color:var(--gold-ink)}
+
+/* how */
+.how-band{background:var(--surface-2); border-radius:var(--r-lg); padding:40px 32px}
+.how-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:26px; margin-block-start:26px}
+.how-step{border-top:2px solid var(--ink); padding-top:14px; display:flex; flex-direction:column; gap:6px}
+.how-step .n{font-family:var(--font-serif); font-size:18px; color:var(--gold-ink)}
+.how-step strong{font-size:18px; font-weight:600}
+.how-step span.t{font-size:13.5px; color:var(--muted)}
+
+/* designer grid */
+.designer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px}
+.designer-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; cursor:pointer; text-align:start; display:flex; flex-direction:column; padding:0; color:var(--ink); transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease)}
+.designer-card:hover{border-color:var(--gold); transform:translateY(-5px); box-shadow:var(--shadow-hover)}
+.designer-art{width:100%; aspect-ratio:3/4; background:linear-gradient(160deg, var(--surface-2), var(--surface-3)); position:relative; display:flex; align-items:flex-end; justify-content:center; overflow:hidden}
+.designer-no{position:absolute; top:12px; inset-inline-start:14px; font-family:var(--font-serif); font-size:15px; letter-spacing:.14em; color:var(--gold-ink)}
+.designer-body{padding:18px 20px; display:flex; flex-direction:column; gap:6px}
+.designer-body strong{font-family:var(--font-serif); font-size:22px; font-weight:600}
+.verified-tag{font-size:12px; color:var(--good); margin-block-start:4px}
+
+/* profile */
+.profile-top{display:flex; flex-wrap:wrap; gap:32px; align-items:center; padding-block:30px}
+.portrait{width:190px; aspect-ratio:3/4; flex:none; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-lg); display:flex; align-items:center; justify-content:center; padding:10px}
+.profile-text{flex:999 1 400px; min-width:0; display:flex; flex-direction:column; gap:12px}
+.profile-text h1{font-size:clamp(32px,4.6vw,52px)}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-block-start:4px}
+.badge{border:1px solid var(--gold); color:var(--gold-ink); border-radius:999px; padding:6px 13px; font-size:12.5px}
+.profile-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-block-start:8px}
+.profile-main{display:flex; flex-wrap:wrap; gap:34px; align-items:flex-start; padding-block:10px 50px}
+.profile-col{flex:999 1 520px; min-width:0; display:flex; flex-direction:column; gap:22px}
+.tabs{display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line)}
+.tab{border:0; background:transparent; min-height:44px; padding:0 16px; border-bottom:2px solid transparent; color:var(--muted); font-weight:600; font-size:14.5px; cursor:pointer}
+.tab[aria-selected="true"]{color:var(--gold-ink); border-color:var(--gold)}
+.piece-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:18px}
+.piece{display:flex; flex-direction:column; gap:6px}
+.piece-art{width:100%; aspect-ratio:3/4; background:linear-gradient(160deg, var(--surface-2), var(--surface-3)); border-radius:var(--r-md); position:relative; display:flex; align-items:flex-end; justify-content:center; transition:transform .25s var(--ease)}
+.piece:hover .piece-art{transform:translateY(-3px)}
+.piece-tag{position:absolute; top:10px; inset-inline-start:10px; background:var(--ink); color:var(--bg); font-size:10.5px; padding:4px 9px; border-radius:999px}
+.piece strong{font-size:15.5px; font-weight:600}
+.piece span{font-size:12.5px; color:var(--muted)}
+.reviews{display:flex; flex-direction:column; gap:16px}
+.review{border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:6px}
+.stars-row{display:flex; gap:2px}
+.sidebar{flex:1 1 320px; max-width:400px; min-width:260px; background:var(--surface-2); border-radius:var(--r-lg); padding:26px; display:flex; flex-direction:column; gap:14px}
+.field{display:flex; flex-direction:column; gap:6px; font-size:13.5px; font-weight:600}
+.field select,.field input,.field textarea{min-height:46px; border:1px solid var(--line); border-radius:var(--r-lg); padding:0 12px; background:var(--surface); color:var(--ink); font-weight:400; font-size:14.5px}
+.field textarea{padding:12px; min-height:88px; resize:vertical}
+
+/* atelier */
+.atelier-grid{display:flex; flex-wrap:wrap; gap:34px; align-items:flex-start; padding-block:10px 50px}
+.atelier-left{flex:1 1 360px; max-width:420px; min-width:260px; display:flex; flex-direction:column; gap:22px}
+.swatch-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.swatch-opt{min-height:46px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); color:var(--ink); font-size:14px; cursor:pointer}
+.swatch-opt[aria-pressed="true"]{border-color:var(--gold); background:var(--gold-soft); color:var(--gold-ink); font-weight:600}
+.colour-row{display:flex; flex-wrap:wrap; gap:10px}
+.colour-dot{width:40px; height:40px; border-radius:999px; border:3px solid var(--bg); cursor:pointer; box-shadow:var(--shadow); transition:transform .2s var(--ease), box-shadow .2s var(--ease)}
+.colour-dot:hover{transform:scale(1.1)}
+.colour-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--gold), var(--shadow); transform:scale(1.06)}
+.fieldset{border:0; padding:0; margin:0}
+.fieldset legend{font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--gold-ink); margin-block-end:8px; padding:0}
+.atelier-right{flex:999 1 480px; min-width:0; display:flex; flex-direction:column; gap:18px}
+.canvas-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; display:flex; flex-direction:column; gap:12px}
+.canvas-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; font-size:14px; font-weight:600}
+.canvas-box{min-height:420px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:var(--r-md); background:linear-gradient(170deg, var(--surface-2), var(--bg) 60%)}
+.gen-status{margin:0; font-size:15px; color:var(--gold-ink)}
+@media (prefers-reduced-motion:no-preference){.gen-status{animation:pulse 1.2s infinite}}
+@keyframes pulse{50%{opacity:.4}}
+.concept-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px}
+.concept{border:2px solid var(--line); background:var(--surface); border-radius:var(--r-md); padding:10px; cursor:pointer; display:flex; flex-direction:column; gap:6px; text-align:center; transition:transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease)}
+.concept:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+.concept[aria-pressed="true"]{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold)}
+.concept strong{font-size:13.5px}
+.concept span{font-size:11.5px; color:var(--muted)}
+
+/* salon */
+.salon-grid{display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; padding-block:10px 50px}
+.thread-panel{flex:999 1 500px; min-width:0; border:1px solid var(--line); background:var(--surface); border-radius:var(--r-lg); display:flex; flex-direction:column}
+.thread-head{padding:16px 22px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px}
+.thread-head strong{font-family:var(--font-serif); font-size:21px; font-weight:600}
+.msg-list{padding:20px; display:flex; flex-direction:column; gap:14px; min-height:220px}
+.msg{display:flex; flex-direction:column; gap:5px; max-width:84%}
+.msg.mine{align-self:flex-end; align-items:flex-end}
+.msg .who{font-size:11.5px; color:var(--muted); letter-spacing:.04em}
+.bubble{padding:12px 16px; border-radius:var(--r-md); font-size:14.5px; line-height:1.6; background:var(--surface-2)}
+.msg.mine .bubble{background:var(--gold-soft); color:var(--gold-ink)}
+.sketch-msg{display:flex; gap:12px; align-items:center; background:var(--surface-2); border-radius:var(--r-md); padding:10px 14px}
+.sketch-msg svg{height:90px; flex:none}
+.composer{padding:14px 20px 20px; border-top:1px solid var(--line); display:flex; gap:10px}
+.composer input{flex:1; min-height:46px; border:1px solid var(--line); border-radius:999px; padding:0 16px; background:var(--bg)}
+.history{border-top:1px solid var(--gold); display:flex; flex-direction:column}
+.history-head{padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:8px}
+.history-item{min-height:60px; width:100%; border:0; border-top:1px solid var(--line); background:transparent; color:var(--ink); text-align:start; cursor:pointer; padding:12px 22px; display:flex; align-items:center; gap:12px}
+.history-item[aria-current="true"]{background:var(--surface-2)}
+.history-item .preview{font-size:12.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.unread-dot{min-width:22px; height:22px; border-radius:999px; background:var(--mark); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; padding:0 5px}
+.salon-aside{flex:1 1 300px; max-width:380px; display:flex; flex-direction:column; gap:18px}
+.aside-card{border:1px solid var(--line); background:var(--surface); border-radius:var(--r-lg); padding:22px; display:flex; flex-direction:column; gap:10px}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px}
+.chip{min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:13px; cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.idea-item{min-height:44px; border:0; border-top:1px solid var(--line); background:transparent; width:100%; text-align:start; cursor:pointer; display:flex; align-items:center; gap:10px; padding:8px 0; color:var(--ink); font-size:14px}
+.idea-item:first-child{border-top:0}
+.progress-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.progress-list li{display:flex; align-items:center; gap:10px; font-size:14px}
+.progress-dot{width:10px; height:10px; border-radius:999px; border:1.5px solid var(--gold); flex:none}
+
+/* insights */
+.kpi-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden}
+.kpi{background:var(--surface); padding:20px; display:flex; flex-direction:column; gap:4px}
+.kpi span.l{font-size:12.5px; color:var(--muted)}
+.kpi span.v{font-family:var(--font-serif); font-size:36px; font-variant-numeric:tabular-nums}
+.kpi span.n{font-size:12px; color:var(--gold-ink)}
+.ins-row{display:flex; flex-wrap:wrap; gap:20px; align-items:stretch}
+.ins-card{flex:1 1 340px; min-width:0; border:1px solid var(--line); background:var(--surface); border-radius:var(--r-lg); padding:24px; display:flex; flex-direction:column; gap:16px}
+.bar-chart{display:flex; align-items:flex-end; gap:3%; height:220px; border-bottom:1px solid var(--line)}
+.bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; height:100%}
+.bar-col .v{font-size:13px; font-weight:600; font-variant-numeric:tabular-nums}
+.bar-col .b{width:100%; max-width:60px; border-radius:8px 8px 2px 2px}
+.bar-labels{display:flex; gap:3%}
+.bar-labels span{flex:1; text-align:center; font-size:12px; color:var(--muted)}
+.hbar{display:flex; flex-direction:column; gap:6px}
+.hbar .row{display:flex; justify-content:space-between; font-size:13.5px; gap:10px}
+.hbar .track{height:8px; background:var(--surface-2); border-radius:var(--r-lg)}
+.hbar .fill{height:100%; background:var(--gold); border-radius:var(--r-lg)}
+table.q{width:100%; border-collapse:collapse}
+table.q th,table.q td{padding:10px 12px; font-size:14px; text-align:start; border-bottom:1px solid var(--line)}
+table.q th{font-size:12.5px; color:var(--gold-ink); font-weight:700}
+table.q td:last-child,table.q th:last-child{text-align:end}
+.extra-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; border-top:1px solid var(--line); padding-top:14px}
+.extra-grid div span.v{font-family:var(--font-serif); font-size:28px; display:block}
+.extra-grid div span.l{font-size:12px; color:var(--muted)}
+.sample-pill{border:1px solid var(--gold); color:var(--gold-ink); border-radius:999px; padding:5px 12px; font-size:12px; align-self:flex-start}
+
+footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:40px}
+.foot-in{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted)}
+.disclaimer{font-size:11.5px; color:var(--muted); max-width:720px; margin-block-start:8px; line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="rolebar">
+  <div class="wrap rolebar-in">
+    <span class="rolebar-label" data-i18n="pvLabel">Prototype view</span>
+    <div class="seg" id="roleSeg" role="group">
+      <button type="button" data-role="client" data-i18n="pvClient">Client</button>
+      <button type="button" data-role="designer" data-i18n="pvDesigner">Designer</button>
+    </div>
+    <span class="rolebar-note" id="roleNote"></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav-in">
+    <button class="brand" id="goHomeBtn" type="button">
+      <span class="mark">THE SHOWROOM</span>
+      <span class="sub" data-i18n="brandSub">Riyadh · Couture abayas</span>
+    </button>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="seg lang-seg" id="langSeg" role="group">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ar">عربي</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="screen-home">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="heroEyebrow">Saudi couture, made personal</span>
+        <h1 style="margin-block-start:10px" data-i18n="heroTitle">Your abaya, drawn by her hand.</h1>
+        <p class="lede" style="margin-block-start:14px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet Saudi Arabia's finest abaya designers, watch your piece take shape in the AI Atelier, and refine every detail together in a private Salon.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-dark" data-go="designers" data-i18n="cta1">Meet the designers</button>
+          <button type="button" class="btn btn-ghost" data-go="atelier" data-i18n="cta2">Enter the AI Atelier</button>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </div>
+
+    <div class="section" style="padding-block-start:10px">
+      <div class="pillars" id="pillars"></div>
+    </div>
+
+    <div class="section" style="padding-block-start:0">
+      <div class="how-band">
+        <span class="eyebrow" data-i18n="howEyebrow">How it works</span>
+        <h2 style="margin-block-start:8px" data-i18n="howTitle">From a first idea to a finished piece.</h2>
+        <div class="how-grid" id="howGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screen-designers" hidden>
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="dlEyebrow">Verified ateliers</span>
+      <h1 data-i18n="dlTitle">The designers</h1>
+    </div>
+    <div class="designer-grid" id="designerGrid"></div>
+  </section>
+
+  <section id="screen-profile" hidden>
+    <div class="profile-top">
+      <div class="portrait" id="portraitArt"></div>
+      <div class="profile-text">
+        <span class="eyebrow" id="pfEyebrow"></span>
+        <h1 id="pfName"></h1>
+        <p class="lede" style="font-size:15.5px; max-width:60ch" id="pfBio"></p>
+        <div class="badges" id="pfBadges"></div>
+        <div class="profile-ctas">
+          <button type="button" class="btn btn-dark" id="pfCta1"></button>
+          <button type="button" class="btn btn-ghost" id="pfCta2"></button>
+        </div>
+      </div>
+    </div>
+    <div class="profile-main">
+      <div class="profile-col">
+        <div class="tabs" id="pfTabs" role="tablist"></div>
+        <div class="piece-grid" id="pfGrid"></div>
+        <div class="reviews" id="pfReviews" hidden></div>
+      </div>
+      <aside class="sidebar">
+        <h2 style="font-size:24px" data-i18n="cmTitle">Commission a piece</h2>
+        <label class="field"><span data-i18n="cmOcc">Occasion</span>
+          <select id="cmOcc"></select>
+        </label>
+        <label class="field"><span data-i18n="cmDate">Needed by</span>
+          <input type="date" id="cmDate">
+        </label>
+        <label class="field"><span data-i18n="cmIdea">Describe your idea</span>
+          <textarea id="cmIdea" data-i18n-ph="cmIdeaPh" placeholder="Colour, cut, embroidery…"></textarea>
+        </label>
+        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open the Salon</button>
+        <span class="lede" style="font-size:12.5px" id="cmNote"></span>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-atelier" hidden>
+    <div class="section-head" style="padding-block-start:32px">
+      <span class="eyebrow" id="atEyebrow"></span>
+      <h1 id="atTitle"></h1>
+      <p class="lede" style="font-size:15.5px; max-width:60ch" id="atSub"></p>
+    </div>
+    <div class="atelier-grid">
+      <div class="atelier-left">
+        <label class="field" id="atBriefLabel">
+          <textarea id="atBrief" rows="4"></textarea>
+        </label>
+        <fieldset class="fieldset"><legend data-i18n="atCut">Silhouette</legend><div class="swatch-grid" id="cutOpts"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atFabric">Fabric</legend><div class="swatch-grid" id="fabricOpts"></div></fieldset>
+        <fieldset class="fieldset"><legend id="colourLegend"></legend><div class="colour-row" id="colourOpts"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atEmb">Embroidery</legend><div class="swatch-grid" id="embOpts" style="grid-template-columns:repeat(3,1fr)"></div></fieldset>
+        <button type="button" class="btn btn-gold" id="genBtn"></button>
+        <span class="lede" style="font-size:12.5px" data-i18n="atDemo">Prototype: AI results are simulated.</span>
+      </div>
+      <div class="atelier-right">
+        <div class="canvas-card">
+          <div class="canvas-top">
+            <span id="atSummary"></span>
+            <div class="seg" id="modeSeg">
+              <button type="button" data-mode="sketch" data-i18n="atSketch">Sketch</button>
+              <button type="button" data-mode="render" data-i18n="atRender">Render</button>
+            </div>
+          </div>
+          <div class="canvas-box" id="atCanvas"></div>
+        </div>
+        <p class="gen-status" id="genStatus" role="status" hidden></p>
+        <div id="conceptsWrap" hidden>
+          <span class="eyebrow" data-i18n="atConcepts">AI concepts · tap to refine</span>
+          <div class="concept-grid" id="conceptGrid" style="margin-block-start:12px"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px">
+          <button type="button" class="btn btn-dark" id="shareClientBtn"></button>
+          <button type="button" class="btn btn-ghost" id="shareCircleBtn" hidden></button>
+          <button type="button" class="btn btn-ghost" id="atBackBtn" data-i18n="atBack">Back to profile</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-salon" hidden>
+    <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:flex-end; max-width:none">
+      <div style="max-width:620px">
+        <span class="eyebrow" id="slEyebrow"></span>
+        <h1 id="slTitle"></h1>
+        <p class="lede" style="font-size:15.5px" id="slSub"></p>
+      </div>
+      <div id="channelWrap" hidden>
+        <div class="lede" style="font-size:12.5px; margin-block-end:6px" data-i18n="slViewAs">Channel</div>
+        <div class="seg" id="channelSeg">
+          <button type="button" data-ch="clients" data-i18n="chClients">My clients</button>
+          <button type="button" data-ch="circle" data-i18n="chCircle">Designers' circle</button>
+        </div>
+      </div>
+    </div>
+    <div class="salon-grid">
+      <section class="thread-panel" aria-label="Thread">
+        <div class="thread-head">
+          <strong id="threadTitle"></strong>
+          <span class="lede" style="font-size:12.5px" id="threadSample"></span>
+        </div>
+        <div class="msg-list" id="msgList"></div>
+        <form class="composer" id="composerForm">
+          <input type="text" id="composerInput" autocomplete="off">
+          <button type="submit" class="btn btn-dark" data-i18n="slSend">Send</button>
+        </form>
+        <div class="history" id="historyWrap">
+          <div class="history-head">
+            <strong style="font-family:var(--font-serif); font-size:21px; font-weight:600" id="histTitle"></strong>
+            <span class="lede" style="font-size:12.5px" id="histNote"></span>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+      <aside class="salon-aside">
+        <div class="aside-card" id="ratingCard">
+          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="rtTitle"></strong>
+          <div class="stars-row" id="starsRow"></div>
+          <span class="lede" style="font-size:13px" id="ratingNote"></span>
+        </div>
+        <div class="aside-card">
+          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="fbTitle"></strong>
+          <span class="lede" style="font-size:13px" id="fbSub"></span>
+          <div class="chip-row" id="chipRow"></div>
+        </div>
+        <div class="aside-card">
+          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="idTitle"></strong>
+          <div id="ideaList"></div>
+        </div>
+        <ol class="aside-card progress-list" id="progressList" style="list-style:none"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-insights" hidden>
+    <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-end; max-width:none">
+      <div style="max-width:640px">
+        <span class="eyebrow" id="anEyebrow"></span>
+        <h1 id="anTitle"></h1>
+        <p class="lede" style="font-size:15.5px" id="anSub"></p>
+      </div>
+      <span class="sample-pill" id="anSample"></span>
+    </div>
+    <div class="kpi-row" id="kpiRow" style="margin-block:24px"></div>
+    <div class="ins-row" style="margin-block-end:20px">
+      <div class="ins-card">
+        <h2 style="font-size:22px" id="anSoldTitle"></h2>
+        <div class="bar-chart" id="soldChart"></div>
+        <div class="bar-labels" id="soldLabels"></div>
+      </div>
+      <div class="ins-card" style="flex:1 1 300px">
+        <h2 style="font-size:22px" id="anHoldTitle"></h2>
+        <div class="hbar" id="holdBars"></div>
+        <span class="lede" style="font-size:12.5px" id="anHoldNote"></span>
+      </div>
+    </div>
+    <div class="ins-card" style="margin-block-end:20px">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px">
+        <h2 style="font-size:22px" id="anQueueTitle"></h2>
+        <button type="button" class="btn btn-ghost" id="anQueueCta"></button>
+      </div>
+      <div style="overflow-x:auto"><table class="q" id="queueTable"></table></div>
+    </div>
+    <div class="ins-row" style="margin-block-end:20px">
+      <div class="ins-card">
+        <h2 style="font-size:22px" id="anRateTitle"></h2>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font-family:var(--font-serif); font-size:52px; color:var(--gold)">4.6</span><span class="lede" style="font-size:13px" id="anRateOf"></span></div>
+        <div class="hbar" id="ratingBars"></div>
+      </div>
+      <div class="ins-card">
+        <h2 style="font-size:22px" id="anRevTitle"></h2>
+        <div id="revList" style="display:flex; flex-direction:column; gap:12px"></div>
+        <button type="button" class="btn btn-ghost" id="anRevCta" style="align-self:flex-start; margin-block-start:auto"></button>
+      </div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-card">
+        <h2 style="font-size:22px" id="anBestTitle"></h2>
+        <div class="hbar" id="bestBars"></div>
+      </div>
+      <div class="ins-card">
+        <h2 style="font-size:22px" id="anAiTitle"></h2>
+        <div class="hbar" id="funnelBars"></div>
+        <div class="extra-grid" id="extraGrid"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span style="font-family:var(--font-serif); font-size:16px; letter-spacing:.2em" id="footBrand">THE SHOWROOM</span>
+      <span id="footLine"></span>
+    </div>
+    <p class="disclaimer" id="footDisclaimer"></p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+
+/* ---------------- dictionary ---------------- */
+var li; // 0 = en, 1 = ar
+function pick(arr){ return arr[li]; }
+
+var L = {
+  pvLabel:['Prototype view','عرض النموذج'], pvClient:['Client','العميلة'], pvDesigner:['Designer','المصممة'],
+  brandSub:['Riyadh · Couture abayas','الرياض · عبايات كوتور'],
+  heroEyebrow:['Saudi couture, made personal','كوتور سعودي يُصمَّم لك'],
+  heroTitle:['Your abaya, drawn by her hand.','عبايتك، بريشة مصممتها.'],
+  heroSub:['Meet Saudi Arabia’s finest abaya designers, watch your piece take shape in the AI Atelier, and refine every detail together in a private Salon.','تعرّفي على أرقى مصممات العبايات في السعودية، وشاهدي قطعتك تتشكّل في الأتيليه الذكي، وعدّلي كل تفصيلة مع مصممتك في صالون خاص.'],
+  cta1:['Meet the designers','تعرّفي على المصممات'], cta2:['Enter the AI Atelier','ادخلي الأتيليه الذكي'],
+  howEyebrow:['How it works','كيف تتم التجربة'], howTitle:['From a first idea to a finished piece.','من أول فكرة إلى قطعة مكتملة.'],
+  dlEyebrow:['Verified ateliers','دور أزياء موثّقة'], dlTitle:['The designers','المصممات'],
+  verified:['Verified · Accepts private commissions','موثّقة · تقبل الطلبات الخاصة'],
+  pfTabCollections:['Collections','المجموعات'], pfTabBespoke:['Bespoke work','أعمال خاصة'], pfTabReviews:['Reviews','التقييمات'],
+  cmTitle:['Commission a piece','اطلبي قطعة خاصة'], cmOcc:['Occasion','المناسبة'], cmDate:['Needed by','تحتاجينها بحلول'], cmIdea:['Describe your idea','صفي فكرتك'],
+  cmIdeaPh:['Colour, cut, embroidery…','اللون، القصّة، التطريز…'], cmSend:['Send and open the Salon','أرسلي وافتحي الصالون'],
+  atCut:['Silhouette','القصّة'], atFabric:['Fabric','القماش'], atColour:['Colour','اللون'], atEmb:['Embroidery','التطريز'],
+  atDemo:['Prototype: AI results are simulated.','نموذج أولي: نتائج الذكاء الاصطناعي هنا محاكاة.'],
+  atSketch:['Sketch','رسمة'], atRender:['Render','معاينة'],
+  atConcepts:['AI concepts · tap to refine','اقتراحات الذكاء الاصطناعي · اضغطي للتعديل'],
+  atBack:['Back to profile','رجوع للملف'],
+  slViewAs:['Channel','القناة'], chClients:['My clients','عميلاتي'], chCircle:['Designers’ circle','مجلس المصممات'],
+  slSend:['Send','إرسال'],
+  nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['The Salon','الصالون'], nInsights:['Insights','التحليلات'],
+  footLine:['© 2026 The Showroom · Riyadh, Saudi Arabia','© 2026 ذا شوروم · الرياض، المملكة العربية السعودية'],
+  footDisclaimer:['Design prototype. Designer names, pieces, chat and figures below are illustrative placeholders for The Showroom’s bespoke-commissioning concept, not live data.','نموذج تصميم أولي. أسماء المصممات والقطع والمحادثات والأرقام أدناه توضيحية لفكرة الطلبات الخاصة لدى ذا شوروم، وليست بيانات فعلية.']
+};
+
+function t(k){ return L[k] ? pick(L[k]) : k; }
+
+/* ---------------- static domain data ---------------- */
+var DESIGNERS = [
+  {id:'noor', no:'N° 01', city:['Riyadh','الرياض'], spec:['Couture embroidery','تطريز كوتور'], ink:'#7A3344', paper:'#F6E2DD', cut:3, colourIdx:2, embIdx:1,
+    bio:['Trained in Riyadh’s couture ateliers, known for fine hand embroidery and occasion pieces that take weeks to finish by hand.','تدرّبت في محترفات الكوتور بالرياض، ومعروفة بالتطريز اليدوي الدقيق وقطع المناسبات التي تُنجز يدويًا على مدى أسابيع.']},
+  {id:'sahara', no:'N° 02', city:['Jeddah','جدة'], spec:['Refined everyday cuts','قصّات يومية راقية'], ink:'#9A6A3A', paper:'#F3E7CF', cut:0, colourIdx:5, embIdx:0,
+    bio:['Based in Jeddah, she designs abayas meant to be worn often: breathable fabrics, clean cuts, nothing that needs babying.','تصمم من جدة عبايات تُلبس كثيرًا: أقمشة مريحة وقصّات نظيفة لا تحتاج عناية زائدة.']},
+  {id:'hareer', no:'N° 03', city:['Dammam','الدمام'], spec:['Bisht and occasion abayas','بشت وعبايات مناسبات'], ink:'#2A3B5C', paper:'#E7E9F1', cut:2, colourIdx:1, embIdx:1,
+    bio:['A Dammam atelier specialising in bisht-cut and occasion abayas, with a small waitlist of returning clients each Eid.','محترف في الدمام متخصص بعبايات قصة البشت والمناسبات، ولديه قائمة انتظار صغيرة من عميلات يعدن كل عيد.']}
+];
+
+var CUTS = [
+  {key:'straight', label:['Straight','مستقيمة'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-12 9c-5 4-7 9-8 16L14 182h72l-8-123c-1-7-3-12-8-16l-12-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M18 182h64'},
+  {key:'semiflare', label:['Semi-flare','نص كلوش'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-14 9c-5 4-8 9-9 16L8 182h84l-11-123c-1-7-4-12-9-16l-14-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M10 182h80'},
+  {key:'flare', label:['Flare','كلوش'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-14 9c-5 4-8 9-9 16L2 182h96l-13-123c-1-7-4-12-9-16l-14-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M4 182h92'},
+  {key:'bisht', label:['Bisht','بشت'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-14 9c-5 4-8 9-9 16L8 182h84l-11-123c-1-7-4-12-9-16l-14-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M10 182h80', cape:true}
+];
+var FABRICS = [['Crepe','كريب'],['Nida','نيدا'],['Velvet','مخمل'],['Linen blend','مزيج كتان']];
+var COLOURS = [['Black','أسود','#1C1A17'],['Navy','كحلي','#232D44'],['Burgundy','عنابي','#5E2430'],['Espresso','إسبريسو','#3E2C21'],['Olive','زيتي','#4C5234'],['Stone','حجري','#B7A787']];
+var EMBS = [['None','بدون',null],['Gold edging','حواف ذهبية','#B8903D'],['Tonal','نفس اللون','self']];
+
+var COLLECTIONS = [
+  [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1}],
+  [['Burgundy evening abaya','عباية سهرة عنابية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:2,emb:1}],
+  [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1}],
+  [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0}],
+  [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1}],
+  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nida','يومي · نيدا'],{cut:0,colour:1,emb:0}]
+];
+var BESPOKE = [
+  [['Wedding guest abaya','عباية لحضور زواج'],['Made for a client','صُممت لعميلة'],{cut:1,colour:2,emb:1}],
+  [['Graduation abaya','عباية تخرّج'],['Made for a client','صُممت لعميلة'],{cut:0,colour:0,emb:1}],
+  [['Family Eid set','طقم عيد عائلي'],['Made for a client','صُمم لعميلة'],{cut:2,colour:4,emb:0}]
+];
+var OCCASIONS = [['Wedding','زواج'],['Eid','العيد'],['Graduation','تخرّج'],['Everyday','يومي']];
+
+/* ---------------- state ---------------- */
+var S = {
+  lang:'en', role:'client', screen:'home', designer:'noor',
+  dtab:0, cut:1, fabric:0, colour:2, emb:1, mode:'sketch', gen:'idle', pickK:0, brief:null,
+  channel:'clients', thread:0, read:{},
+  draft:'', rating:0, ratingD:0, liked:{0:true}, likedD:{1:true},
+  extra:{0:[],1:[],2:[]}, extraD:[]
+};
+
+function describe(d){
+  var sep = li===1 ? '، ' : ', ';
+  var fabric = d.fabric==null ? 0 : d.fabric;
+  var embTxt = (li===1 ? 'تطريز: ' : 'embroidery: ') + EMBS[d.emb][li];
+  return [FABRICS[fabric][li], COLOURS[d.colour][li], CUTS[d.cut].label[li], embTxt].join(sep);
+}
+
+/* ---------------- sketch drawing ---------------- */
+function sketchSVG(opts){
+  opts = opts || {};
+  var cut = CUTS[opts.cut==null?S.cut:opts.cut];
+  var colourHex = COLOURS[opts.colour==null?S.colour:opts.colour][2];
+  var embIdx = opts.emb==null?S.emb:opts.emb;
+  var embHex = EMBS[embIdx][2]; if(embHex==='self') embHex = colourHex;
+  var mode = opts.mode || S.mode;
+  var isSketch = mode === 'sketch';
+  var fillOp = isSketch ? 0.12 : 1;
+  var inkW = isSketch ? 1 : 0.4;
+  var guide = isSketch ? '<path d="M50 4v180M8 46h84M8 182h84" stroke="#B7A787" stroke-width="0.4" stroke-dasharray="2 2" fill="none" opacity="0.6"/>' : '';
+  var cape = cut.cape ? '<path d="M26 48L2 128l13 4 15-58zM74 48l24 80-13 4-15-58z" fill="'+colourHex+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>' : '';
+  var emb = embIdx!==0 ? '<path d="'+cut.hem+'" stroke="'+embHex+'" stroke-width="2.4" fill="none"/><path d="M40 36c3 4 14 4 20 0M50 46v36" stroke="'+embHex+'" stroke-width="1.3" fill="none" stroke-dasharray="3 1.5"/>' : '';
+  var centerline = '<path d="M50 48v134" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.6"/>';
+  return '<svg viewBox="0 0 100 196" style="height:100%; max-height:380px; color:#2B2017" role="img" aria-hidden="true">'+guide+cape+
+    '<path d="'+cut.top+'" fill="'+colourHex+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>'+
+    centerline+emb+'</svg>';
+}
+function miniSketch(d){ return sketchSVG({cut:d.cut, colour:d.colour, emb:d.emb, mode:'sketch'}); }
+
+/* ---------------- render: shell ---------------- */
+function applyLang(){
+  li = S.lang === 'ar' ? 1 : 0;
+  document.documentElement.lang = S.lang;
+  document.body.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.querySelectorAll('#langSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===S.lang); });
+}
+
+function renderNav(){
+  var isD = S.role === 'designer';
+  var items = [['home','nHome'],['designers','nDesigners'],['atelier','nAtelier'],['salon','nSalon']];
+  if(isD) items.push(['insights','nInsights']);
+  var curNav = S.screen === 'profile' ? 'designers' : S.screen;
+  document.getElementById('navLinks').innerHTML = items.map(function(it){
+    var on = curNav === it[0];
+    return '<button type="button" data-go="'+it[0]+'" aria-current="'+(on?'page':'false')+'">'+t(it[1])+'</button>';
+  }).join('');
+  document.querySelectorAll('#navLinks [data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.go); }); });
+  document.querySelectorAll('#roleSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.role===S.role); });
+  document.getElementById('roleNote').textContent = isD
+    ? (li===1 ? 'ما تراه المصممة: كل ما تراه العميلة، مع مجلس المصممات والتحليلات.' : 'What a designer sees: everything the client sees, plus the designers’ circle and Insights.')
+    : (li===1 ? 'ما تراه العميلة: المصممات وملفاتهن والأتيليه الذكي وصالون خاص مع مصممتها.' : 'What a client sees: the designers, their profiles, the AI Atelier and a private Salon with her designer.');
+}
+
+function go(screen){
+  if(screen === 'insights' && S.role !== 'designer') screen = 'home';
+  S.screen = screen;
+  renderAll();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function playEnter(el){
+  if(!el) return;
+  el.classList.remove('section-enter');
+  void el.offsetWidth;
+  el.classList.add('section-enter');
+}
+/* ---------------- render: home ---------------- */
+function renderHome(){
+  document.getElementById('heroArt').innerHTML = sketchSVG({mode:'sketch'});
+  var isD = S.role === 'designer';
+  var pillars = [
+    ['01', ['Designer profiles','ملفات المصممات'], ['Her story, her collections, her bespoke work and verified client reviews in one place.','قصتها ومجموعاتها وأعمالها الخاصة وتقييمات عميلاتها الموثّقات في مكان واحد.'], ['Meet them','تعرّفي عليهن'], 'designers'],
+    ['02', ['AI Atelier','الأتيليه الذكي'], ['Clients sketch their idea with AI, and designers turn briefs into concepts and refine cut, fabric and embroidery.','ترسم العميلة فكرتها بالذكاء الاصطناعي، وتحوّل المصممة الطلب إلى تصاميم وتعدّل القصّة والقماش والتطريز.'], isD?['Open the atelier','افتحي الأتيليه']:['Sketch your idea','ارسمي فكرتك'], 'atelier'],
+    ['03', ['The Salon','الصالون'], ['A private channel to share ideas, feedback and ratings until the design is exactly right.','قناة خاصة لمشاركة الأفكار والملاحظات والتقييمات حتى يكتمل التصميم.'], ['Open the Salon','افتحي الصالون'], 'salon']
+  ];
+  document.getElementById('pillars').innerHTML = pillars.map(function(p){
+    return '<button type="button" class="pillar" data-go="'+p[4]+'"><span class="n">'+p[0]+'</span><h3>'+p[1][li]+'</h3><span class="lede">'+p[2][li]+'</span><span class="cta">'+p[3][li]+' '+(li===1?'←':'→')+'</span></button>';
+  }).join('');
+  document.querySelectorAll('#pillars [data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.go); }); });
+
+  var how = [
+    [['Share your brief','شاركي طلبك'],['Tell the designer the occasion, the mood and the date.','أخبري المصممة بالمناسبة والأسلوب والتاريخ.']],
+    [['She sketches with AI','ترسم بالذكاء الاصطناعي'],['Concepts arrive quickly, each refined by her own hand.','تصلك التصاميم بسرعة، وكل واحد منها بلمستها.']],
+    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your private Salon.','قيّمي وعلّقي وتبادلي الأفكار في صالونك الخاص.']],
+    [['Tailored to you','تُفصَّل على مقاسك'],['The approved design is made to your measurements.','يُنفَّذ التصميم المعتمد على مقاسك.']]
+  ];
+  document.getElementById('howGrid').innerHTML = how.map(function(h,i){
+    return '<div class="how-step"><span class="n">0'+(i+1)+'</span><strong>'+h[0][li]+'</strong><span class="t">'+h[1][li]+'</span></div>';
+  }).join('');
+  document.querySelectorAll('[data-go]').forEach(function(b){ if(!b.onclick) b.addEventListener('click', function(){ go(b.dataset.go); }); });
+}
+
+/* ---------------- render: designers list ---------------- */
+function renderDesignerList(){
+  document.getElementById('designerGrid').innerHTML = DESIGNERS.map(function(d){
+    return '<button type="button" class="designer-card" data-designer="'+d.id+'">'+
+      '<div class="designer-art" style="background:'+d.paper+'"><span class="designer-no">'+d.no+'</span>'+sketchSVG({cut:d.cut,colour:d.colourIdx,emb:d.embIdx,mode:'sketch'})+'</div>'+
+      '<div class="designer-body"><strong>'+d.no+' · '+d.city[li]+'</strong><span class="lede" style="font-size:13.5px">'+d.spec[li]+'</span><span class="verified-tag">✓ '+t('verified')+'</span></div>'+
+      '</button>';
+  }).join('');
+  document.querySelectorAll('#designerGrid [data-designer]').forEach(function(b){
+    b.addEventListener('click', function(){ S.designer = b.dataset.designer; go('profile'); });
+  });
+}
+function colourIndexForHex(hex){
+  for(var i=0;i<COLOURS.length;i++){ if(COLOURS[i][2].toLowerCase()===hex.toLowerCase()) return i; }
+  return 0;
+}
+
+/* ---------------- render: profile ---------------- */
+function currentDesigner(){ var d; DESIGNERS.forEach(function(x){ if(x.id===S.designer) d=x; }); return d || DESIGNERS[0]; }
+function renderProfile(){
+  var d = currentDesigner();
+  var isD = S.role === 'designer';
+  document.getElementById('portraitArt').innerHTML = sketchSVG({cut:d.cut, colour:d.colourIdx, emb:d.embIdx, mode:'render'});
+  document.getElementById('pfEyebrow').textContent = (li===1?'مصممة · ':'Designer · ') + d.city[li];
+  document.getElementById('pfName').textContent = d.no + ' · ' + d.spec[li];
+  document.getElementById('pfBio').textContent = d.bio[li];
+  var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة','✓ ترسم بالأتيليه الذكي'] : ['✓ Verified designer','✓ Accepts private commissions','✓ Sketches in the AI Atelier'];
+  document.getElementById('pfBadges').innerHTML = badges.map(function(b){ return '<span class="badge">'+b+'</span>'; }).join('');
+  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي صالونًا معها':'Open a Salon with her';
+  cta1.onclick = function(){ go('salon'); };
+  var cta2 = document.getElementById('pfCta2'); cta2.textContent = isD ? (li===1?'شاهدي كيف ترسم بالذكاء الاصطناعي':'See how she sketches with AI') : (li===1?'ارسمي فكرتك بالذكاء الاصطناعي':'Sketch your idea with AI');
+  cta2.onclick = function(){ go('atelier'); };
+
+  var tabLabels = [t('pfTabCollections'), t('pfTabBespoke'), t('pfTabReviews')];
+  document.getElementById('pfTabs').innerHTML = tabLabels.map(function(lab,i){
+    return '<button type="button" class="tab" role="tab" aria-selected="'+(S.dtab===i)+'" data-tab="'+i+'">'+lab+'</button>';
+  }).join('');
+  document.querySelectorAll('#pfTabs [data-tab]').forEach(function(b){ b.addEventListener('click', function(){ S.dtab = Number(b.dataset.tab); renderProfile(); }); });
+
+  var grid = document.getElementById('pfGrid'), reviews = document.getElementById('pfReviews');
+  if(S.dtab === 2){
+    grid.hidden = true; reviews.hidden = false;
+    reviews.innerHTML = [0,1].map(function(){
+      return '<div class="review"><div class="stars-row">'+starsHtml(5,'#B8903D')+'</div><strong style="font-size:14.5px">'+(li===1?'[اسم العميلة] · طلب خاص':'[Client name] · Private commission')+'</strong><span class="lede" style="font-size:14px">'+(li===1?'[نص تقييم من عميلة موثّقة]':'[Review text from a verified client]')+'</span></div>';
+    }).join('');
+  } else {
+    grid.hidden = false; reviews.hidden = true;
+    var items = S.dtab === 1 ? BESPOKE : COLLECTIONS;
+    var tag = S.dtab === 1 ? (li===1?'طلب خاص':'Bespoke') : (li===1?'مجموعة':'Collection');
+    grid.innerHTML = items.map(function(p){
+      return '<div class="piece"><div class="piece-art">'+miniSketch(p[2])+'<span class="piece-tag">'+tag+'</span></div><strong>'+p[0][li]+'</strong><span>'+p[1][li]+'</span></div>';
+    }).join('');
+  }
+
+  document.getElementById('cmOcc').innerHTML = OCCASIONS.map(function(o){ return '<option>'+o[li]+'</option>'; }).join('');
+  document.getElementById('cmNote').textContent = li===1 ? 'ترد المصممة خلال 24 ساعة برسومات وعرض سعر.' : 'She replies within 24 hours with sketches and a quote.';
+  document.getElementById('cmSend').onclick = function(){
+    var idea = document.getElementById('cmIdea').value.trim();
+    if(idea){ S.extra[0] = S.extra[0].concat([{from:S.role, text:idea}]); }
+    S.thread = 0; go('salon');
+  };
+}
+function starsHtml(n, fillColor){
+  var out=''; for(var i=0;i<n;i++){ out += '<svg width="16" height="16" viewBox="0 0 24 24" fill="'+fillColor+'" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>'; }
+  return out;
+}
+
+/* ---------------- render: atelier ---------------- */
+function renderAtelier(){
+  var isD = S.role === 'designer';
+  document.getElementById('atEyebrow').textContent = isD ? (li===1?'الأتيليه الذكي · مساحة عمل المصممة':'AI Atelier · Designer workspace') : (li===1?'الأتيليه الذكي · ارسمي فكرتك':'AI Atelier · Sketch your idea');
+  document.getElementById('atTitle').textContent = isD ? (li===1?'من الطلب إلى الرسمة في دقائق.':'From brief to sketch in minutes.') : (li===1?'من فكرتك إلى رسمة في دقائق.':'From your idea to a sketch in minutes.');
+  document.getElementById('atSub').textContent = isD ? (li===1?'تقرأ المصممة طلب العميلة، ويقترح الذكاء الاصطناعي رسومات أولية، ثم تعدّل كل خط بنفسها قبل المشاركة.':'The designer reads the client’s brief, lets AI draft concepts, then refines every line herself before sharing.') : (li===1?'صفي العباية اللي في بالك، ويقترح الذكاء الاصطناعي رسومات أولية، ثم أرسليها لمصممتك لتكمل التفاصيل.':'Describe the abaya you have in mind, let AI draft concepts, then send your favourite to your designer to perfect.');
+  document.getElementById('atBriefLabel').firstChild && 0;
+  var briefLbl = isD ? (li===1?'طلب العميلة':'Client brief') : (li===1?'فكرتك':'Your idea');
+  document.getElementById('atBriefLabel').setAttribute('data-lbl', briefLbl);
+  var briefEl = document.getElementById('atBrief');
+  var defaultBrief = li===1 ? 'عباية لزواج أختي، لون غامق، تطريز خفيف، مريحة للحركة.' : 'Abaya for my sister’s wedding: deep colour, light embroidery, easy to move in.';
+  if(S.brief==null) S.brief = defaultBrief;
+  briefEl.value = S.brief;
+  briefEl.oninput = function(){ S.brief = briefEl.value; };
+  // rebuild label text node (keep textarea)
+  var lab = document.getElementById('atBriefLabel');
+  if(!lab.querySelector('.field-caption')){
+    var cap = document.createElement('span'); cap.className='field-caption'; lab.insertBefore(cap, briefEl);
+  }
+  lab.querySelector('.field-caption').textContent = briefLbl;
+
+  document.getElementById('cutOpts').innerHTML = CUTS.map(function(c,i){ return '<button type="button" class="swatch-opt" data-pick="cut" data-i="'+i+'" aria-pressed="'+(S.cut===i)+'">'+c.label[li]+'</button>'; }).join('');
+  document.getElementById('fabricOpts').innerHTML = FABRICS.map(function(f,i){ return '<button type="button" class="swatch-opt" data-pick="fabric" data-i="'+i+'" aria-pressed="'+(S.fabric===i)+'">'+f[li]+'</button>'; }).join('');
+  document.getElementById('embOpts').innerHTML = EMBS.map(function(e,i){ return '<button type="button" class="swatch-opt" data-pick="emb" data-i="'+i+'" aria-pressed="'+(S.emb===i)+'">'+e[li]+'</button>'; }).join('');
+  document.getElementById('colourLegend').textContent = t('atColour') + ': ' + COLOURS[S.colour][li];
+  document.getElementById('colourOpts').innerHTML = COLOURS.map(function(c,i){ return '<button type="button" class="colour-dot" data-pick="colour" data-i="'+i+'" aria-pressed="'+(S.colour===i)+'" aria-label="'+c[li]+'" style="background:'+c[2]+'"></button>'; }).join('');
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click', function(){
+      S[b.dataset.pick] = Number(b.dataset.i);
+      S.pickK = 0;
+      renderAtelier();
+    });
+  });
+
+  document.getElementById('atSummary').textContent = describe({cut:S.cut,fabric:S.fabric,colour:S.colour,emb:S.emb});
+  document.querySelectorAll('#modeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode===S.mode); b.onclick=function(){ S.mode=b.dataset.mode; renderAtelier(); }; });
+  document.getElementById('atCanvas').innerHTML = sketchSVG({mode:S.mode});
+
+  var genBtn = document.getElementById('genBtn');
+  genBtn.textContent = S.gen==='running' ? (li===1?'جاري الرسم…':'Sketching…') : (S.gen==='done' ? (li===1?'ارسمي من جديد':'Regenerate concepts') : (li===1?'ارسمي التصاميم بالذكاء الاصطناعي':'Generate concepts with AI'));
+  genBtn.disabled = S.gen==='running';
+  genBtn.onclick = function(){
+    S.gen = 'running'; renderAtelier();
+    setTimeout(function(){ S.gen = 'done'; S.pickK = 0; renderAtelier(); }, 1300);
+  };
+  document.getElementById('genStatus').hidden = S.gen!=='running';
+  document.getElementById('genStatus').textContent = li===1?'نرسم ثلاثة تصاميم من الطلب…':'Sketching three concepts from the brief…';
+
+  var cw = document.getElementById('conceptsWrap'); cw.hidden = S.gen!=='done';
+  if(S.gen==='done'){
+    var variants = [
+      {cut:S.cut, colour:S.colour, emb:S.emb},
+      {cut:S.cut, colour:(S.colour+1)%6, emb:2},
+      {cut:(S.cut+1)%3, colour:S.colour, emb:1}
+    ];
+    document.getElementById('conceptGrid').innerHTML = variants.map(function(v,i){
+      return '<button type="button" class="concept" data-k="'+i+'" aria-pressed="'+(S.pickK===i)+'">'+sketchSVG({cut:v.cut,colour:v.colour,emb:v.emb,mode:'render'})+
+        '<strong>'+(li===1?'تصميم ':'Concept ')+(i+1)+'</strong><span>'+COLOURS[v.colour][li]+', '+CUTS[v.cut].label[li]+'</span></button>';
+    }).join('');
+    document.querySelectorAll('#conceptGrid [data-k]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = Number(b.dataset.k), v = variants[k];
+        S.cut=v.cut; S.colour=v.colour; S.emb=v.emb; S.pickK=0;
+        renderAtelier();
+      });
+    });
+  }
+
+  var shareClient = document.getElementById('shareClientBtn');
+  shareClient.textContent = li===1?'شاركيها مع العميلة في الصالون':'Share with client in the Salon';
+  if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في الصالون':'Send to my designer in the Salon';
+  shareClient.onclick = function(){
+    S.extra[0] = S.extra[0].concat([{from:S.role, sketch:{cut:S.cut,colour:S.colour,emb:S.emb,fabric:S.fabric}}]);
+    S.thread = 0; S.channel = 'clients';
+    go('salon');
+  };
+  var shareCircle = document.getElementById('shareCircleBtn');
+  shareCircle.hidden = !isD;
+  shareCircle.textContent = li===1?'شاركيها في مجلس المصممات':'Share with the designers’ circle';
+  shareCircle.onclick = function(){
+    S.extraD = S.extraD.concat([{from:'me', sketch:{cut:S.cut,colour:S.colour,emb:S.emb,fabric:S.fabric}}]);
+    S.channel = 'circle';
+    go('salon');
+  };
+  document.getElementById('atBackBtn').onclick = function(){ go('profile'); };
+}
+/* ---------------- render: salon ---------------- */
+var THREADS = [
+  { title:['Wedding abaya commission','طلب عباية زواج'], when:['Today','اليوم'], unread:0, seed:[
+    {from:'client', text:['I need an abaya for my sister’s wedding. Something elegant in a deep colour, with light embroidery.','أحتاج عباية لزواج أختي. شيء أنيق بلون غامق وتطريز خفيف.']},
+    {from:'designer', text:['Lovely. I’d suggest a semi-flare cut in crepe. I’m sketching three concepts for you now.','جميل. أقترح قصّة نص كلوش من الكريب. أرسم لك الآن ثلاثة تصاميم.']},
+    {from:'designer', sketch:{cut:1,colour:2,emb:1}},
+    {from:'client', text:['I love the cut. Can the embroidery be a little finer at the sleeves?','أحب القصّة. ممكن يكون التطريز أنعم شوي عند الأكمام؟']}
+  ]},
+  { title:['Eid abaya commission','طلب عباية العيد'], when:['3 days ago','قبل 3 أيام'], unread:2, seed:[
+    {from:'designer', text:['I added the ivory edging you asked for.','أضفت الحواف العاجية اللي طلبتيها.']},
+    {from:'designer', text:['Your Eid abaya is ready for its final fitting. Which day suits you?','عباية العيد جاهزة للقياس الأخير. أي يوم يناسبك؟']}
+  ]},
+  { title:['Graduation abaya','عباية التخرّج'], when:['1 week ago','قبل أسبوع'], unread:1, seed:[
+    {from:'client', text:['Thank you, it arrived and fits perfectly.','شكرًا، وصلت ومقاسها مضبوط.']},
+    {from:'designer', text:['So happy to hear it. I’d love your rating when you have a moment.','يسعدني هذا. أتمنى تقيّمين التجربة متى ما ناسبك.']}
+  ]}
+];
+var SEED_CIRCLE = [
+  {from:'d2', text:['Has anyone tried a matte silk crepe for occasion pieces? I’d love feedback before I order.','أحد جرّب كريب حرير مطفي لقطع المناسبات؟ أحتاج رأيكن قبل ما أطلب.']},
+  {from:'d3', text:['Yes. The drape is beautiful, but order early before Eid.','نعم. انسداله جميل، بس اطلبي بدري قبل العيد.']},
+  {from:'me', text:['Sharing a wedding concept I’m refining. Honest feedback on the embroidery, please.','أشارككن تصميم عباية زواج أشتغل عليه. أبغى رأيكن الصريح في التطريز.']},
+  {from:'me', sketch:{cut:1,colour:2,emb:1}},
+  {from:'d2', text:['Elegant. I’d keep the gold on the hem and cuffs only, so the cut stays the focus.','أنيقة. أخلّي الذهبي على الذيل والأكمام بس، عشان القصّة تبقى هي الأساس.']}
+];
+function threadMsgs(i){ return THREADS[i].seed.concat(S.extra[i]||[]); }
+function unreadOf(i){ return (S.read[i] || i===S.thread) ? 0 : THREADS[i].unread; }
+
+function renderSalon(){
+  var isD = S.role === 'designer';
+  var circle = isD && S.channel === 'circle';
+  document.getElementById('channelWrap').hidden = !isD;
+  document.querySelectorAll('#channelSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ch===S.channel); b.onclick=function(){ S.channel=b.dataset.ch; renderSalon(); }; });
+
+  document.getElementById('slEyebrow').textContent = circle ? (li===1?'الصالون · مجلس المصممات':'The Salon · Designers’ circle') : (li===1?'الصالون · قناة خاصة':'The Salon · Private channel');
+  document.getElementById('slTitle').textContent = circle ? (li===1?'كل مصممات المنصة في محادثة واحدة.':'Every designer on the platform, one conversation.') : (li===1?'المصممة والعميلة في محادثة واحدة.':'Designer and client, one conversation.');
+  document.getElementById('slSub').textContent = circle ? (li===1?'تبادلن الرسومات والملاحظات والتقييمات والأفكار بين المصممات. العميلات لا يرين هذه القناة.':'Trade sketches, feedback, ratings and ideas with fellow designers. Clients never see this channel.') : (li===1?'شاركن الرسومات والملاحظات والتقييمات والأفكار حتى يكتمل التصميم.':'Share sketches, feedback, ratings and ideas until the design is exactly right.');
+
+  var who = {
+    client: li===1?'العميلة':'Client', designer: li===1?'المصممة':'Designer',
+    me: li===1?'أنتِ · N° 01':'You · N° 01', d2:'N° 02', d3:'N° 03'
+  };
+  var list = circle ? SEED_CIRCLE.concat(S.extraD) : threadMsgs(S.thread);
+  document.getElementById('threadTitle').textContent = circle ? (li===1?'مجلس المصممات':'Designers’ circle') : THREADS[S.thread].title[li];
+  document.getElementById('threadSample').textContent = li===1?'محادثة تجريبية':'Sample conversation';
+
+  document.getElementById('msgList').innerHTML = list.map(function(m){
+    var mine = circle ? m.from === 'me' : m.from === S.role;
+    var label = circle ? who[m.from] : (mine ? who[S.role] : who[S.role==='client'?'designer':'client']);
+    if(m.sketch){
+      return '<div class="msg'+(mine?' mine':'')+'"><span class="who">'+label+'</span><div class="sketch-msg">'+sketchSVG({cut:m.sketch.cut,colour:m.sketch.colour,emb:m.sketch.emb,mode:'render'})+'<span>'+describe(m.sketch)+'</span></div></div>';
+    }
+    var text = Array.isArray(m.text) ? m.text[li] : m.text;
+    return '<div class="msg'+(mine?' mine':'')+'"><span class="who">'+label+'</span><div class="bubble">'+escapeHtml(text)+'</div></div>';
+  }).join('');
+
+  var form = document.getElementById('composerForm');
+  var input = document.getElementById('composerInput');
+  input.placeholder = circle ? (li===1?'تكتبين لكل المصممات':'Writing to all designers') : (li===1? (isD?'تكتبين لعميلتك':'تكتبين لمصممتك') : (isD?'Writing to your client':'Writing to your designer'));
+  form.onsubmit = function(e){
+    e.preventDefault();
+    var v = input.value.trim(); if(!v) return;
+    if(circle){ S.extraD = S.extraD.concat([{from:'me', text:v}]); }
+    else { S.extra[S.thread] = (S.extra[S.thread]||[]).concat([{from:S.role, text:v}]); }
+    input.value='';
+    renderSalon();
+  };
+
+  var historyWrap = document.getElementById('historyWrap');
+  historyWrap.hidden = circle;
+  if(!circle){
+    var totalUnread = unreadOf(0)+unreadOf(1)+unreadOf(2);
+    document.getElementById('histTitle').textContent = isD ? (li===1?'محادثات العميلات':'Client conversations') : (li===1?'المحادثات السابقة':'Previous conversations');
+    document.getElementById('histNote').textContent = totalUnread ? (li===1? totalUnread+' إشعارات جديدة' : totalUnread+' new notifications') : (li===1?'لا توجد إشعارات جديدة':'No new notifications');
+    document.getElementById('historyList').innerHTML = THREADS.map(function(th,i){
+      var all = threadMsgs(i), last = all[all.length-1], open = i===S.thread, n = unreadOf(i);
+      var preview = last.sketch ? (li===1?'تصميم مشارَك':'Shared concept') : (Array.isArray(last.text)?last.text[li]:last.text);
+      return '<button type="button" class="history-item" data-thread="'+i+'" aria-current="'+open+'"><span style="flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px"><strong style="font-size:14.5px">'+th.title[li]+'</strong><span class="preview">'+escapeHtml(preview)+'</span></span><span class="lede" style="font-size:12px; flex:none">'+(open?(li===1?'مفتوحة الآن':'Open now'):th.when[li])+'</span>'+(n>0?'<span class="unread-dot">'+n+'</span>':'')+'</button>';
+    }).join('');
+    document.querySelectorAll('#historyList [data-thread]').forEach(function(b){
+      b.addEventListener('click', function(){ S.thread = Number(b.dataset.thread); S.read[S.thread]=true; renderSalon(); });
+    });
+  }
+
+  var rKey = circle ? 'ratingD' : 'rating';
+  var rating = S[rKey];
+  document.getElementById('ratingCard').hidden = isD && !circle;
+  document.getElementById('rtTitle').textContent = circle ? (li===1?'قيّمي رسمة زميلتك':'Rate a peer’s sketch') : (li===1?'قيّمي التصميم':'Rate this concept');
+  document.getElementById('starsRow').innerHTML = [1,2,3,4,5].map(function(n){
+    return '<button type="button" data-star="'+n+'" style="border:0;background:transparent;cursor:pointer;padding:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="'+(n<=rating?'#B8903D':'none')+'" stroke="#B8903D" stroke-width="1.3"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg></button>';
+  }).join('');
+  document.querySelectorAll('#starsRow [data-star]').forEach(function(b){ b.addEventListener('click', function(){ S[rKey] = Number(b.dataset.star); renderSalon(); }); });
+  document.getElementById('ratingNote').textContent = rating
+    ? (circle ? (li===1?'تم إرسال تقييمك ('+rating+' من 5) للمجلس.':'Your rating ('+rating+' of 5) was shared with the circle.') : (li===1?'تم إرسال تقييمك ('+rating+' من 5) للمصممة.':'Your rating ('+rating+' of 5) was shared with the designer.'))
+    : (circle ? (li===1?'تقييمك يساعد زميلتك على تطوير رسمتها.':'Your rating helps a colleague refine her sketch.') : (li===1?'تقييمك يساعد المصممة في التعديل القادم.':'Your rating guides the designer’s next revision.'));
+
+  document.getElementById('fbTitle').textContent = circle ? (li===1?'ردود سريعة':'Quick replies') : (li===1?'ملاحظات سريعة':'Quick feedback');
+  document.getElementById('fbSub').textContent = li===1?'ضغطة واحدة ترسلها للمحادثة.':'One tap sends it to the conversation.';
+  var chipListD = [['Beautiful work','شغل جميل'],['Simplify the embroidery','بسّطي التطريز'],['Try a matte fabric','جرّبي قماش مطفي'],['Happy to collaborate','يسعدني نتعاون']];
+  var chipListR = [['Noted, revising now','تم، أعدّل الآن'],['Updated sketch coming today','الرسمة المعدّلة توصلك اليوم'],['Please share your measurements','أرسلي لي مقاساتك لو سمحتِ'],['Ready for your fitting','جاهزة للقياس']];
+  var chipList = [['Love it as it is','أحبها كما هي'],['Finer embroidery','تطريز أنعم'],['Try a darker shade','جرّبي درجة أغمق'],['Longer sleeves','أكمام أطول']];
+  var chips = circle ? chipListD : (isD ? chipListR : chipList);
+  document.getElementById('chipRow').innerHTML = chips.map(function(c,i){ return '<button type="button" class="chip" data-chip="'+i+'">'+c[li]+'</button>'; }).join('');
+  document.querySelectorAll('#chipRow [data-chip]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = chips[Number(b.dataset.chip)];
+      if(circle){ S.extraD = S.extraD.concat([{from:'me', text:c}]); }
+      else { S.extra[S.thread] = (S.extra[S.thread]||[]).concat([{from:S.role, text:c}]); }
+      renderSalon();
+    });
+  });
+
+  var lKey = circle ? 'likedD' : 'liked';
+  var liked = S[lKey];
+  document.getElementById('idTitle').textContent = circle ? (li===1?'أفكار مشتركة':'Shared ideas') : (li===1?'لوحة الأفكار':'Ideas board');
+  var ideaListD = [['Shared fabric sourcing before Eid','طلب أقمشة مشترك قبل العيد'],['A joint capsule collection','مجموعة كبسولة مشتركة'],['Monthly sketch review session','جلسة شهرية لمراجعة الرسومات']];
+  var ideaList = [['Pearl buttons at the cuffs','أزرار لؤلؤ عند الأكمام'],['Matching satin shayla','طرحة ساتان متناسقة'],['Hidden pocket in the lining','جيب مخفي في البطانة']];
+  var ideas = circle ? ideaListD : ideaList;
+  document.getElementById('ideaList').innerHTML = ideas.map(function(x,i){
+    var on = !!liked[i];
+    return '<button type="button" class="idea-item" data-idea="'+i+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="'+(on?'#B8903D':'none')+'" stroke="#B8903D" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'+x[li]+'</button>';
+  }).join('');
+  document.querySelectorAll('#ideaList [data-idea]').forEach(function(b){
+    b.addEventListener('click', function(){ var i=Number(b.dataset.idea); liked[i]=!liked[i]; renderSalon(); });
+  });
+
+  var stages = [['Brief received','استلام الطلب'],['AI concepts shared','مشاركة التصاميم'],['Refinement','التعديل'],['Tailoring','التفصيل'],['Delivery','التوصيل']];
+  var members = [li===1?'[اسم المصممة] · N° 01 · الرياض (أنتِ)':'[Designer name] · N° 01 · Riyadh (you)', li===1?'[اسم المصممة] · N° 02 · جدة':'[Designer name] · N° 02 · Jeddah', li===1?'[اسم المصممة] · N° 03 · الدمام':'[Designer name] · N° 03 · Dammam'];
+  document.getElementById('progressList').innerHTML = circle
+    ? members.map(function(m){ return '<li><span class="progress-dot" style="background:#B8903D"></span>'+m+'</li>'; }).join('')
+    : stages.map(function(st,i){ return '<li><span class="progress-dot" style="background:'+(i<=2?'#B8903D':'transparent')+'"></span>'+st[li]+(i===2?(li===1?' · الآن':' · now'):'')+'</li>'; }).join('');
+}
+function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+/* ---------------- render: insights ---------------- */
+function renderInsights(){
+  document.getElementById('anEyebrow').textContent = li===1?'التحليلات · لوحة المصممة':'Insights · Designer dashboard';
+  document.getElementById('anTitle').textContent = li===1?'دارك في نظرة واحدة.':'Your atelier at a glance.';
+  document.getElementById('anSub').textContent = li===1?'المبيعات والطلبات المعلّقة والتقييمات وأداء رسوماتك في مكان واحد.':'Sales, orders on hold, ratings and how your sketches perform, in one place.';
+  document.getElementById('anSample').textContent = li===1?'بيانات تجريبية للنموذج':'Sample data for the prototype';
+
+  var kpis = [
+    [['Sold this month','المباعة هذا الشهر'],'42',['+6 vs last month','+6 عن الشهر الماضي']],
+    [['On hold','معلّقة'],'7',['Need your action','تحتاج إجراءً منك']],
+    [['In tailoring','قيد التفصيل'],'12',['On schedule','حسب الجدول']],
+    [['Average rating','متوسط التقييم'],'4.6',['From 36 reviews','من 36 تقييمًا']],
+    [['New requests','طلبات جديدة'],'5',['Awaiting your reply','بانتظار ردّك']],
+    [['Revenue','الإيرادات'], li===1?'[المبلغ]':'[amount]', ['SAR, this month','ر.س هذا الشهر']]
+  ];
+  document.getElementById('kpiRow').innerHTML = kpis.map(function(k){
+    return '<div class="kpi"><span class="l">'+k[0][li]+'</span><span class="v">'+k[1]+'</span><span class="n">'+k[2][li]+'</span></div>';
+  }).join('');
+
+  var months = [['Jul','يوليو',18],['Aug','أغسطس',22],['Sep','سبتمبر',27],['Oct','أكتوبر',31],['Nov','نوفمبر',36],['Dec','ديسمبر',42]];
+  document.getElementById('anSoldTitle').textContent = li===1?'العبايات المباعة شهريًا':'Abayas sold per month';
+  document.getElementById('soldChart').innerHTML = months.map(function(m,i){
+    return '<div class="bar-col" title="'+m[li]+': '+m[2]+'"><span class="v">'+m[2]+'</span><span class="b" style="height:'+(m[2]*4.6)+'px; background:'+(i===5?'#B8903D':'#D8C197')+'"></span></div>';
+  }).join('');
+  document.getElementById('soldLabels').innerHTML = months.map(function(m){ return '<span>'+m[li]+'</span>'; }).join('');
+
+  document.getElementById('anHoldTitle').textContent = li===1?'المعلّقة حسب السبب':'On hold, by reason';
+  var holdReasons = [[['Awaiting client approval','بانتظار موافقة العميلة'],3],[['Awaiting payment','بانتظار الدفع'],2],[['Awaiting fabric','بانتظار القماش'],2]];
+  document.getElementById('holdBars').innerHTML = holdReasons.map(function(r){
+    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/3*100)+'%"></div></div></div>';
+  }).join('');
+  document.getElementById('anHoldNote').textContent = li===1?'المجموع 7 طلبات معلّقة.':'7 orders on hold in total.';
+
+  document.getElementById('anQueueTitle').textContent = li===1?'الأطول تعليقًا':'Longest on hold';
+  document.getElementById('anQueueCta').textContent = li===1?'راسلي العميلات في الصالون':'Message clients in the Salon';
+  document.getElementById('anQueueCta').onclick = function(){ go('salon'); };
+  var queue = [
+    [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], li===1?'[اسم العميلة]':'[Client name]', ['Awaiting client approval','بانتظار موافقة العميلة'], ['6 days','6 أيام']],
+    [['Eid abaya, ivory edging','عباية عيد بحواف عاجية'], li===1?'[اسم العميلة]':'[Client name]', ['Awaiting payment','بانتظار الدفع'], ['4 days','4 أيام']],
+    [['Velvet evening abaya','عباية سهرة مخمل'], li===1?'[اسم العميلة]':'[Client name]', ['Awaiting fabric','بانتظار القماش'], ['3 days','3 أيام']]
+  ];
+  document.getElementById('queueTable').innerHTML =
+    '<thead><tr><th>'+(li===1?'القطعة':'Piece')+'</th><th>'+(li===1?'العميلة':'Client')+'</th><th>'+(li===1?'السبب':'Reason')+'</th><th>'+(li===1?'مدة التعليق':'On hold for')+'</th></tr></thead>'+
+    '<tbody>'+queue.map(function(q){ return '<tr><th scope="row" style="font-weight:500">'+q[0][li]+'</th><td>'+q[1]+'</td><td>'+q[2][li]+'</td><td>'+q[3][li]+'</td></tr>'; }).join('')+'</tbody>';
+
+  document.getElementById('anRateTitle').textContent = li===1?'التقييمات':'Ratings';
+  document.getElementById('anRateOf').textContent = li===1?'المتوسط من 36 تقييمًا':'average from 36 reviews';
+  var ratingRows = [[5,26],[4,7],[3,2],[2,1],[1,0]];
+  document.getElementById('ratingBars').innerHTML = ratingRows.map(function(r){
+    var lab = r[0] + (r[0]===1 ? (li===1?' نجمة':' star') : (li===1?' نجوم':' stars'));
+    return '<div class="row-wrap"><div class="row"><span>'+lab+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/26*100)+'%"></div></div></div>';
+  }).join('');
+
+  document.getElementById('anRevTitle').textContent = li===1?'أحدث التقييمات':'Latest reviews';
+  document.getElementById('anRevCta').textContent = li===1?'كل التقييمات':'See all reviews';
+  document.getElementById('anRevCta').onclick = function(){ S.dtab=2; go('profile'); };
+  document.getElementById('revList').innerHTML = [0,1].map(function(){
+    return '<div style="border-top:1px solid var(--line); padding-top:10px"><div class="stars-row">'+starsHtml(5,'#B8903D')+'</div><strong style="font-size:14.5px">'+(li===1?'[اسم العميلة] · طلب خاص':'[Client name] · Private commission')+'</strong><div class="lede" style="font-size:13.5px">'+(li===1?'[نص تقييم من عميلة موثّقة]':'[Review text from a verified client]')+'</div></div>';
+  }).join('');
+
+  document.getElementById('anBestTitle').textContent = li===1?'الأكثر مبيعًا هذا الشهر':'Best sellers this month';
+  var best = [[COLLECTIONS[0][0],14],[COLLECTIONS[1][0],11],[COLLECTIONS[2][0],8]];
+  document.getElementById('bestBars').innerHTML = best.map(function(r){
+    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/14*100)+'%"></div></div></div>';
+  }).join('');
+
+  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي والصالون':'AI Atelier and Salon';
+  var funnel = [[['AI concepts generated','تصاميم مولّدة بالذكاء الاصطناعي'],64],[['Shared with clients','تمت مشاركتها مع العميلات'],38],[['Approved by clients','اعتمدتها العميلات'],29]];
+  document.getElementById('funnelBars').innerHTML = funnel.map(function(r){
+    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/64*100)+'%"></div></div></div>';
+  }).join('');
+  var extras = [['3h',['Average reply time','متوسط وقت الرد']],['1,240',['Profile views this month','زيارات الملف هذا الشهر']]];
+  document.getElementById('extraGrid').innerHTML = extras.map(function(k){ return '<div><span class="v">'+k[0]+'</span><span class="l">'+k[1][li]+'</span></div>'; }).join('');
+}
+
+/* small CSS helper class used by hbar rows above (row-wrap just = flex column) */
+var styleTag = document.createElement('style');
+styleTag.textContent = '.row-wrap{display:flex;flex-direction:column;gap:6px}';
+document.head.appendChild(styleTag);
+
+/* ---------------- top-level render ---------------- */
+function renderAll(){
+  applyLang();
+  renderNav();
+  ['home','designers','profile','atelier','salon','insights'].forEach(function(name){
+    var el = document.getElementById('screen-'+name);
+    var wasHidden = el.hidden;
+    el.hidden = S.screen !== name;
+    if(!el.hidden && wasHidden) playEnter(el);
+  });
+  if(S.screen==='home') renderHome();
+  else if(S.screen==='designers') renderDesignerList();
+  else if(S.screen==='profile') renderProfile();
+  else if(S.screen==='atelier') renderAtelier();
+  else if(S.screen==='salon') renderSalon();
+  else if(S.screen==='insights') renderInsights();
+
+  document.getElementById('footBrand').textContent = 'THE SHOWROOM';
+  document.getElementById('footLine').textContent = t('footLine');
+  document.getElementById('footDisclaimer').textContent = t('footDisclaimer');
+}
+
+/* ---------------- static wiring ---------------- */
+document.getElementById('goHomeBtn').addEventListener('click', function(){ go('home'); });
+document.querySelectorAll('#roleSeg button').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.role = b.dataset.role;
+    if(S.role!=='designer' && S.screen==='insights') S.screen='home';
+    renderAll();
+  });
+});
+document.querySelectorAll('#langSeg button').forEach(function(b){
+  b.addEventListener('click', function(){ S.lang = b.dataset.lang; renderAll(); });
+});
+
+renderAll();
+})();
+</script>
+</body>
+</html>
