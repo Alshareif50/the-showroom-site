@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Showroom Atelier</title>
-<meta name="description" content="The Showroom: bespoke abaya commissioning in Saudi Arabia. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in a private Salon. Apply as a designer or start your own commission.">
+<meta name="description" content="The Showroom: bespoke abaya commissioning in Saudi Arabia. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in a private Fitting Room. Apply as a designer or start your own commission.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -54,13 +54,16 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0; overflow-x:hidden; width:100%}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 body{
   background:var(--bg);
   color:var(--ink); font-family:var(--font-body); font-size:15.5px; line-height:1.6;
   padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
-  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
 }
+button,select,textarea,input:not([type="checkbox"]):not([type="radio"]){-webkit-appearance:none; appearance:none; font-family:inherit}
+select{background-image:linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position:calc(100% - 20px) calc(50% - 3px), calc(100% - 15px) calc(50% - 3px); background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-inline-end:36px}
 @media (prefers-reduced-motion:no-preference){
   .section-enter{animation:fadeUp .45s var(--ease) both}
 }
@@ -103,7 +106,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
 /* header */
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--surface)}
-header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-block-end:1px solid var(--line)}
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-block-end:1px solid var(--line)}
 .nav-in{display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; padding-block:14px}
 .brand{background:none; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:0}
 .brand .logo-img{height:38px; width:auto; display:block}
@@ -131,7 +134,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .section-head h1,.section-head h2{font-size:clamp(28px,4vw,42px); line-height:1.12}
 
 /* real-photo frames — crisp, editorial, no soft "app" rounding, a touch more contrast so photography reads as a magazine spread rather than a stock thumbnail */
-.photo{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.1) contrast(1.07)}
+.photo{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.08) contrast(1.06) sepia(.08) brightness(1.02)}
 .frame{border-radius:var(--r-photo); overflow:hidden; background:var(--surface-2); border:1px solid var(--line)}
 .frame-cap{font-size:11.5px; color:var(--muted); margin-block-start:8px}
 
@@ -188,6 +191,11 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .how-step span.t{font-size:13.5px; color:var(--muted)}
 
 /* marketplace — the primary, shoppable home-page grid */
+.market-filters{display:flex; flex-wrap:wrap; gap:8px; margin-block-end:22px}
+.market-filters button{background:transparent; border:1px solid var(--line); color:var(--muted); padding:7px 16px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; border-radius:999px; transition:all .15s ease}
+.market-filters button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+.market-filters button:hover{border-color:var(--ink); color:var(--ink)}
+.market-filters button[aria-pressed="true"]:hover{color:var(--bg)}
 .market-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:3px}
 .market-card{background:transparent; border:0; padding:0; text-align:start; cursor:pointer; color:var(--ink); display:flex; flex-direction:column}
 .market-art{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--surface-2)}
@@ -242,7 +250,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .stars-row{display:flex; gap:2px}
 .sidebar{flex:1 1 320px; max-width:400px; min-width:260px; background:var(--surface-2); border-radius:var(--r-lg); padding:26px; display:flex; flex-direction:column; gap:14px}
 .field{display:flex; flex-direction:column; gap:6px; font-size:13.5px; font-weight:600}
-.field select,.field input,.field textarea{min-height:46px; border:1px solid var(--line); border-radius:var(--r-lg); padding:0 12px; background:var(--surface); color:var(--ink); font-weight:400; font-size:14.5px}
+.field select,.field input,.field textarea{min-height:46px; border:1px solid var(--line); border-radius:var(--r-lg); padding:0 12px; background:var(--surface); color:var(--ink); font-weight:400; font-size:16px}
 .field textarea{padding:12px; min-height:88px; resize:vertical}
 
 /* atelier */
@@ -286,7 +294,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .sketch-msg{display:flex; gap:12px; align-items:center; background:var(--surface-2); border-radius:var(--r-md); padding:10px 14px}
 .sketch-msg svg{height:90px; flex:none}
 .composer{padding:14px 20px 20px; border-top:1px solid var(--line); display:flex; gap:10px}
-.composer input{flex:1; min-height:46px; border:1px solid var(--line); border-radius:999px; padding:0 16px; background:var(--bg)}
+.composer input{flex:1; min-height:46px; border:1px solid var(--line); border-radius:999px; padding:0 16px; background:var(--bg); font-size:16px}
 .history{border-top:1px solid var(--gold); display:flex; flex-direction:column}
 .history-head{padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:8px}
 .history-item{min-height:60px; width:100%; border:0; border-top:1px solid var(--line); background:transparent; color:var(--ink); text-align:start; cursor:pointer; padding:12px 22px; display:flex; align-items:center; gap:12px}
@@ -421,7 +429,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       <div class="hero-copy">
         <span class="eyebrow" data-i18n="heroEyebrow">Saudi couture, made personal</span>
         <h1 style="margin-block-start:14px" data-i18n="heroTitle">Your abaya, designed with you.</h1>
-        <p class="lede" style="margin-block-start:16px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Salon.</p>
+        <p class="lede" style="margin-block-start:16px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Fitting Room.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-gold" id="heroShopBtn" data-i18n="cta0">Shop the marketplace</button>
           <button type="button" class="btn btn-ghost" data-go="start" data-i18n="cta1">Start your commission</button>
@@ -431,9 +439,10 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
 
     <div class="section" style="padding-block-start:48px" id="marketSection">
       <div class="section-head" style="margin-block-end:18px">
-        <span class="eyebrow" data-i18n="marketEyebrow">The marketplace</span>
+        <span class="eyebrow" data-i18n="marketEyebrow">The Edit</span>
         <h2 data-i18n="marketTitle">Ready to wear, from Saudi designers.</h2>
       </div>
+      <div class="market-filters" id="marketFilters"></div>
       <div class="market-grid" id="marketGrid"></div>
       <div style="margin-block-start:20px">
         <button type="button" class="btn btn-ghost" data-go="designers" data-i18n="marketSeeAll">See all designers</button>
@@ -499,7 +508,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <label class="field"><span data-i18n="cmIdea">Describe your idea</span>
           <textarea id="cmIdea" data-i18n-ph="cmIdeaPh" placeholder="Colour, cut, embroidery…"></textarea>
         </label>
-        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open the Salon</button>
+        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open the Fitting Room</button>
         <span class="lede" style="font-size:12.5px" id="cmNote"></span>
       </aside>
     </div>
@@ -715,9 +724,7 @@ var PH = {
   emb:'1763400126795-d83e07d3449e',        // silk with gold/yellow embroidery
   hoop:'1771409046893-3121a32d977e',       // embroidery hoop, hand work
   lace:'1769006627351-719bbfb3736b',       // ivory floral lace
-  pattern:'1720982892402-5380e855320c',    // richly patterned textile
-  pearlSleeve:'kaWPhnGArTI',               // black abaya, pearl/bead sleeve embellishment detail
-  floralCuff:'MzImhIYa3-I'                 // black abaya, floral embellishment + lace cuff detail
+  pattern:'1720982892402-5380e855320c'     // richly patterned textile
 };
 
 /* ---------------- dictionary ---------------- */
@@ -730,13 +737,14 @@ var L = {
   brandSub:['Riyadh · Abayas made to order','الرياض · عبايات مفصّلة بالطلب'],
   heroEyebrow:['Saudi couture, made personal','كوتور سعودي بلمسة شخصية'],
   heroTitle:['Your abaya, designed with you.','عبايتكِ، تُصمَّم معكِ.'],
-  heroSub:['Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Salon.',
-           'تعرّفي على مصممات عبايات موثّقات في مختلف مناطق السعودية، وارسمي فكرتك معًا في الأتيليه الذكي، وشاهديها تتحوّل إلى قطعة لا تُصنع إلا لكِ — وتابعي كل خطوة في صالون خاص وهادئ.'],
-  cta0:['Shop the marketplace','تسوّقي من المتجر'],
+  heroSub:['Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Fitting Room.',
+           'تعرّفي على مصممات عبايات موثّقات في مختلف مناطق السعودية، وارسمي فكرتك معًا في الأتيليه الذكي، وشاهديها تتحوّل إلى قطعة لا تُصنع إلا لكِ — وتابعي كل خطوة في غرفة قياس خاصة وهادئة.'],
+  cta0:['Shop the edit','تسوّقي المختارات'],
   cta1:['Start your commission','ابدئي طلب قطعتك'], cta2:['Browse the designers','تصفّحي المصممات'],
-  marketEyebrow:['The marketplace','المتجر'],
+  marketEyebrow:['The Edit','المختارات'],
   marketTitle:['Ready to wear, from Saudi designers.','قطع جاهزة، من مصممات سعوديات.'],
   marketSeeAll:['See all designers','عرض كل المصممات'],
+  filAll:['All','الكل'], filEveryday:['Everyday','يومي'], filSummer:['Summer','صيفي'], filWinter:['Winter','شتوي'], filOccasion:['Occasion','مناسبات'],
   mkBy:['From','من'],
   pathEyebrow:['Two more ways in','طريقتان إضافيتان'],
   path1Title:['Commission a piece','اطلبي قطعة مصممة لكِ'],
@@ -752,7 +760,7 @@ var L = {
   verified:['Verified · Accepts private commissions','موثّقة · تقبل الطلبات الخاصة'],
   pfTabCollections:['Collections','المجموعات'], pfTabBespoke:['Bespoke work','أعمال خاصة'], pfTabReviews:['Reviews','التقييمات'],
   cmTitle:['Commission a piece','اطلبي قطعة خاصة'], cmOcc:['Occasion','المناسبة'], cmDate:['Needed by','تحتاجينها بحلول'], cmIdea:['Describe your idea','صفي فكرتك'],
-  cmIdeaPh:['Colour, cut, embroidery…','اللون، القصّة، التطريز…'], cmSend:['Send and open the Salon','أرسلي وافتحي الصالون'],
+  cmIdeaPh:['Colour, cut, embroidery…','اللون، القصّة، التطريز…'], cmSend:['Send and open the Fitting Room','أرسلي وافتحي غرفة القياس'],
   atCut:['Silhouette','القصّة'], atFabric:['Fabric','القماش'], atColour:['Colour','اللون'], atEmb:['Embroidery','التطريز'],
   atDemo:['AI concepts are a starting point — your designer refines every line by hand before it\'s shared.','التصاميم بالذكاء الاصطناعي نقطة بداية — تُنقّح مصممتك كل خط بيدها قبل مشاركتها.'],
   atSketch:['Sketch','رسمة'], atRender:['Render','معاينة'],
@@ -760,7 +768,7 @@ var L = {
   atBack:['Back to profile','رجوع للملف'],
   slViewAs:['Channel','القناة'], chClients:['My clients','عميلاتي'], chCircle:['Designers’ circle','مجلس المصممات'],
   slSend:['Send','إرسال'],
-  nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['The Salon','الصالون'], nInsights:['Insights','التحليلات'],
+  nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['Fitting Room','غرفة القياس'], nInsights:['Insights','التحليلات'],
   footStart:['Start a commission','ابدئي طلبًا'], footJoin:['Apply as a designer','قدّمي كمصممة'], footBrowse:['Browse designers','تصفّحي المصممات'],
   footLine:['© 2026 The Showroom · Riyadh, Saudi Arabia','© 2026 ذا شوروم · الرياض، المملكة العربية السعودية'],
   footDisclaimer:['Designer profiles, marketplace listings, chat and figures shown here are examples that preview the experience — commission requests and designer applications you submit are real and reach our team.',
@@ -771,7 +779,7 @@ var L = {
   /* ---- start-commission quiz (client onboarding) ---- */
   stEyebrow:['Start your commission','ابدئي طلب قطعتك'],
   stTitle:['A few questions, then we’ll match you.','بضعة أسئلة، وبعدها نرشّح لكِ مصممة.'],
-  stSub:['This takes about a minute. Nothing is sent until you choose to open a Salon with a designer.','يستغرق هذا دقيقة تقريبًا. لا يُرسل شيء إلا بعد اختيارك فتح صالون مع إحدى المصممات.'],
+  stSub:['This takes about a minute. Nothing is sent until you choose to open a Fitting Room with a designer.','يستغرق هذا دقيقة تقريبًا. لا يُرسل شيء إلا بعد اختيارك فتح غرفة قياس مع إحدى المصممات.'],
   stStepOcc:['Occasion','المناسبة'], stStepMood:['Style','الأسلوب'], stStepWhen:['Timing','التوقيت'], stStepMatch:['Your match','ترشيحكِ'],
   stQOcc:['What is the piece for?','ما المناسبة؟'],
   stQMood:['Which feels closest to you?','أيّ طابع أقرب لذوقكِ؟'],
@@ -849,11 +857,16 @@ var DESIGNERS = [
    each links through to the designer who made it, since "request this one"
    is handled on her profile rather than a separate checkout flow yet */
 var MARKET = [
-  {designer:'noor', photo:PH.pearlSleeve, price:2400, name:['Pearl-sleeve hand embroidery','تطريز يدوي بأكمام لؤلؤية']},
-  {designer:'hareer', photo:PH.floralCuff, price:1950, name:['Floral lace-cuff abaya','عباءة بأكمام دانتيل مزهّرة']},
-  {designer:'noor', photo:PH.abaya1, price:2100, name:['Floral embellished abaya','عباءة مطرزة بزخارف زهرية']},
-  {designer:'sahara', photo:PH.abaya2, price:2600, name:['Pearl occasion abaya','عباءة مناسبات باللؤلؤ']}
+  {designer:'sahara', photo:PH.silk, price:1800, cat:'summer', name:['Soft silk abaya','عباءة حرير ناعمة']},
+  {designer:'sahara', photo:PH.satin, price:1700, cat:'everyday', name:['Cream satin abaya','عباءة ساتان كريمية']},
+  {designer:'noor', photo:PH.abaya1, price:2100, cat:'occasion', name:['Floral embellished abaya','عباءة مطرزة بزخارف زهرية']},
+  {designer:'sahara', photo:PH.abaya2, price:2600, cat:'occasion', name:['Pearl occasion abaya','عباءة مناسبات باللؤلؤ']},
+  {designer:'noor', photo:PH.emb, price:2300, cat:'winter', name:['Gold embroidery abaya','عباءة بتطريز ذهبي']},
+  {designer:'noor', photo:PH.hoop, price:2400, cat:'winter', name:['Pearl-sleeve hand embroidery','تطريز يدوي بأكمام لؤلؤية']},
+  {designer:'hareer', photo:PH.lace, price:1950, cat:'summer', name:['Floral lace-cuff abaya','عباءة بأكمام دانتيل مزهّرة']},
+  {designer:'hareer', photo:PH.pattern, price:2200, cat:'winter', name:['Patterned winter abaya','عباءة شتوية منقوشة']}
 ];
+var MARKET_FILTERS = [['all','filAll'],['everyday','filEveryday'],['summer','filSummer'],['winter','filWinter'],['occasion','filOccasion']];
 
 var CUTS = [
   {key:'straight', label:['Straight','مستقيمة'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-12 9c-5 4-7 9-8 16L14 182h72l-8-123c-1-7-3-12-8-16l-12-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M18 182h64'},
@@ -883,7 +896,7 @@ var CITIES = [['Riyadh','الرياض'],['Jeddah','جدة'],['Dammam','الدم�
 
 /* ---------------- state ---------------- */
 var S = {
-  lang:'en', role:'client', screen:'home', designer:'noor',
+  lang:'en', role:'client', screen:'home', designer:'noor', marketFilter:'all',
   dtab:0, cut:1, fabric:0, colour:2, emb:1, mode:'sketch', gen:'idle', pickK:0, brief:null,
   channel:'clients', thread:0, read:{},
   draft:'', rating:0, ratingD:0, liked:{0:true}, likedD:{1:true},
@@ -947,7 +960,7 @@ function renderNav(){
   document.querySelectorAll('#roleSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.role===S.role); });
   document.getElementById('roleNote').textContent = isD
     ? (li===1 ? 'ما تراه المصممة: كل ما تراه العميلة، مع مجلس المصممات والتحليلات.' : 'What a designer sees: everything the client sees, plus the designers’ circle and Insights.')
-    : (li===1 ? 'ما تراه العميلة: المصممات وملفاتهن والأتيليه الذكي وصالون خاص مع مصممتها.' : 'What a client sees: the designers, their profiles, the AI Atelier and a private Salon with her designer.');
+    : (li===1 ? 'ما تراه العميلة: المصممات وملفاتهن والأتيليه الذكي وغرفة قياس خاصة مع مصممتها.' : 'What a client sees: the designers, their profiles, the AI Atelier and a private Fitting Room with her designer.');
   document.getElementById('joinLinkTop').onclick = function(){ go('join'); };
 }
 
@@ -973,13 +986,21 @@ var PILLAR_ICONS = {
 var ROMAN = ['I','II','III','IV'];
 
 function renderHome(){
-  document.getElementById('heroArt').innerHTML = '<img class="photo" src="'+photo(PH.abaya2,1600,1800)+'" alt="'+(li===1?'تفاصيل تطريز على عباءة سوداء':'Embroidered detail on a black abaya sleeve')+'" loading="lazy">';
+  document.getElementById('heroArt').innerHTML = '<img class="photo" src="'+photo(PH.abaya2,2000,2200)+'" alt="'+(li===1?'تفاصيل تطريز على عباءة سوداء':'Embroidered detail on a black abaya sleeve')+'" loading="lazy">';
   var isD = S.role === 'designer';
 
-  document.getElementById('marketGrid').innerHTML = MARKET.map(function(m){
+  document.getElementById('marketFilters').innerHTML = MARKET_FILTERS.map(function(f){
+    return '<button type="button" data-filter="'+f[0]+'" aria-pressed="'+(S.marketFilter===f[0])+'">'+t(f[1])+'</button>';
+  }).join('');
+  document.querySelectorAll('#marketFilters [data-filter]').forEach(function(b){
+    b.addEventListener('click', function(){ S.marketFilter = b.dataset.filter; renderHome(); });
+  });
+
+  var shown = MARKET.filter(function(m){ return S.marketFilter==='all' || m.cat===S.marketFilter; });
+  document.getElementById('marketGrid').innerHTML = shown.map(function(m){
     var d = DESIGNERS.filter(function(x){ return x.id===m.designer; })[0];
     return '<button type="button" class="market-card" data-designer="'+m.designer+'">'+
-      '<span class="market-art"><span class="market-tag">'+(d?d.no:'')+'</span><img src="'+photo(m.photo,520,690)+'" alt="" loading="lazy"></span>'+
+      '<span class="market-art"><span class="market-tag">'+(d?d.no:'')+'</span><img class="photo" src="'+photo(m.photo,800,1060)+'" alt="" loading="lazy"></span>'+
       '<span class="market-body"><span class="name">'+m.name[li]+'</span><span class="by">'+t('mkBy')+' '+(d?d.city[li]:'')+'</span><span class="price">'+m.price.toLocaleString(li===1?'ar':'en')+' '+(li===1?'ر.س':'SAR')+'</span></span>'+
       '</button>';
   }).join('');
@@ -995,11 +1016,11 @@ function renderHome(){
 
   var paths = [
     ['path1', PH.silk, 'start'],
-    ['path2', PH.hands, 'join']
+    ['path2', PH.satin, 'join']
   ];
   document.getElementById('pathGrid').innerHTML = paths.map(function(p){
     return '<button type="button" class="path-card" data-go="'+p[2]+'">'+
-      '<span class="path-art"><img class="photo" src="'+photo(p[1],640,360)+'" alt="" loading="lazy"></span>'+
+      '<span class="path-art"><img class="photo" src="'+photo(p[1],1300,1500)+'" alt="" loading="lazy"></span>'+
       '<span class="path-body"><h3>'+t(p[0]+'Title')+'</h3><span class="lede" style="font-size:14px">'+t(p[0]+'Text')+'</span><span class="cta">'+t(p[0]+'Cta')+' '+(li===1?'←':'→')+'</span></span>'+
       '</button>';
   }).join('');
@@ -1007,7 +1028,7 @@ function renderHome(){
   var pillars = [
     ['needle', ['Designer profiles','ملفات المصممات'], ['Her story, her collections, her bespoke work and verified client reviews in one place.','قصتها ومجموعاتها وأعمالها الخاصة وتقييمات عميلاتها الموثّقات في مكان واحد.'], ['Meet them','تعرّفي عليهن'], 'designers'],
     ['spark', ['AI Atelier','الأتيليه الذكي'], ['Clients sketch their idea with AI, and designers turn briefs into concepts and refine cut, fabric and embroidery.','ترسم العميلة فكرتها بالذكاء الاصطناعي، وتحوّل المصممة الطلب إلى تصاميم وتعدّل القصّة والقماش والتطريز.'], isD?['Open the atelier','افتحي الأتيليه']:['Sketch your idea','ارسمي فكرتك'], 'atelier'],
-    ['fold', ['The Salon','الصالون'], ['A private channel to share ideas, feedback and ratings until the design is exactly right.','قناة خاصة لمشاركة الأفكار والملاحظات والتقييمات حتى يكتمل التصميم.'], ['Open the Salon','افتحي الصالون'], 'salon']
+    ['fold', ['The Fitting Room','غرفة القياس'], ['A private channel to share ideas, feedback and ratings until the design is exactly right.','قناة خاصة لمشاركة الأفكار والملاحظات والتقييمات حتى يكتمل التصميم.'], ['Open the Fitting Room','افتحي غرفة القياس'], 'salon']
   ];
   document.getElementById('pillars').innerHTML = pillars.map(function(p){
     return '<button type="button" class="pillar" data-go="'+p[4]+'"><span class="icon">'+PILLAR_ICONS[p[0]]+'</span><h3>'+p[1][li]+'</h3><span class="lede">'+p[2][li]+'</span><span class="cta">'+p[3][li]+' '+(li===1?'←':'→')+'</span></button>';
@@ -1016,7 +1037,7 @@ function renderHome(){
   var how = [
     [['Share your brief','شاركي طلبك'],['Tell the designer the occasion, the mood and the date.','أخبري المصممة بالمناسبة والأسلوب والتاريخ.']],
     [['She sketches with AI','ترسم بالذكاء الاصطناعي'],['Concepts arrive quickly, each refined by her own hand.','تصلك التصاميم بسرعة، وكل واحد منها بلمستها.']],
-    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your private Salon.','قيّمي وعلّقي وتبادلي الأفكار في صالونك الخاص.']],
+    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your private Fitting Room.','قيّمي وعلّقي وتبادلي الأفكار في غرفة قياسك الخاصة.']],
     [['Tailored to you','تُفصَّل على مقاسك'],['The approved design is made to your measurements.','يُنفَّذ التصميم المعتمد على مقاسك.']]
   ];
   document.getElementById('howGrid').innerHTML = how.map(function(h,i){
@@ -1030,7 +1051,7 @@ function renderHome(){
 function renderDesignerList(){
   document.getElementById('designerGrid').innerHTML = DESIGNERS.map(function(d){
     return '<button type="button" class="designer-card" data-designer="'+d.id+'">'+
-      '<div class="designer-art"><span class="designer-no">'+d.no+'</span><img class="photo" src="'+photo(d.photo,640,760)+'" alt="" loading="lazy"></div>'+
+      '<div class="designer-art"><span class="designer-no">'+d.no+'</span><img class="photo" src="'+photo(d.photo,900,1070)+'" alt="" loading="lazy"></div>'+
       '<div class="designer-body"><strong>'+d.no+' · '+d.city[li]+'</strong><span class="lede" style="font-size:13.5px">'+d.spec[li]+'</span><span class="verified-tag">✓ '+t('verified')+'</span></div>'+
       '</button>';
   }).join('');
@@ -1044,13 +1065,13 @@ function currentDesigner(){ var d; DESIGNERS.forEach(function(x){ if(x.id===S.de
 function renderProfile(){
   var d = currentDesigner();
   var isD = S.role === 'designer';
-  document.getElementById('portraitArt').innerHTML = '<img class="photo" src="'+photo(d.photo,420,560)+'" alt="" loading="lazy">';
+  document.getElementById('portraitArt').innerHTML = '<img class="photo" src="'+photo(d.photo,700,930)+'" alt="" loading="lazy">';
   document.getElementById('pfEyebrow').textContent = (li===1?'مصممة · ':'Designer · ') + d.city[li];
   document.getElementById('pfName').textContent = d.no + ' · ' + d.spec[li];
   document.getElementById('pfBio').textContent = d.bio[li];
   var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة','✓ ترسم بالأتيليه الذكي'] : ['✓ Verified designer','✓ Accepts private commissions','✓ Sketches in the AI Atelier'];
   document.getElementById('pfBadges').innerHTML = badges.map(function(b){ return '<span class="badge">'+b+'</span>'; }).join('');
-  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي صالونًا معها':'Open a Salon with her';
+  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي غرفة قياس معها':'Open her Fitting Room';
   cta1.onclick = function(){ go('salon'); };
   var cta2 = document.getElementById('pfCta2'); cta2.textContent = isD ? (li===1?'شاهدي كيف ترسم بالذكاء الاصطناعي':'See how she sketches with AI') : (li===1?'ارسمي فكرتك بالذكاء الاصطناعي':'Sketch your idea with AI');
   cta2.onclick = function(){ go('atelier'); };
@@ -1072,7 +1093,7 @@ function renderProfile(){
     var items = S.dtab === 1 ? BESPOKE : COLLECTIONS;
     var tag = S.dtab === 1 ? (li===1?'طلب خاص':'Bespoke') : (li===1?'مجموعة':'Collection');
     grid.innerHTML = items.map(function(p){
-      return '<div class="piece"><div class="piece-art"><span class="piece-tag">'+tag+'</span><img class="photo" src="'+photo(p[3],420,520)+'" alt="" loading="lazy"></div><strong>'+p[0][li]+'</strong><span>'+p[1][li]+'</span></div>';
+      return '<div class="piece"><div class="piece-art"><span class="piece-tag">'+tag+'</span><img class="photo" src="'+photo(p[3],600,740)+'" alt="" loading="lazy"></div><strong>'+p[0][li]+'</strong><span>'+p[1][li]+'</span></div>';
     }).join('');
   }
 
@@ -1164,8 +1185,8 @@ function renderAtelier(){
   }
 
   var shareClient = document.getElementById('shareClientBtn');
-  shareClient.textContent = li===1?'شاركيها مع العميلة في الصالون':'Share with client in the Salon';
-  if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في الصالون':'Send to my designer in the Salon';
+  shareClient.textContent = li===1?'شاركيها مع العميلة في غرفة القياس':'Share with client in the Fitting Room';
+  if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في غرفة القياس':'Send to my designer in the Fitting Room';
   shareClient.onclick = function(){
     S.extra[0] = S.extra[0].concat([{from:S.role, sketch:{cut:S.cut,colour:S.colour,emb:S.emb,fabric:S.fabric}}]);
     S.thread = 0; S.channel = 'clients';
@@ -1215,7 +1236,7 @@ function renderSalon(){
   document.getElementById('channelWrap').hidden = !isD;
   document.querySelectorAll('#channelSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ch===S.channel); b.onclick=function(){ S.channel=b.dataset.ch; renderSalon(); }; });
 
-  document.getElementById('slEyebrow').textContent = circle ? (li===1?'الصالون · مجلس المصممات':'The Salon · Designers’ circle') : (li===1?'الصالون · قناة خاصة':'The Salon · Private channel');
+  document.getElementById('slEyebrow').textContent = circle ? (li===1?'غرفة القياس · مجلس المصممات':'The Fitting Room · Designers’ circle') : (li===1?'غرفة القياس · قناة خاصة':'The Fitting Room · Private channel');
   document.getElementById('slTitle').textContent = circle ? (li===1?'كل مصممات المنصة في محادثة واحدة.':'Every designer on the platform, one conversation.') : (li===1?'المصممة والعميلة في محادثة واحدة.':'Designer and client, one conversation.');
   document.getElementById('slSub').textContent = circle ? (li===1?'تبادلن الرسومات والملاحظات والتقييمات والأفكار بين المصممات. العميلات لا يرين هذه القناة.':'Trade sketches, feedback, ratings and ideas with fellow designers. Clients never see this channel.') : (li===1?'شاركن الرسومات والملاحظات والتقييمات والأفكار حتى يكتمل التصميم.':'Share sketches, feedback, ratings and ideas until the design is exactly right.');
 
@@ -1349,7 +1370,7 @@ function renderInsights(){
   document.getElementById('anHoldNote').textContent = li===1?'المجموع 7 طلبات معلّقة.':'7 orders on hold in total.';
 
   document.getElementById('anQueueTitle').textContent = li===1?'الأطول تعليقًا':'Longest on hold';
-  document.getElementById('anQueueCta').textContent = li===1?'راسلي العميلات في الصالون':'Message clients in the Salon';
+  document.getElementById('anQueueCta').textContent = li===1?'راسلي العميلات في غرفة القياس':'Message clients in the Fitting Room';
   document.getElementById('anQueueCta').onclick = function(){ go('salon'); };
   var queue = [
     [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], li===1?'[اسم العميلة]':'[Client name]', ['Awaiting client approval','بانتظار موافقة العميلة'], ['6 days','6 أيام']],
@@ -1381,7 +1402,7 @@ function renderInsights(){
     return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/14*100)+'%"></div></div></div>';
   }).join('');
 
-  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي والصالون':'AI Atelier and Salon';
+  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي وغرفة القياس':'AI Atelier and Fitting Room';
   var funnel = [[['AI concepts generated','تصاميم مولّدة بالذكاء الاصطناعي'],64],[['Shared with clients','تمت مشاركتها مع العميلات'],38],[['Approved by clients','اعتمدتها العميلات'],29]];
   document.getElementById('funnelBars').innerHTML = funnel.map(function(r){
     return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/64*100)+'%"></div></div></div>';
@@ -1524,7 +1545,7 @@ function renderStart(){
     card.innerHTML =
       '<span class="eyebrow">'+t('stMatchTitle')+'</span>'+
       '<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center">'+
-        '<span class="frame" style="width:140px; aspect-ratio:3/4; flex:none; overflow:hidden"><img class="photo" src="'+photo(d.photo,320,420)+'" alt="" loading="lazy"></span>'+
+        '<span class="frame" style="width:140px; aspect-ratio:3/4; flex:none; overflow:hidden"><img class="photo" src="'+photo(d.photo,480,630)+'" alt="" loading="lazy"></span>'+
         '<div style="flex:999 1 240px; min-width:0; display:flex; flex-direction:column; gap:8px">'+
           '<strong style="font-family:var(--font-serif); font-size:28px">'+d.no+' · '+d.city[li]+'</strong>'+
           '<span class="lede">'+d.spec[li]+'</span>'+
