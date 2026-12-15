@@ -334,6 +334,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
 .foot-links button{border:0; background:transparent; color:var(--gold-ink); font-weight:600; cursor:pointer; padding:0}
 .disclaimer{font-size:11.5px; color:var(--muted); max-width:760px; margin-block-start:14px; line-height:1.6}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 
@@ -1294,6 +1295,48 @@ function matchDesignerFor(occIdx, moodIdx){
   if(occIdx===0 || moodIdx===2) return DESIGNERS[2];
   return DESIGNERS[occIdx % DESIGNERS.length];
 }
+
+/* ---------------- Supabase (commission requests + designer applications) ---------------- */
+var SUPABASE_URL = 'https://xxiqfkniduejirvuhvkt.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_HWVVTRa5vaYeA0FnwbRGfA_C4D6cGgs';
+var sb = null;
+try{
+  if(window.supabase && window.supabase.createClient){
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+}catch(e){ console.error('Supabase client init failed', e); }
+
+function submitCommissionRequest(){
+  if(!sb) return;
+  var d = matchDesignerFor(S.stOcc, S.stMood);
+  sb.from('commission_requests').insert({
+    occasion: OCCASIONS[S.stOcc] ? OCCASIONS[S.stOcc][0] : null,
+    mood: S.stMood,
+    needed_by: S.stDate || null,
+    budget_tier: S.stBudget,
+    idea: S.stIdea || null,
+    matched_designer: d ? d.no : null,
+    lang: li===1?'ar':'en'
+  }).then(function(res){
+    if(res && res.error) console.error('Supabase insert error (commission_requests):', res.error);
+  }).catch(function(e){ console.error('Supabase insert failed (commission_requests):', e); });
+}
+
+function submitDesignerApplication(){
+  if(!sb) return;
+  var cityName = CITIES[S.jn.city] ? CITIES[S.jn.city][0] : null;
+  sb.from('designer_applications').insert({
+    name: S.jn.name || null,
+    city: cityName,
+    years_experience: S.jn.years || null,
+    specialty: S.jn.spec || null,
+    portfolio_link: S.jn.link || null,
+    about: S.jn.about || null,
+    lang: li===1?'ar':'en'
+  }).then(function(res){
+    if(res && res.error) console.error('Supabase insert error (designer_applications):', res.error);
+  }).catch(function(e){ console.error('Supabase insert failed (designer_applications):', e); });
+}
 function renderStart(){
   document.getElementById('stEyebrow').textContent = t('stEyebrow');
   document.getElementById('stTitle').textContent = t('stTitle');
@@ -1344,7 +1387,7 @@ function renderStart(){
     bIn.onchange = function(){ S.stBudget = Number(bIn.value); };
     var iIn = document.getElementById('stIdeaInput'); iIn.value = S.stIdea; iIn.oninput = function(){ S.stIdea = iIn.value; };
     document.getElementById('stBackBtn').onclick = function(){ S.stStep=1; renderStart(); };
-    document.getElementById('stNextBtn').onclick = function(){ S.stStep=3; renderStart(); };
+    document.getElementById('stNextBtn').onclick = function(){ S.stStep=3; renderStart(); submitCommissionRequest(); };
   } else {
     var d = matchDesignerFor(S.stOcc, S.stMood);
     card.innerHTML =
@@ -1461,7 +1504,7 @@ function renderJoin(){
       '</div>'+
       '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnSubmitBtn">'+t('jnSubmit')+'</button></div>';
     document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=3; renderJoin(); };
-    document.getElementById('jnSubmitBtn').onclick = function(){ S.jnDone=true; renderJoin(); };
+    document.getElementById('jnSubmitBtn').onclick = function(){ S.jnDone=true; renderJoin(); submitDesignerApplication(); };
   }
 }
 
