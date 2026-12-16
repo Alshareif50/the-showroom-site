@@ -673,9 +673,9 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
 
   <section class="section" id="screen-dlogin" hidden>
     <div class="section-head">
-      <span class="eyebrow" data-i18n="dlEyebrow2">Sign in</span>
-      <h1 data-i18n="dlTitle2">Welcome back.</h1>
-      <p class="lede" style="font-size:15.5px; max-width:60ch" data-i18n="dlSub2">Sign in to see your custom orders, your Fitting Room messages, and your designer dashboard if you have one.</p>
+      <span class="eyebrow" id="dlEyebrowText">Sign in</span>
+      <h1 id="dlHeadingText">Welcome back.</h1>
+      <p class="lede" style="font-size:15.5px; max-width:60ch" id="dlSubText">Sign in to see your custom orders, your Fitting Room messages, and your designer dashboard if you have one.</p>
     </div>
     <div class="wiz-card" style="max-width:480px">
       <div class="qs-tabs" id="qsTabs" role="tablist">
@@ -692,7 +692,6 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
 
       <div id="dlSignupPane" hidden>
-        <p class="lede" style="font-size:13.5px; margin-block-end:14px" data-i18n="qsSub">Just your name, email and a password — no questionnaire. You can start a custom order any time after.</p>
         <label class="field"><span data-i18n="qsNameL">Your name</span><input type="text" id="qsNameInput" autocomplete="name"></label>
         <label class="field"><span data-i18n="qsEmailL">Email</span><input type="email" id="qsEmailInput" autocomplete="email"></label>
         <label class="field"><span data-i18n="qsPassL">Create a password</span><input type="password" id="qsPassInput" autocomplete="new-password"></label>
@@ -2029,6 +2028,14 @@ function renderJoin(){
    Backed by real Supabase Auth (email + password). Which role a visitor lands
    on is read from auth.users.user_metadata.role, set at sign-up time. */
 function renderDlogin(){
+  var headEl = document.getElementById('dlHeadingText'), eyeEl = document.getElementById('dlEyebrowText'), subEl = document.getElementById('dlSubText');
+  if(headEl){
+    if(S.qsMode === 'signup'){
+      eyeEl.textContent = t('qsTabSignup'); headEl.textContent = t('qsTitle'); subEl.textContent = t('qsSub');
+    } else {
+      eyeEl.textContent = t('dlEyebrow2'); headEl.textContent = t('dlTitle2'); subEl.textContent = t('dlSub2');
+    }
+  }
   var email = document.getElementById('dlEmailInput'); if(email) email.value = S.dlEmail;
   if(email) email.oninput = function(){ S.dlEmail = email.value; };
   var warn = document.getElementById('dlWarn');
