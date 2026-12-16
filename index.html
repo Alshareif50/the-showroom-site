@@ -247,6 +247,31 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .qs-tabs{display:flex; gap:18px; margin-block-end:16px; border-bottom:1px solid var(--line)}
 .qs-tab{border:0; background:transparent; min-height:40px; padding:0 2px; border-bottom:2px solid transparent; color:var(--muted); font-weight:600; font-size:14px; cursor:pointer}
 .qs-tab[aria-selected="true"]{color:var(--gold-ink); border-color:var(--gold)}
+
+/* ---- buy: cart icon, piece price/cart button, cart list, checkout ---- */
+.cart-link{position:relative; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-height:0; border:0; background:transparent; color:var(--ink); cursor:pointer; padding:0}
+.cart-link svg{width:20px; height:20px}
+.cart-badge{position:absolute; top:-2px; inset-inline-end:-4px; background:var(--gold); color:#1C1A17; font-size:10px; font-weight:700; min-width:16px; height:16px; line-height:16px; text-align:center; border-radius:999px; padding:0 3px}
+.piece-price{font-size:13.5px; font-weight:600; color:var(--ink)}
+.piece-cart-btn{min-height:34px; margin-block-start:2px; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:12.5px; font-weight:600; cursor:pointer; transition:background .15s ease, border-color .15s ease}
+.piece-cart-btn:hover{border-color:var(--gold)}
+.piece-cart-btn[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#1C1A17}
+.piece-cart-btn-ghost{color:var(--muted); font-weight:500; font-style:italic}
+.cart-list{display:flex; flex-direction:column; gap:12px; margin-block-start:18px}
+.cart-row{display:flex; align-items:center; gap:14px; padding:12px; border:1px solid var(--line); border-radius:12px; flex-wrap:wrap}
+.cart-row-art{width:60px; height:76px; border-radius:8px; overflow:hidden; flex:none}
+.cart-row-art img{width:100%; height:100%; object-fit:cover}
+.cart-row-info{display:flex; flex-direction:column; gap:3px; flex:999 1 160px; min-width:0}
+.cart-row-info strong{font-size:14.5px; font-weight:600}
+.cart-row-info span{font-size:12px; color:var(--muted)}
+.cart-row-qty{display:flex; align-items:center; gap:8px; flex:none}
+.qty-btn{width:26px; height:26px; min-height:0; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font-size:14px; line-height:1; padding:0}
+.qty-val{min-width:18px; text-align:center; font-size:14px}
+.cart-row-price{flex:none; font-size:14px; min-width:76px; text-align:end; font-weight:600}
+.cart-row-remove{flex:none; width:28px; height:28px; min-height:0; border-radius:999px; border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:15px; padding:0}
+.cart-row-remove:hover{color:var(--ink)}
+.cart-summary{margin-block-start:24px; padding-block-start:18px; border-top:1px solid var(--line); max-width:420px}
+.cart-subtotal{display:flex; justify-content:space-between; font-size:17px; margin-block-end:8px}
 .reviews{display:flex; flex-direction:column; gap:16px}
 .review{border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:6px}
 .stars-row{display:flex; gap:2px}
@@ -409,6 +434,10 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     <nav class="nav-links" id="navLinks"></nav>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <div class="auth-links nav-extra">
+      <button type="button" class="cart-link" id="cartLinkTop" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 12.4A2 2 0 0 0 9.4 18h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="21" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
       <button type="button" class="join-link" id="dloginLinkTop" data-i18n="nDesignerLogin">Log in</button>
       <button type="button" class="join-link" id="joinLinkTop" data-i18n="nJoinShort">Apply as a designer</button>
     </div>
@@ -719,6 +748,57 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     </div>
   </section>
 
+  <section class="section" id="screen-cart" hidden>
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="cartEyebrow">Your cart</span>
+      <h1 data-i18n="cartTitle">Pieces you’re ready to order.</h1>
+      <p class="lede" style="font-size:14.5px; max-width:60ch" data-i18n="cartSub">Checkout isn’t live yet — place your order here and our team will contact you to confirm payment and your measurements.</p>
+    </div>
+
+    <div id="cartMainPane">
+      <p class="account-empty" id="cartEmptyMsg" data-i18n="cartEmpty" hidden>Your cart is empty — tap “Add to cart” on any ready-to-order piece.</p>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-summary" id="cartSummary" hidden>
+        <div class="cart-subtotal"><span data-i18n="cartSubtotalL">Subtotal</span><strong id="cartSubtotalVal"></strong></div>
+        <p class="lede" style="font-size:12.5px" data-i18n="cartNote">Final price, shipping and fit are confirmed when our team contacts you — nothing is charged now.</p>
+        <button type="button" class="btn btn-gold" id="cartCheckoutBtn" data-i18n="cartCheckoutCta">Place order request</button>
+      </div>
+    </div>
+
+    <div id="cartCheckoutPane" hidden>
+      <div class="wiz-card" style="max-width:520px">
+        <h2 style="font-size:20px" data-i18n="cartCheckoutTitle">Where should we send it?</h2>
+        <div class="wiz-grid2">
+          <label class="field"><span data-i18n="stNameL">Your name</span><input type="text" id="ccNameInput" autocomplete="name"></label>
+          <label class="field"><span data-i18n="stPhoneL">Phone (with country code)</span><input type="tel" id="ccPhoneInput" autocomplete="tel"></label>
+        </div>
+        <div class="wiz-grid2">
+          <label class="field"><span data-i18n="jnCityL">City</span><select id="ccCityInput"></select></label>
+          <label class="field"><span data-i18n="cartAddressL">Address</span><input type="text" id="ccAddressInput" autocomplete="street-address"></label>
+        </div>
+        <div id="ccAuthFields">
+          <div class="wiz-grid2">
+            <label class="field"><span data-i18n="qsEmailL">Email</span><input type="email" id="ccEmailInput" autocomplete="email"></label>
+            <label class="field"><span data-i18n="qsPassL">Create a password</span><input type="password" id="ccPassInput" autocomplete="new-password"></label>
+          </div>
+        </div>
+        <span class="lede" id="ccWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+        <div class="wiz-actions">
+          <button type="button" class="btn btn-ghost" id="ccBackBtn" data-i18n="stBack">Back</button>
+          <button type="button" class="btn btn-gold" id="ccPlaceBtn" data-i18n="cartCheckoutCta">Place order request</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cartDonePane" hidden>
+      <div class="wiz-card" style="max-width:520px">
+        <h2 style="font-size:20px" data-i18n="cartDoneTitle">Order received.</h2>
+        <p class="lede" style="font-size:14px" data-i18n="cartDoneSub">Thank you — our team will contact you within a business day to confirm payment, shipping and your measurements.</p>
+        <div class="wiz-actions"><span></span><button type="button" class="btn btn-ghost" id="cartDoneBackBtn" data-i18n="cartBackToShop">Browse designers</button></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -904,7 +984,31 @@ var L = {
   acLikesEmpty:['Nothing liked yet — tap the heart on any piece to save it here.','لم تُعجبكِ أي قطعة بعد — اضغطي على القلب على أي قطعة لحفظها هنا.'],
   acViewedTitle:['Recently viewed','شُوهدت مؤخرًا'],
   acViewedEmpty:['Pieces you look at will appear here.','ستظهر هنا القطع التي تتصفّحينها.'],
-  acSignInCta:['View her Fitting Room','افتحي غرفة قياسها']
+  acSignInCta:['View her Fitting Room','افتحي غرفة قياسها'],
+
+  /* ---- buying: add to cart + checkout (no payment gateway yet — a real
+     team member follows up to confirm payment and measurements) ---- */
+  pieceAddCart:['Add to cart','أضيفي للسلة'], pieceInCart:['Added ✓ — remove','أُضيفت ✓ — إزالة'],
+  pieceBespokeCta:['Love this? Start a similar order','أعجبتكِ؟ ابدئي طلبًا مشابهًا'],
+  cartNavLabel:['Cart','السلة'],
+  cartEyebrow:['Your cart','سلتكِ'],
+  cartTitle:['Pieces you’re ready to order.','القطع التي تريدين طلبها.'],
+  cartSub:['Checkout isn’t live yet — place your order here and our team will contact you to confirm payment and your measurements.','الدفع غير متاح مباشرة بعد — أرسلي طلبك هنا وسيتواصل معكِ فريقنا لتأكيد الدفع ومقاساتكِ.'],
+  cartEmpty:['Your cart is empty — tap “Add to cart” on any ready-to-order piece.','سلتكِ فارغة — اضغطي "أضيفي للسلة" على أي قطعة جاهزة للطلب.'],
+  cartSubtotalL:['Subtotal','المجموع'],
+  cartNote:['Final price, shipping and fit are confirmed when our team contacts you — nothing is charged now.','يتم تأكيد السعر النهائي والشحن والمقاس عند تواصل فريقنا معكِ — لا يُخصم أي مبلغ الآن.'],
+  cartCheckoutCta:['Place order request','أرسلي طلب الشراء'],
+  cartCheckoutTitle:['Where should we send it?','إلى أين نرسلها؟'],
+  cartAddressL:['Address','العنوان'],
+  cartWarnFields:['Please fill in your name, phone, city and address.','يرجى تعبئة الاسم والجوال والمدينة والعنوان.'],
+  cartWarnNameEmail:['Name and email are required.','الاسم والبريد الإلكتروني مطلوبان.'],
+  cartWarnPass:['Choose a password of at least 6 characters.','اختاري كلمة مرور من 6 أحرف على الأقل.'],
+  cartWarnExists:['You already have an account with this email — sign in, then come back to your cart.','لديكِ حساب بهذا البريد الإلكتروني بالفعل — سجّلي الدخول ثم عودي إلى سلتكِ.'],
+  cartWarnGeneric:['We couldn’t send your order just now — please try again shortly.','تعذّر إرسال طلبكِ الآن — حاولي بعد قليل.'],
+  cartPlacing:['Sending your order…','جارٍ إرسال طلبكِ…'],
+  cartDoneTitle:['Order received.','تم استلام طلبكِ.'],
+  cartDoneSub:['Thank you — our team will contact you within a business day to confirm payment, shipping and your measurements.','شكرًا لكِ — سيتواصل معكِ فريقنا خلال يوم عمل لتأكيد الدفع والشحن ومقاساتكِ.'],
+  cartBackToShop:['Browse designers','تصفّحي المصممات']
 };
 
 function t(k){ return L[k] ? pick(L[k]) : k; }
@@ -931,12 +1035,12 @@ var COLOURS = [['Black','أسود','#1C1A17'],['Navy','كحلي','#232D44'],['Bu
 var EMBS = [['None','بدون',null],['Gold edging','حواف ذهبية','#B8903D'],['Tonal','نفس اللون','self']];
 
 var COLLECTIONS = [
-  [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1},PH.hoop],
-  [['Burgundy evening abaya','عباية سهرة عنابية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:2,emb:1},PH.pattern],
-  [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1},PH.lace],
-  [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0},PH.satin],
-  [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1},PH.emb],
-  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nida','يومي · نيدا'],{cut:0,colour:1,emb:0},PH.silk]
+  [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1},PH.hoop,2400],
+  [['Burgundy evening abaya','عباية سهرة عنابية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:2,emb:1},PH.pattern,1950],
+  [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1},PH.lace,1700],
+  [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0},PH.satin,1250],
+  [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1},PH.emb,2100],
+  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nida','يومي · نيدا'],{cut:0,colour:1,emb:0},PH.silk,980]
 ];
 var BESPOKE = [
   [['Wedding guest abaya','عباية لحضور زواج'],['Made for a shopper','صُممت لمتسوقة'],{cut:1,colour:2,emb:1},PH.abaya1],
@@ -959,7 +1063,11 @@ var S = {
   dlEmail:'', dlError:false, dlErrorMsg:'', dlBusy:false,
   /* ---- shopper piece likes + recently-viewed, and the lightweight quick sign-up on the sign-in screen ---- */
   pieceLikes:{}, viewedPieces:[],
-  qsMode:'signin', qsName:'', qsEmail:'', qsPassword:'', qsError:false, qsErrorMsg:'', qsBusy:false
+  qsMode:'signin', qsName:'', qsEmail:'', qsPassword:'', qsError:false, qsErrorMsg:'', qsBusy:false,
+  /* ---- cart + checkout (no payment gateway yet; a real order request is
+     logged and the team follows up to arrange payment) ---- */
+  cart:{}, cartStep:'cart', cartName:'', cartPhone:'', cartCity:0, cartAddress:'', cartEmail:'', cartPassword:'',
+  cartError:false, cartErrorMsg:'', cartBusy:false
 };
 
 function describe(d){
@@ -1023,11 +1131,19 @@ function renderNav(){
     if(joinBtn){ joinBtn.textContent = t('nJoinShort'); joinBtn.onclick = function(){ go('join'); }; }
     if(dloginBtn){ dloginBtn.textContent = t('nDesignerLogin'); dloginBtn.onclick = function(){ go('dlogin'); }; }
   }
+  var cartBtn = document.getElementById('cartLinkTop');
+  if(cartBtn){
+    cartBtn.hidden = isD;
+    cartBtn.setAttribute('aria-current', S.screen==='cart' ? 'page' : 'false');
+    cartBtn.onclick = function(){ S.cartStep = 'cart'; go('cart'); };
+  }
+  updateCartBadge();
 }
 
 function go(screen){
   if(screen === 'insights' && S.role !== 'designer') screen = 'dlogin';
   if(screen === 'account' && !(S.loggedIn && S.role !== 'designer')) screen = 'dlogin';
+  if(screen === 'cart' && S.role === 'designer') screen = 'insights';
   S.screen = screen;
   renderAll();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -1123,26 +1239,8 @@ function renderProfile(){
     var listName = S.dtab === 1 ? 'bespoke' : 'collections';
     var items = S.dtab === 1 ? BESPOKE : COLLECTIONS;
     var tag = S.dtab === 1 ? (li===1?'طلب خاص':'Bespoke') : (li===1?'مجموعة':'Collection');
-    grid.innerHTML = items.map(function(p, i){
-      var key = pieceKey(d.id, listName, i);
-      var liked = isPieceLiked(key);
-      return '<div class="piece" data-piece-key="'+key+'"><div class="piece-art"><span class="piece-tag">'+tag+'</span>'+
-        '<button type="button" class="piece-like" data-like-key="'+key+'" aria-pressed="'+liked+'" aria-label="'+(li===1?'أضيفي لمفضلاتي':'Save to likes')+'">'+HEART_ICON+'</button>'+
-        '<img class="photo" src="'+photo(p[3],600,740)+'" alt="" loading="lazy"></div><strong>'+p[0][li]+'</strong><span>'+p[1][li]+'</span></div>';
-    }).join('');
-    grid.querySelectorAll('[data-piece-key]').forEach(function(card){
-      card.addEventListener('click', function(e){
-        if(e.target.closest('.piece-like')) return;
-        recordViewed(card.dataset.pieceKey);
-      });
-    });
-    grid.querySelectorAll('[data-like-key]').forEach(function(btn){
-      btn.addEventListener('click', function(e){
-        e.stopPropagation();
-        toggleLike(btn.dataset.likeKey);
-        btn.setAttribute('aria-pressed', isPieceLiked(btn.dataset.likeKey));
-      });
-    });
+    grid.innerHTML = items.map(function(_p, i){ return pieceCardHtml(pieceKey(d.id, listName, i), tag); }).join('');
+    wirePieceCards(grid);
   }
 
   document.getElementById('cmOcc').innerHTML = OCCASIONS.map(function(o){ return '<option>'+o[li]+'</option>'; }).join('');
@@ -1521,6 +1619,7 @@ function saveLocalJSON(key, val){
 }
 S.pieceLikes = loadLocalJSON('showroom_likes', {});
 S.viewedPieces = loadLocalJSON('showroom_viewed', []);
+S.cart = loadLocalJSON('showroom_cart', {});
 
 function homeDesignerFor(idx){ return DESIGNERS[idx % DESIGNERS.length]; }
 function pieceKey(ctx, list, idx){ return ctx + '|' + list + '|' + idx; }
@@ -1569,15 +1668,83 @@ function fetchRemoteLikes(){
     if(S.screen === 'account') renderAccount();
   }).catch(function(e){ console.error('Supabase likes fetch failed:', e); });
 }
+
+/* ---------------- cart (ready-to-order "Collections" pieces only — a
+   Bespoke piece was made for a specific shopper's measurements, so it
+   isn't something another shopper can simply add to cart and buy as-is).
+   No payment gateway exists yet: "placing an order" logs a real order
+   request for the team to follow up on, same as a commission request. */
+function formatSAR(n){ return 'SAR ' + (Number(n)||0).toLocaleString('en-US'); }
+function cartCount(){ var n=0; Object.keys(S.cart).forEach(function(k){ n += S.cart[k]; }); return n; }
+function cartSubtotal(){
+  var sum = 0;
+  Object.keys(S.cart).forEach(function(k){
+    var r = resolvePieceKey(k);
+    if(r && r.item[4]) sum += r.item[4] * S.cart[k];
+  });
+  return sum;
+}
+function isInCart(key){ return !!S.cart[key]; }
+function addToCart(key){
+  var r = resolvePieceKey(key);
+  if(!r || r.list !== 'collections' || !r.item[4]) return; // only priced, ready pieces are buyable right now
+  if(S.cart[key]) delete S.cart[key]; else S.cart[key] = 1;
+  saveLocalJSON('showroom_cart', S.cart);
+  updateCartBadge();
+}
+function setCartQty(key, qty){
+  if(!S.cart[key]) return;
+  S.cart[key] = Math.max(1, Math.min(9, Math.round(Number(qty)) || 1));
+  saveLocalJSON('showroom_cart', S.cart);
+  updateCartBadge();
+}
+function removeFromCart(key){
+  delete S.cart[key];
+  saveLocalJSON('showroom_cart', S.cart);
+  updateCartBadge();
+}
+function updateCartBadge(){
+  var b = document.getElementById('cartBadge');
+  if(!b) return;
+  var n = cartCount();
+  b.hidden = n === 0;
+  b.textContent = n > 9 ? '9+' : String(n);
+}
+function submitOrder(){
+  if(!sb) return Promise.resolve();
+  var items = Object.keys(S.cart).map(function(k){
+    var r = resolvePieceKey(k);
+    if(!r) return null;
+    return { piece_key:k, name:r.item[0][0], designer:r.designer.no, qty:S.cart[k], price:r.item[4] };
+  }).filter(Boolean);
+  return sb.from('orders').insert({
+    user_id: (S.authUser && S.authUser.id) || null,
+    items: items,
+    subtotal: cartSubtotal(),
+    shipping_name: S.cartName.trim() || null,
+    shipping_phone: S.cartPhone.trim() || null,
+    shipping_city: CITIES[S.cartCity] ? CITIES[S.cartCity][0] : null,
+    shipping_address: S.cartAddress.trim() || null,
+    status: 'pending_payment',
+    lang: li===1?'ar':'en'
+  }).then(function(res){
+    if(res && res.error) console.error('Supabase insert error (orders):', res.error);
+  }).catch(function(e){ console.error('Supabase insert failed (orders):', e); });
+}
 function pieceCardHtml(key, tagText){
   var resolved = resolvePieceKey(key);
   if(!resolved) return '';
   var p = resolved.item, liked = isPieceLiked(key);
+  var buyable = resolved.list === 'collections' && p[4];
+  var footHtml = buyable
+    ? '<span class="piece-price">'+formatSAR(p[4])+'</span>'+
+      '<button type="button" class="piece-cart-btn" data-cart-key="'+key+'" aria-pressed="'+isInCart(key)+'">'+(isInCart(key) ? t('pieceInCart') : t('pieceAddCart'))+'</button>'
+    : '<button type="button" class="piece-cart-btn piece-cart-btn-ghost" data-start-link>'+t('pieceBespokeCta')+'</button>';
   return '<div class="piece home-piece" data-piece-key="'+key+'" tabindex="0" role="button">'+
     '<div class="piece-art"><span class="piece-tag">'+tagText+'</span>'+
     '<button type="button" class="piece-like" data-like-key="'+key+'" aria-pressed="'+liked+'" aria-label="'+(li===1?'أضيفي لمفضلاتي':'Save to likes')+'">'+HEART_ICON+'</button>'+
     '<img class="photo" src="'+photo(p[3],600,740)+'" alt="" loading="lazy"></div>'+
-    '<strong>'+p[0][li]+'</strong><span>'+p[1][li]+' · '+resolved.designer.no+'</span></div>';
+    '<strong>'+p[0][li]+'</strong><span>'+p[1][li]+' · '+resolved.designer.no+'</span>'+footHtml+'</div>';
 }
 function wirePieceCards(containerEl){
   if(!containerEl) return;
@@ -1587,12 +1754,16 @@ function wirePieceCards(containerEl){
       var resolved = resolvePieceKey(key);
       if(!resolved) return;
       recordViewed(key);
-      S.designer = resolved.designer.id; S.dtab = resolved.list === 'bespoke' ? 1 : 0;
+      var dtabForKey = resolved.list === 'bespoke' ? 1 : 0;
+      var alreadyThere = S.screen === 'profile' && S.designer === resolved.designer.id && S.dtab === dtabForKey;
+      if(alreadyThere) return; // she's already looking at this exact grid — don't re-navigate or scroll
+      S.designer = resolved.designer.id; S.dtab = dtabForKey;
       go('profile');
     }
-    card.addEventListener('click', function(e){ if(!e.target.closest('.piece-like')) openPiece(); });
+    function isActionTarget(el){ return !!(el.closest('.piece-like') || el.closest('.piece-cart-btn')); }
+    card.addEventListener('click', function(e){ if(!isActionTarget(e.target)) openPiece(); });
     card.addEventListener('keydown', function(e){
-      if((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.piece-like')){ e.preventDefault(); openPiece(); }
+      if((e.key === 'Enter' || e.key === ' ') && !isActionTarget(e.target)){ e.preventDefault(); openPiece(); }
     });
   });
   containerEl.querySelectorAll('[data-like-key]').forEach(function(btn){
@@ -1604,6 +1775,19 @@ function wirePieceCards(containerEl){
       var acGrid = document.getElementById('acLikesGrid');
       if(acGrid) renderAccount();
     });
+  });
+  containerEl.querySelectorAll('[data-cart-key]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      addToCart(btn.dataset.cartKey);
+      var pressed = isInCart(btn.dataset.cartKey);
+      btn.setAttribute('aria-pressed', pressed);
+      btn.textContent = pressed ? t('pieceInCart') : t('pieceAddCart');
+      if(S.screen === 'cart') renderCart();
+    });
+  });
+  containerEl.querySelectorAll('[data-start-link]').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.stopPropagation(); go('start'); });
   });
 }
 function renderAccount(){
@@ -1617,6 +1801,101 @@ function renderAccount(){
   viewedGrid.innerHTML = S.viewedPieces.map(function(k){ return pieceCardHtml(k, t('homeCollTag')); }).filter(Boolean).join('');
   viewedEmpty.hidden = S.viewedPieces.length > 0;
   wirePieceCards(viewedGrid);
+}
+
+function renderCart(){
+  var mainPane = document.getElementById('cartMainPane');
+  var checkoutPane = document.getElementById('cartCheckoutPane');
+  var donePane = document.getElementById('cartDonePane');
+  mainPane.hidden = S.cartStep !== 'cart';
+  checkoutPane.hidden = S.cartStep !== 'checkout';
+  donePane.hidden = S.cartStep !== 'done';
+
+  if(S.cartStep === 'cart'){
+    var keys = Object.keys(S.cart);
+    var list = document.getElementById('cartList');
+    var emptyMsg = document.getElementById('cartEmptyMsg');
+    var summary = document.getElementById('cartSummary');
+    emptyMsg.hidden = keys.length > 0;
+    summary.hidden = keys.length === 0;
+    list.innerHTML = keys.map(function(key){
+      var r = resolvePieceKey(key);
+      if(!r || !r.item[4]) return '';
+      var p = r.item, qty = S.cart[key];
+      return '<div class="cart-row" data-cart-row="'+key+'">'+
+        '<div class="cart-row-art"><img src="'+photo(p[3],200,260)+'" alt="" loading="lazy"></div>'+
+        '<div class="cart-row-info"><strong>'+p[0][li]+'</strong><span>'+p[1][li]+' · '+r.designer.no+'</span></div>'+
+        '<div class="cart-row-qty"><button type="button" class="qty-btn" data-qty-dec aria-label="-">−</button><span class="qty-val">'+qty+'</span><button type="button" class="qty-btn" data-qty-inc aria-label="+">+</button></div>'+
+        '<strong class="cart-row-price">'+formatSAR(p[4]*qty)+'</strong>'+
+        '<button type="button" class="cart-row-remove" aria-label="'+(li===1?'إزالة':'Remove')+'">✕</button>'+
+      '</div>';
+    }).filter(Boolean).join('');
+
+    list.querySelectorAll('[data-cart-row]').forEach(function(row){
+      var key = row.dataset.cartRow;
+      row.querySelector('[data-qty-dec]').onclick = function(){ setCartQty(key, (S.cart[key]||1) - 1); renderCart(); };
+      row.querySelector('[data-qty-inc]').onclick = function(){ setCartQty(key, (S.cart[key]||1) + 1); renderCart(); };
+      row.querySelector('.cart-row-remove').onclick = function(){ removeFromCart(key); renderCart(); };
+    });
+
+    if(keys.length) document.getElementById('cartSubtotalVal').textContent = formatSAR(cartSubtotal());
+    var checkoutBtn = document.getElementById('cartCheckoutBtn');
+    if(checkoutBtn) checkoutBtn.onclick = function(){ S.cartStep = 'checkout'; renderCart(); window.scrollTo({top:0, behavior:'smooth'}); };
+  }
+
+  if(S.cartStep === 'checkout'){
+    var loggedShopper = S.loggedIn && S.role !== 'designer';
+    if(loggedShopper && S.authUser){
+      if(!S.cartName) S.cartName = S.authUser.name || '';
+      if(!S.cartEmail) S.cartEmail = S.authUser.email || '';
+    }
+    var authFields = document.getElementById('ccAuthFields');
+    authFields.hidden = loggedShopper;
+
+    var ccName = document.getElementById('ccNameInput'); ccName.value = S.cartName; ccName.oninput = function(){ S.cartName = ccName.value; };
+    var ccPhone = document.getElementById('ccPhoneInput'); ccPhone.value = S.cartPhone; ccPhone.oninput = function(){ S.cartPhone = ccPhone.value; };
+    var ccCity = document.getElementById('ccCityInput');
+    ccCity.innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.cartCity===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
+    ccCity.onchange = function(){ S.cartCity = Number(ccCity.value); };
+    var ccAddr = document.getElementById('ccAddressInput'); ccAddr.value = S.cartAddress; ccAddr.oninput = function(){ S.cartAddress = ccAddr.value; };
+    var ccEmail = document.getElementById('ccEmailInput'); if(ccEmail){ ccEmail.value = S.cartEmail; ccEmail.oninput = function(){ S.cartEmail = ccEmail.value; }; }
+    var ccPass = document.getElementById('ccPassInput'); if(ccPass){ ccPass.value = S.cartPassword; ccPass.oninput = function(){ S.cartPassword = ccPass.value; }; }
+
+    var ccWarn = document.getElementById('ccWarn');
+    ccWarn.hidden = !S.cartError; ccWarn.textContent = S.cartErrorMsg;
+
+    document.getElementById('ccBackBtn').onclick = function(){ S.cartStep = 'cart'; renderCart(); };
+    var placeBtn = document.getElementById('ccPlaceBtn');
+    placeBtn.disabled = !!S.cartBusy;
+    placeBtn.textContent = S.cartBusy ? t('cartPlacing') : t('cartCheckoutCta');
+    placeBtn.onclick = function(){
+      if(!S.cartName.trim() || !S.cartPhone.trim() || !S.cartAddress.trim()){
+        S.cartError = true; S.cartErrorMsg = t('cartWarnFields'); renderCart(); return;
+      }
+      if(!loggedShopper){
+        if(!S.cartEmail.trim()){ S.cartError = true; S.cartErrorMsg = t('cartWarnNameEmail'); renderCart(); return; }
+        if(S.cartPassword.trim().length < 6){ S.cartError = true; S.cartErrorMsg = t('cartWarnPass'); renderCart(); return; }
+      }
+      S.cartError = false; S.cartBusy = true; renderCart();
+      function afterAuth(){
+        submitOrder().then(function(){
+          S.cart = {}; saveLocalJSON('showroom_cart', S.cart); updateCartBadge();
+          S.cartBusy = false; S.cartStep = 'done'; renderCart();
+          window.scrollTo({top:0, behavior:'smooth'});
+        });
+      }
+      if(loggedShopper){ afterAuth(); return; }
+      quickSignUpShopper(S.cartName, S.cartEmail, S.cartPassword, function(result){
+        if(result === 'exists'){ S.cartBusy = false; S.cartError = true; S.cartErrorMsg = t('cartWarnExists'); renderCart(); return; }
+        if(result === 'error'){ S.cartBusy = false; S.cartError = true; S.cartErrorMsg = t('cartWarnGeneric'); renderCart(); return; }
+        afterAuth();
+      });
+    };
+  }
+
+  if(S.cartStep === 'done'){
+    document.getElementById('cartDoneBackBtn').onclick = function(){ S.cartStep = 'cart'; go('designers'); };
+  }
 }
 
 function submitCommissionRequest(){
@@ -1768,35 +2047,43 @@ function renderStart(){
     document.getElementById('stBackBtn').onclick = function(){ S.stStep=1; renderStart(); };
     document.getElementById('stNextBtn').onclick = function(){ S.stStep=3; renderStart(); };
   } else if(S.stStep===3){
+    // Already a signed-in shopper? Don't make her re-enter contact info and
+    // a password she already has — that's a redundant step with no value.
+    var alreadyShopper = S.loggedIn && S.role !== 'designer';
+    if(alreadyShopper){
+      if(!S.stName && S.authUser) S.stName = S.authUser.name || '';
+      if(!S.stEmail && S.authUser) S.stEmail = S.authUser.email || '';
+    }
     card.innerHTML =
       '<h2 style="font-size:22px">'+t('stQYou')+'</h2>'+
       '<span class="lede" style="font-size:13.5px">'+t('stYouSub')+'</span>'+
       '<div class="wiz-grid2">'+
         '<label class="field">'+t('stNameL')+'<input type="text" id="stNameInput" autocomplete="name"></label>'+
-        '<label class="field">'+t('stEmailL')+'<input type="email" id="stEmailInput" autocomplete="email"></label>'+
+        '<label class="field">'+t('stEmailL')+'<input type="email" id="stEmailInput" autocomplete="email"'+(alreadyShopper?' disabled':'')+'></label>'+
       '</div>'+
       '<div class="wiz-grid2">'+
         '<label class="field">'+t('stPhoneL')+'<input type="tel" id="stPhoneInput" autocomplete="tel"></label>'+
-        '<label class="field">'+t('stPassL')+'<input type="password" id="stPassInput" autocomplete="new-password"></label>'+
+        (alreadyShopper ? '' : '<label class="field">'+t('stPassL')+'<input type="password" id="stPassInput" autocomplete="new-password"></label>')+
       '</div>'+
       '<span class="lede" id="stYouWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
       '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="stBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="stNextBtn">'+t('stNext')+'</button></div>';
     var nameIn = document.getElementById('stNameInput'); nameIn.value = S.stName; nameIn.oninput = function(){ S.stName = nameIn.value; };
     var emailIn = document.getElementById('stEmailInput'); emailIn.value = S.stEmail; emailIn.oninput = function(){ S.stEmail = emailIn.value; };
     var phoneIn = document.getElementById('stPhoneInput'); phoneIn.value = S.stPhone; phoneIn.oninput = function(){ S.stPhone = phoneIn.value; };
-    var passIn = document.getElementById('stPassInput'); passIn.value = S.stPassword; passIn.oninput = function(){ S.stPassword = passIn.value; };
+    var passIn = document.getElementById('stPassInput'); if(passIn){ passIn.value = S.stPassword; passIn.oninput = function(){ S.stPassword = passIn.value; }; }
     document.getElementById('stBackBtn').onclick = function(){ S.stStep=2; renderStart(); };
     document.getElementById('stNextBtn').onclick = function(){
       var warn = document.getElementById('stYouWarn');
       if(!S.stName.trim() || !S.stEmail.trim()){
         warn.hidden = false; warn.textContent = t('stWarnNameEmail'); return;
       }
-      if(S.stPassword.trim().length < 6){
+      if(!alreadyShopper && S.stPassword.trim().length < 6){
         warn.hidden = false; warn.textContent = t('stWarnPass'); return;
       }
       warn.hidden = true;
       var btn = document.getElementById('stNextBtn');
       btn.disabled = true; btn.textContent = t('stCreating');
+      if(alreadyShopper){ S.stStep=4; renderStart(); submitCommissionRequest(); return; }
       signUpShopper(function(err){
         if(err === 'exists'){
           btn.disabled = false; btn.textContent = t('stNext');
@@ -2097,7 +2384,7 @@ function renderDlogin(){
       if(passVal.length < 6){ S.qsError = true; S.qsErrorMsg = t('qsWarnPass'); renderDlogin(); return; }
       if(!sb){ S.qsError = true; S.qsErrorMsg = t('dlNoBackend'); renderDlogin(); return; }
       S.qsError = false; S.qsBusy = true; renderDlogin();
-      quickSignUpShopper(function(result){
+      quickSignUpShopper(S.qsName, S.qsEmail, S.qsPassword, function(result){
         S.qsBusy = false;
         if(result === 'exists'){ S.qsError = true; S.qsErrorMsg = t('qsWarnExists'); renderDlogin(); return; }
         if(result === 'error'){ S.qsError = true; S.qsErrorMsg = t('qsWarnGeneric'); renderDlogin(); return; }
@@ -2106,12 +2393,14 @@ function renderDlogin(){
     };
   }
 }
-function quickSignUpShopper(cb){
+/* Shared by the sign-in screen's quick sign-up tab and cart checkout — one
+   signup implementation rather than two copies of the same Supabase call. */
+function quickSignUpShopper(name, email, password, cb){
   if(!sb){ cb && cb('error'); return; }
   sb.auth.signUp({
-    email: S.qsEmail.trim(),
-    password: S.qsPassword,
-    options: { data: { role: 'client', name: S.qsName.trim() } }
+    email: email.trim(),
+    password: password,
+    options: { data: { role: 'client', name: name.trim() } }
   }).then(function(res){
     if(res.error){
       var msg = (res.error.message||'').toLowerCase();
@@ -2127,7 +2416,7 @@ function quickSignUpShopper(cb){
 function renderAll(){
   applyLang();
   renderNav();
-  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account'].forEach(function(name){
+  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','cart'].forEach(function(name){
     var el = document.getElementById('screen-'+name);
     var wasHidden = el.hidden;
     el.hidden = S.screen !== name;
@@ -2143,6 +2432,7 @@ function renderAll(){
   else if(S.screen==='join') renderJoin();
   else if(S.screen==='dlogin') renderDlogin();
   else if(S.screen==='account') renderAccount();
+  else if(S.screen==='cart') renderCart();
 
   document.getElementById('footLine').textContent = t('footLine');
   document.getElementById('footStart').textContent = t('footStart');
