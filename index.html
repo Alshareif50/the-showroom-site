@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Showroom Atelier</title>
-<meta name="description" content="The Showroom: bespoke, custom-made abayas in Saudi Arabia. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in a private Fitting Room. Apply as a designer or start your own custom order.">
+<meta name="description" content="The Showroom: bespoke, custom-made abayas in Saudi Arabia. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in The Salon. Apply as a designer or start your own custom order.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,6 +43,21 @@
   --font-body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-body-ar:'IBM Plex Sans Arabic','Jost',sans-serif;
   color-scheme:dark;
+}
+/* ---- light theme: overrides the same tokens only — no layout, font or
+   spacing changes. Its own accent (lavender/plum) replaces gold here;
+   the dark theme above is untouched. ---- */
+body[data-theme="light"]{
+  --bg:#FBF7F0; --surface:#FFFFFF; --surface-2:#F1EBF9; --surface-3:#F1EBF9;
+  --ink:#221A2E; --muted:#5B5169; --line:#E2D9EC;
+  --gold:#4A3470; --gold-ink:#5B3F8C; --gold-soft:#EDE3F7; --gold-bright:#6B4A9C;
+  --rose:#5B8C5E; --rose-soft:#E6F1E6;
+  --mark:#B05A3D; --mark-soft:#F6E6DF;
+  --good:#3F8C5B; --good-soft:#E3F1E8;
+  --shadow:0 1px 2px rgba(34,26,46,.07), 0 10px 28px -16px rgba(34,26,46,.22);
+  --shadow-hover:0 4px 14px rgba(34,26,46,.1), 0 20px 40px -16px rgba(34,26,46,.28);
+  --cream:#EFE6D4;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0; overflow-x:hidden; width:100%}
@@ -299,6 +314,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .canvas-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; font-size:14px; font-weight:600}
 .canvas-box{min-height:420px; display:flex; align-items:center; justify-content:center; border:1px solid var(--cream-line); border-radius:var(--r-md); background:linear-gradient(170deg, #FFFFFF, var(--cream) 60%); overflow:hidden}
 .canvas-box img{width:100%; height:420px; object-fit:cover; border-radius:var(--r-md)}
+.canvas-box svg{height:420px; width:auto; max-width:100%}
 .gen-status{margin:0; font-size:15px; color:var(--gold-ink)}
 @media (prefers-reduced-motion:no-preference){.gen-status{animation:pulse 1.2s infinite}}
 @keyframes pulse{50%{opacity:.4}}
@@ -308,6 +324,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background
 .concept[aria-pressed="true"]{border-color:var(--gold)}
 .concept strong{font-size:13.5px}
 .concept span{font-size:11.5px; color:var(--cream-muted)}
+.concept svg{width:100%; height:auto; max-height:170px}
 
 /* salon */
 .salon-grid{display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; padding-block:10px 50px}
@@ -377,6 +394,16 @@ table.q td:last-child,table.q th:last-child{text-align:end}
 .step-pip.active{color:var(--ink); font-weight:600}
 .step-line{width:22px; height:1px; background:var(--line); flex:none}
 .wiz-card{max-width:760px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:30px; display:flex; flex-direction:column; gap:20px}
+.gate-overlay{position:fixed; inset:0; z-index:60; background:rgba(13,11,9,.6); display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto}
+body[data-theme="light"] .gate-overlay{background:rgba(34,26,46,.45)}
+.gate-card{max-width:440px; width:100%; position:relative; margin-block:auto}
+.gate-close{position:absolute; top:14px; inset-inline-end:14px; width:32px; height:32px; min-height:0; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; padding:0; line-height:1}
+.gate-close:hover{color:var(--ink)}
+.gate-actions{display:flex; flex-direction:column; gap:12px; margin-block-start:4px}
+.req-star{color:var(--mark); margin-inline-start:2px}
+.req-note{font-size:12px; color:var(--muted); margin-block-end:2px}
+.opt-tag{color:var(--muted); font-weight:400; font-size:12px}
+.field-error{font-size:12px; color:var(--mark); margin:0}
 .wiz-grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
 .wiz-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-block-start:6px}
 .tile-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px}
@@ -388,6 +415,13 @@ table.q td:last-child,table.q th:last-child{text-align:end}
 .tile-body{padding:12px 14px; display:flex; flex-direction:column; gap:3px}
 .tile-body strong{font-size:14.5px}
 .tile-body span{font-size:12px; color:var(--muted)}
+.avail-row{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)}
+.avail-dot{width:8px; height:8px; border-radius:50%; flex:none}
+.avail-dot[data-state="now"]{background:var(--good)}
+.avail-dot[data-state="soon"]{background:var(--gold)}
+.avail-dot[data-state="later"]{background:var(--muted)}
+.salon-box-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.salon-radio{margin-block-start:2px; flex:none}
 .check-row{display:flex; align-items:flex-start; gap:10px; font-size:14px; padding:10px 0; border-top:1px solid var(--line)}
 .check-row:first-child{border-top:0}
 .check-row input{margin-block-start:3px}
@@ -441,12 +475,43 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       <button type="button" class="join-link" id="dloginLinkTop" data-i18n="nDesignerLogin">Log in</button>
       <button type="button" class="join-link" id="joinLinkTop" data-i18n="nJoinShort">Apply as a designer</button>
     </div>
+    <div class="seg theme-seg" id="themeSeg" role="group">
+      <button type="button" data-theme-btn="dark" data-i18n="thDark">Dark</button>
+      <button type="button" data-theme-btn="light" data-i18n="thLight">Light</button>
+    </div>
     <div class="seg lang-seg" id="langSeg" role="group">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ar">عربي</button>
     </div>
   </div>
 </header>
+
+<div class="gate-overlay" id="gateOverlay" hidden>
+  <div class="wiz-card gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <button type="button" class="gate-close" id="gateCloseBtn" aria-label="Close">×</button>
+    <div id="gateMain">
+      <h3 id="gateTitle" data-i18n="gateTitle">Let's make this yours</h3>
+      <p class="lede" data-i18n="gateText" style="margin-block-start:10px">Create your free account so we can save your sketches, keep your orders in one place, and let your designer reply to you directly. It takes about a minute, then you carry on right where you left off.</p>
+      <div class="gate-actions">
+        <button type="button" class="btn btn-gold" id="gateContinueClient" data-i18n="gateContinue">Continue as a client</button>
+        <button type="button" class="btn btn-ghost" id="gateImDesigner" data-i18n="gateDesigner">I'm a designer</button>
+        <button type="button" class="join-link" id="gateKeepBrowsing" data-i18n="gateKeep" style="align-self:center; margin-block-start:4px">Keep browsing</button>
+      </div>
+    </div>
+    <div id="gateSignup" hidden>
+      <h3 data-i18n="gateTitle">Let's make this yours</h3>
+      <p class="req-note" style="margin-block-start:10px"><span class="req-star">*</span><span data-i18n="reqNote"> Required</span></p>
+      <label class="field"><span><span data-i18n="qsNameL">Your name</span><span class="req-star">*</span></span><input type="text" id="gateNameInput" autocomplete="name"></label>
+      <label class="field"><span><span data-i18n="qsEmailL">Email</span><span class="req-star">*</span></span><input type="email" id="gateEmailInput" autocomplete="email"></label>
+      <label class="field"><span><span data-i18n="qsPassL">Create a password</span><span class="req-star">*</span></span><input type="password" id="gatePassInput" autocomplete="new-password"></label>
+      <span class="lede" id="gateWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+      <div class="wiz-actions">
+        <button type="button" class="join-link" id="gateBackBtn" data-i18n="stBack">Back</button>
+        <button type="button" class="btn btn-gold" id="gateCreateBtn" data-i18n="qsCreate">Create account</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main class="wrap">
 
@@ -456,7 +521,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       <div class="hero-copy">
         <span class="eyebrow" data-i18n="heroEyebrow">Saudi couture, made personal</span>
         <h1 style="margin-block-start:14px" data-i18n="heroTitle">Your abaya, designed with you.</h1>
-        <p class="lede" style="margin-block-start:16px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Fitting Room.</p>
+        <p class="lede" style="margin-block-start:16px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in The Salon.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-gold" data-go="start" data-i18n="cta1">Start your custom order</button>
           <button type="button" class="btn btn-ghost" data-go="atelier" data-i18n="cta2">Enter the AI Atelier</button>
@@ -516,16 +581,18 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
       <aside class="sidebar">
         <h2 style="font-size:24px" data-i18n="cmTitle">Order a custom piece</h2>
-        <label class="field"><span data-i18n="cmOcc">Occasion</span>
+        <p class="req-note"><span class="req-star">*</span><span data-i18n="reqNote"></span></p>
+        <label class="field"><span><span data-i18n="cmOcc">Occasion</span><span class="req-star">*</span></span>
           <select id="cmOcc"></select>
         </label>
-        <label class="field"><span data-i18n="cmDate">Needed by</span>
+        <label class="field"><span><span data-i18n="cmDate">Needed by</span><span class="opt-tag" data-i18n="optionalTag">(optional)</span></span>
           <input type="date" id="cmDate">
         </label>
-        <label class="field"><span data-i18n="cmIdea">Describe your idea</span>
+        <label class="field"><span><span data-i18n="cmIdea">Describe your idea</span><span class="req-star">*</span></span>
           <textarea id="cmIdea" data-i18n-ph="cmIdeaPh" placeholder="Colour, cut, embroidery…"></textarea>
+          <p class="field-error" id="cmIdeaErr" hidden></p>
         </label>
-        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open the Fitting Room</button>
+        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open The Salon</button>
         <span class="lede" style="font-size:12.5px" id="cmNote"></span>
       </aside>
     </div>
@@ -542,20 +609,36 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <label class="field" id="atBriefLabel">
           <textarea id="atBrief" rows="4"></textarea>
         </label>
+        <button type="button" class="btn btn-gold" id="genBtn"></button>
+        <p class="lede" style="font-size:13px" id="genAppliedNote" hidden></p>
+        <span class="lede" style="font-size:12.5px" data-i18n="atDemo">AI concepts are a starting point — your designer refines every line by hand before it's shared.</span>
         <fieldset class="fieldset"><legend data-i18n="atCut">Silhouette</legend><div class="swatch-grid" id="cutOpts"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atSleeves">Sleeves</legend><div class="swatch-grid" id="sleeveOpts" style="grid-template-columns:repeat(3,1fr)"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atLength">Length</legend><div class="swatch-grid" id="lengthOpts" style="grid-template-columns:repeat(2,1fr)"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atNeckline">Neckline</legend><div class="swatch-grid" id="necklineOpts" style="grid-template-columns:repeat(3,1fr)"></div></fieldset>
+        <fieldset class="fieldset"><legend data-i18n="atClosure">Closure</legend><div class="swatch-grid" id="closureOpts" style="grid-template-columns:repeat(3,1fr)"></div></fieldset>
         <fieldset class="fieldset"><legend data-i18n="atFabric">Fabric</legend><div class="swatch-grid" id="fabricOpts"></div></fieldset>
         <fieldset class="fieldset"><legend id="colourLegend"></legend><div class="colour-row" id="colourOpts"></div></fieldset>
-        <fieldset class="fieldset"><legend data-i18n="atEmb">Embroidery</legend><div class="swatch-grid" id="embOpts" style="grid-template-columns:repeat(3,1fr)"></div></fieldset>
-        <button type="button" class="btn btn-gold" id="genBtn"></button>
-        <span class="lede" style="font-size:12.5px" data-i18n="atDemo">AI concepts are a starting point — your designer refines every line by hand before it's shared.</span>
+        <fieldset class="fieldset"><legend data-i18n="atMotif">Embroidery motif</legend><div class="swatch-grid" id="motifOpts" style="grid-template-columns:repeat(2,1fr)"></div></fieldset>
+        <div id="embDetailWrap">
+          <fieldset class="fieldset"><legend data-i18n="atThread">Thread colour</legend><div class="colour-row" id="threadOpts"></div></fieldset>
+          <fieldset class="fieldset"><legend data-i18n="atPlacement">Placement</legend><div class="swatch-grid" id="placementOpts" style="grid-template-columns:repeat(2,1fr)"></div></fieldset>
+        </div>
+        <fieldset class="fieldset"><legend data-i18n="atShayla">Shayla</legend><div class="seg" id="shaylaSeg"><button type="button" data-shayla="1" data-i18n="atShaylaOn">With shayla</button><button type="button" data-shayla="0" data-i18n="atShaylaOff">No shayla</button></div></fieldset>
       </div>
       <div class="atelier-right">
         <div class="canvas-card">
           <div class="canvas-top">
             <span id="atSummary"></span>
-            <div class="seg" id="modeSeg">
-              <button type="button" data-mode="sketch" data-i18n="atSketch">Sketch</button>
-              <button type="button" data-mode="render" data-i18n="atRender">Render</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px">
+              <div class="seg" id="viewSeg">
+                <button type="button" data-view="front" data-i18n="atFront">Front</button>
+                <button type="button" data-view="back" data-i18n="atBackView">Back</button>
+              </div>
+              <div class="seg" id="modeSeg">
+                <button type="button" data-mode="sketch" data-i18n="atSketch">Sketch</button>
+                <button type="button" data-mode="render" data-i18n="atRender">Render</button>
+              </div>
             </div>
           </div>
           <div class="canvas-box" id="atCanvas"></div>
@@ -565,76 +648,146 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
           <span class="eyebrow" data-i18n="atConcepts">AI concepts · tap to refine</span>
           <div class="concept-grid" id="conceptGrid" style="margin-block-start:12px"></div>
         </div>
+        <div class="aside-card" id="designSheetCard">
+          <strong style="font-family:var(--font-serif); font-size:20px; font-weight:600" data-i18n="atSheetTitle">Design sheet</strong>
+          <dl id="designSheetList" style="margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:13px"></dl>
+        </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px">
+          <button type="button" class="btn btn-ghost" id="saveDesignBtn"></button>
           <button type="button" class="btn btn-dark" id="shareClientBtn"></button>
           <button type="button" class="btn btn-ghost" id="shareCircleBtn" hidden></button>
           <button type="button" class="btn btn-ghost" id="atBackBtn" data-i18n="atBack">Back to profile</button>
+        </div>
+        <div id="savedDesignsWrap" hidden>
+          <span class="eyebrow" data-i18n="atSavedTitle">Saved designs</span>
+          <div class="concept-grid" id="savedDesignsGrid" style="margin-block-start:12px"></div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="screen-salon" hidden>
-    <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:flex-end; max-width:none">
+    <div class="section-head" style="padding-block-start:32px; max-width:none">
       <div style="max-width:620px">
         <span class="eyebrow" id="slEyebrow"></span>
         <h1 id="slTitle"></h1>
         <p class="lede" style="font-size:15.5px" id="slSub"></p>
       </div>
-      <div id="channelWrap" hidden>
-        <div class="lede" style="font-size:12.5px; margin-block-end:6px" data-i18n="slViewAs">Channel</div>
-        <div class="seg" id="channelSeg">
-          <button type="button" data-ch="clients" data-i18n="chClients">My shoppers</button>
-          <button type="button" data-ch="circle" data-i18n="chCircle">Designers' circle</button>
+    </div>
+
+    <!-- ---- boxes-first landing: one box per designer (shopper) or per
+         client plus a Designers' circle tab (designer) ---- -->
+    <div id="salonBoxesPane">
+      <div class="tabs" id="salonTabs" hidden>
+        <button type="button" class="tab" data-stab="clients" data-i18n="chClients">My shoppers</button>
+        <button type="button" class="tab" data-stab="circle" data-i18n="chCircle">Designers' circle</button>
+      </div>
+      <div class="tile-grid" id="salonBoxGrid" style="margin-block-start:20px"></div>
+      <div class="wiz-actions" style="align-items:center">
+        <span class="lede" id="salonPickWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+        <button type="button" class="btn btn-gold" id="salonOpenChatBtn" data-i18n="slOpenChat">Open chat</button>
+      </div>
+
+      <div style="margin-block-start:36px">
+        <div class="history-head">
+          <strong style="font-family:var(--font-serif); font-size:21px; font-weight:600" id="histTitle"></strong>
+          <span class="lede" style="font-size:12.5px" id="histNote"></span>
         </div>
+        <div class="history" id="historyWrap"><div id="historyList"></div></div>
       </div>
     </div>
-    <div class="salon-grid">
-      <section class="thread-panel" aria-label="Thread">
-        <div class="thread-head">
-          <strong id="threadTitle"></strong>
-        </div>
-        <div class="msg-list" id="msgList"></div>
-        <form class="composer" id="composerForm">
-          <input type="text" id="composerInput" autocomplete="off">
-          <button type="submit" class="btn btn-dark" data-i18n="slSend">Send</button>
-        </form>
-        <div class="history" id="historyWrap">
-          <div class="history-head">
-            <strong style="font-family:var(--font-serif); font-size:21px; font-weight:600" id="histTitle"></strong>
-            <span class="lede" style="font-size:12.5px" id="histNote"></span>
+
+    <!-- ---- the chat itself: unchanged layout, now reached only after a
+         box is selected, with a way back to the list ---- -->
+    <div id="salonChatPane" hidden>
+      <button type="button" class="join-link" id="salonBackBtn" style="margin-block-end:16px" data-i18n="slBackToList">Back to the list</button>
+      <div class="salon-grid">
+        <section class="thread-panel" aria-label="Thread">
+          <div class="thread-head">
+            <strong id="threadTitle"></strong>
           </div>
-          <div id="historyList"></div>
-        </div>
-      </section>
-      <aside class="salon-aside">
-        <div class="aside-card" id="ratingCard">
-          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="rtTitle"></strong>
-          <div class="stars-row" id="starsRow"></div>
-          <span class="lede" style="font-size:13px" id="ratingNote"></span>
-        </div>
-        <div class="aside-card">
-          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="fbTitle"></strong>
-          <span class="lede" style="font-size:13px" id="fbSub"></span>
-          <div class="chip-row" id="chipRow"></div>
-        </div>
-        <div class="aside-card">
-          <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="idTitle"></strong>
-          <div id="ideaList"></div>
-        </div>
-        <ol class="aside-card progress-list" id="progressList" style="list-style:none"></ol>
-      </aside>
+          <div class="msg-list" id="msgList"></div>
+          <form class="composer" id="composerForm">
+            <input type="text" id="composerInput" autocomplete="off">
+            <button type="submit" class="btn btn-dark" data-i18n="slSend">Send</button>
+          </form>
+        </section>
+        <aside class="salon-aside">
+          <div class="aside-card" id="ratingCard">
+            <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="rtTitle"></strong>
+            <div class="stars-row" id="starsRow"></div>
+            <span class="lede" style="font-size:13px" id="ratingNote"></span>
+          </div>
+          <div class="aside-card">
+            <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="fbTitle"></strong>
+            <span class="lede" style="font-size:13px" id="fbSub"></span>
+            <div class="chip-row" id="chipRow"></div>
+          </div>
+          <div class="aside-card">
+            <strong style="font-family:var(--font-serif); font-size:22px; font-weight:600" id="idTitle"></strong>
+            <div id="ideaList"></div>
+          </div>
+          <ol class="aside-card progress-list" id="progressList" style="list-style:none"></ol>
+        </aside>
+      </div>
     </div>
   </section>
 
   <section id="screen-insights" hidden>
+    <div id="dashPending" class="wiz-card" style="margin-block-start:32px; max-width:620px" hidden>
+      <div style="display:flex; gap:16px; align-items:center">
+        <span class="confirm-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></span>
+        <h2 style="font-size:22px" id="dashPendingTitle"></h2>
+      </div>
+      <p class="lede" id="dashPendingText"></p>
+    </div>
+
+    <div id="dashBody" hidden>
     <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-end; max-width:none">
       <div style="max-width:640px">
         <span class="eyebrow" id="anEyebrow"></span>
         <h1 id="anTitle"></h1>
         <p class="lede" style="font-size:15.5px" id="anSub"></p>
       </div>
+      <span style="border:1px solid var(--gold); color:var(--gold); padding:8px 14px; font-size:14px" id="anSample"></span>
     </div>
+
+    <!-- ---- designer landing page: brand header + completeness ---- -->
+    <div class="ins-card" style="margin-block-end:20px; flex-direction:row; align-items:center; gap:20px; flex-wrap:wrap">
+      <div class="frame" style="width:72px; height:72px; flex:none; border-radius:999px; overflow:hidden"><img id="dashPortrait" class="photo" style="width:100%; height:100%; object-fit:cover" alt="" loading="lazy"></div>
+      <div style="flex:1 1 220px; min-width:0">
+        <h2 style="font-size:20px" id="dashBrandName"></h2>
+        <span class="lede" style="font-size:13.5px" id="dashBrandCity"></span>
+      </div>
+      <div style="flex:1 1 220px; min-width:220px">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-block-end:6px"><span id="dashCompleteL"></span><span id="dashCompletePct"></span></div>
+        <div class="track" style="height:8px; background:var(--surface-2); border-radius:var(--r-lg)"><div class="fill" id="dashCompleteFill" style="height:100%; background:var(--gold); border-radius:var(--r-lg); width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- ---- requests list ---- -->
+    <div class="ins-card" style="margin-block-end:20px">
+      <h2 style="font-size:20px" id="dashReqTitle"></h2>
+      <div id="dashReqList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
+    </div>
+
+    <div class="ins-row" style="margin-block-end:20px">
+      <!-- ---- task checklist ---- -->
+      <div class="ins-card">
+        <h2 style="font-size:20px" id="dashTasksTitle"></h2>
+        <div id="dashTaskList"></div>
+      </div>
+      <!-- ---- social links ---- -->
+      <div class="ins-card">
+        <h2 style="font-size:20px" id="dashSocialTitle"></h2>
+        <label class="field"><span>Instagram</span><input type="text" id="dashInstagram" placeholder="https://instagram.com/yourstudio"></label>
+        <label class="field"><span>TikTok</span><input type="text" id="dashTiktok" placeholder="https://tiktok.com/@yourstudio"></label>
+        <label class="field"><span>Snapchat</span><input type="text" id="dashSnapchat" placeholder="https://snapchat.com/add/yourstudio"></label>
+        <span class="lede" id="dashSocialWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+        <div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="dashSocialSave" style="align-self:flex-start"></button></div>
+      </div>
+    </div>
+
     <div class="kpi-row" id="kpiRow" style="margin-block:24px"></div>
     <div class="ins-row" style="margin-block-end:20px">
       <div class="ins-card">
@@ -678,6 +831,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <div class="extra-grid" id="extraGrid"></div>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="section" id="screen-start" hidden>
@@ -704,7 +858,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     <div class="section-head">
       <span class="eyebrow" id="dlEyebrowText">Sign in</span>
       <h1 id="dlHeadingText">Welcome back.</h1>
-      <p class="lede" style="font-size:15.5px; max-width:60ch" id="dlSubText">Sign in to see your custom orders, your Fitting Room messages, and your designer dashboard if you have one.</p>
+      <p class="lede" style="font-size:15.5px; max-width:60ch" id="dlSubText">Sign in to see your custom orders, your Salon messages, and your designer dashboard if you have one.</p>
     </div>
     <div class="wiz-card" style="max-width:480px">
       <div class="qs-tabs" id="qsTabs" role="tablist">
@@ -721,9 +875,10 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
 
       <div id="dlSignupPane" hidden>
-        <label class="field"><span data-i18n="qsNameL">Your name</span><input type="text" id="qsNameInput" autocomplete="name"></label>
-        <label class="field"><span data-i18n="qsEmailL">Email</span><input type="email" id="qsEmailInput" autocomplete="email"></label>
-        <label class="field"><span data-i18n="qsPassL">Create a password</span><input type="password" id="qsPassInput" autocomplete="new-password"></label>
+        <p class="req-note"><span class="req-star">*</span><span data-i18n="reqNote"></span></p>
+        <label class="field"><span><span data-i18n="qsNameL">Your name</span><span class="req-star">*</span></span><input type="text" id="qsNameInput" autocomplete="name"></label>
+        <label class="field"><span><span data-i18n="qsEmailL">Email</span><span class="req-star">*</span></span><input type="email" id="qsEmailInput" autocomplete="email"></label>
+        <label class="field"><span><span data-i18n="qsPassL">Create a password</span><span class="req-star">*</span></span><input type="password" id="qsPassInput" autocomplete="new-password"></label>
         <span class="lede" id="qsWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
         <div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="qsCreateBtn" data-i18n="qsCreate">Create account</button></div>
         <span class="lede" style="font-size:12.5px; display:block; margin-top:6px"><span data-i18n="dlNoteShopper">New here?</span> <button type="button" class="join-link" id="dlStartLink" data-i18n="footStart" style="font-size:inherit">Start a custom order</button></span>
@@ -768,18 +923,19 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     <div id="cartCheckoutPane" hidden>
       <div class="wiz-card" style="max-width:520px">
         <h2 style="font-size:20px" data-i18n="cartCheckoutTitle">Where should we send it?</h2>
+        <p class="req-note"><span class="req-star">*</span><span data-i18n="reqNote"></span></p>
         <div class="wiz-grid2">
-          <label class="field"><span data-i18n="stNameL">Your name</span><input type="text" id="ccNameInput" autocomplete="name"></label>
-          <label class="field"><span data-i18n="stPhoneL">Phone (with country code)</span><input type="tel" id="ccPhoneInput" autocomplete="tel"></label>
+          <label class="field"><span><span data-i18n="stNameL">Your name</span><span class="req-star">*</span></span><input type="text" id="ccNameInput" autocomplete="name"><p class="field-error" id="ccNameErr" hidden></p></label>
+          <label class="field"><span><span data-i18n="stPhoneL">Phone (with country code)</span><span class="opt-tag" data-i18n="optionalTag">(optional)</span></span><input type="tel" id="ccPhoneInput" autocomplete="tel"></label>
         </div>
         <div class="wiz-grid2">
-          <label class="field"><span data-i18n="jnCityL">City</span><select id="ccCityInput"></select></label>
-          <label class="field"><span data-i18n="cartAddressL">Address</span><input type="text" id="ccAddressInput" autocomplete="street-address"></label>
+          <label class="field"><span><span data-i18n="jnCityL">City</span><span class="req-star">*</span></span><select id="ccCityInput"></select></label>
+          <label class="field"><span><span data-i18n="cartAddressL">Address</span><span class="req-star">*</span></span><input type="text" id="ccAddressInput" autocomplete="street-address"><p class="field-error" id="ccAddressErr" hidden></p></label>
         </div>
         <div id="ccAuthFields">
           <div class="wiz-grid2">
-            <label class="field"><span data-i18n="qsEmailL">Email</span><input type="email" id="ccEmailInput" autocomplete="email"></label>
-            <label class="field"><span data-i18n="qsPassL">Create a password</span><input type="password" id="ccPassInput" autocomplete="new-password"></label>
+            <label class="field"><span><span data-i18n="qsEmailL">Email</span><span class="req-star">*</span></span><input type="email" id="ccEmailInput" autocomplete="email"><p class="field-error" id="ccEmailErr" hidden></p></label>
+            <label class="field"><span><span data-i18n="qsPassL">Create a password</span><span class="req-star">*</span></span><input type="password" id="ccPassInput" autocomplete="new-password"></label>
           </div>
         </div>
         <span class="lede" id="ccWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
@@ -844,14 +1000,20 @@ var li; // 0 = en, 1 = ar
 function pick(arr){ return arr[li]; }
 
 var L = {
+  thDark:['Dark','داكن'], thLight:['Light','فاتح'],
+  gateTitle:['Let\u2019s make this yours','لنجعل هذا خاصًا بكِ'],
+  gateText:['Create your free account so we can save your sketches, keep your orders in one place, and let your designer reply to you directly. It takes about a minute, then you carry on right where you left off.',
+            'أنشئي حسابكِ المجاني لنحفظ رسوماتكِ ونجمع طلباتكِ في مكان واحد ونتيح لمصممتكِ الرد عليكِ مباشرة. يستغرق الأمر دقيقة تقريبًا، ثم تتابعين من حيث توقفتِ.'],
+  gateContinue:['Continue as a client','تابعي كمتسوّقة'], gateDesigner:['I\u2019m a designer','أنا مصممة'], gateKeep:['Keep browsing','تابعي التصفّح'],
+  reqNote:[' Required',' مطلوب'],
   nJoinShort:['Apply as a designer','قدّمي كمصممة'],
   nDesignerLogin:['Log in','تسجيل الدخول'],
   nAccount:['My account','حسابي'], nLogOut:['Log out','تسجيل الخروج'],
   brandSub:['Riyadh · Abayas made to order','الرياض · عبايات مفصّلة بالطلب'],
   heroEyebrow:['Saudi couture, made personal','كوتور سعودي بلمسة شخصية'],
   heroTitle:['Your abaya, drawn by her hand.','عبايتكِ، بريشة مصممتها.'],
-  heroSub:['Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in a calm, private Fitting Room.',
-           'تعرّفي على مصممات عبايات موثّقات في مختلف مناطق السعودية، وارسمي فكرتك معًا في الأتيليه الذكي، وشاهديها تتحوّل إلى قطعة لا تُصنع إلا لكِ — وتابعي كل خطوة في غرفة قياس خاصة وهادئة.'],
+  heroSub:['Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in The Salon.',
+           'تعرّفي على مصممات عبايات موثّقات في مختلف مناطق السعودية، وارسمي فكرتك معًا في الأتيليه الذكي، وشاهديها تتحوّل إلى قطعة لا تُصنع إلا لكِ — وتابعي كل خطوة في الصالون.'],
   cta1:['Start your custom order','ابدئي طلب قطعتك'], cta2:['Enter the AI Atelier','ادخلي الأتيليه الذكي'],
   howEyebrow:['How it works','كيف تتم التجربة'], howTitle:['From a first idea to a finished piece.','من أول فكرة إلى قطعة مكتملة.'],
   homeCollEyebrow:['Shop the collections','تسوّقي من المجموعات'],
@@ -865,22 +1027,38 @@ var L = {
   pfNoReviews:['No reviews yet','لا توجد تقييمات بعد'],
   pfNoReviewsSub:['Reviews from shoppers will appear here once a custom order is complete.','ستظهر تقييمات المتسوقات هنا بعد اكتمال أول طلب.'],
   cmTitle:['Order a custom piece','اطلبي قطعة خاصة'], cmOcc:['Occasion','المناسبة'], cmDate:['Needed by','تحتاجينها بحلول'], cmIdea:['Describe your idea','صفي فكرتك'],
-  cmIdeaPh:['Colour, cut, embroidery…','اللون، القصّة، التطريز…'], cmSend:['Send and open the Fitting Room','أرسلي وافتحي غرفة القياس'],
+  cmIdeaPh:['Colour, cut, embroidery…','اللون، القصّة، التطريز…'], cmSend:['Send and open The Salon','أرسلي وافتحي الصالون'],
   atCut:['Silhouette','القصّة'], atFabric:['Fabric','القماش'], atColour:['Colour','اللون'], atEmb:['Embroidery','التطريز'],
   atDemo:['AI concepts are a starting point — your designer refines every line by hand before it\'s shared.','التصاميم بالذكاء الاصطناعي نقطة بداية — تُنقّح مصممتك كل خط بيدها قبل مشاركتها.'],
   atSketch:['Sketch','رسمة'], atRender:['Render','معاينة'],
   atConcepts:['AI concepts · tap to refine','اقتراحات الذكاء الاصطناعي · اضغطي للتعديل'],
   atBack:['Back to profile','رجوع للملف'],
-  slViewAs:['Channel','القناة'], chClients:['My shoppers','متسوقاتي'], chCircle:['Designers’ circle','مجلس المصممات'],
+  atSleeves:['Sleeves','الأكمام'], atLength:['Length','الطول'], atNeckline:['Neckline','الياقة'], atClosure:['Closure','الإغلاق'],
+  atMotif:['Embroidery motif','نقشة التطريز'], atThread:['Thread colour','لون خيط التطريز'], atPlacement:['Placement','موضع التطريز'],
+  atShayla:['Shayla','الشيلة'], atShaylaOn:['With shayla','مع شيلة'], atShaylaOff:['No shayla','بدون شيلة'],
+  atFront:['Front','الأمام'], atBackView:['Back','الخلف'],
+  atSheetTitle:['Design sheet','ورقة التصميم'], atSavedTitle:['Saved designs','التصاميم المحفوظة'],
+  atSaveDesign:['Save design','احفظي التصميم'], atSaved:['Saved ✓','تم الحفظ ✓'],
+  atGenerate:['Generate concepts with AI','ارسمي التصاميم بالذكاء الاصطناعي'], atGenerating:['Reading your description…','تقرأ وصفكِ الآن…'], atRegenerate:['Regenerate concepts','ارسمي من جديد'],
+  atAppliedFrom:['Applied from your description: ','تم تطبيق ما يلي من وصفكِ: '], atAppliedNone:['No specific details recognised — showing your current choices as three variations.','لم نتعرّف على تفاصيل محددة — نعرض اختياراتكِ الحالية بثلاثة تنويعات.'],
+  atConceptLabel:['Concept','تصميم'], atSavedEmpty:['No saved designs yet.','لا توجد تصاميم محفوظة بعد.'],
+  atReload:['Load','تحميل'], atDelete:['Delete','حذف'],
+  chClients:['My shoppers','متسوقاتي'], chCircle:['Designers’ circle','مجلس المصممات'],
   slSend:['Send','إرسال'],
-  nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['Fitting Room','غرفة القياس'], nInsights:['Insights','التحليلات'],
+  slOpenChat:['Open chat','افتحي المحادثة'], slBackToList:['Back to the list','رجوع للقائمة'],
+  slSelectFirst:['Select someone first.','اختاري أحدًا أولًا.'],
+  slPiecesFrom:['pieces · from','قطع · تبدأ من'],
+  slViewProfile:['View profile','عرض الملف'],
+  availNow:['Available now','متاحة الآن'], availSoon:['Back in 1 hour','تعود خلال ساعة'], availLater:['Away until tomorrow','غائبة حتى الغد'],
+  slCircleIntro:['One conversation with every designer on the platform.','محادثة واحدة مع كل مصممات المنصة.'],
+  nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['The Salon','الصالون'], nInsights:['Insights','التحليلات'],
   footStart:['Start a custom order','ابدئي طلبًا'], footJoin:['Apply as a designer','قدّمي كمصممة'], footBrowse:['Browse designers','تصفّحي المصممات'],
   footLine:['© 2026 The Showroom · Riyadh, Saudi Arabia','© 2026 ذا شوروم · الرياض، المملكة العربية السعودية'],
 
   /* ---- start-commission quiz (client onboarding) ---- */
   stEyebrow:['Start your custom order','ابدئي طلب قطعتك'],
   stTitle:['A few questions, then we’ll match you.','بضعة أسئلة، وبعدها نرشّح لكِ مصممة.'],
-  stSub:['This takes about a minute. Nothing is sent until you choose to open a Fitting Room with a designer.','يستغرق هذا دقيقة تقريبًا. لا يُرسل شيء إلا بعد اختيارك فتح غرفة قياس مع إحدى المصممات.'],
+  stSub:['This takes about a minute. Nothing is sent until you choose to open the Salon with a designer.','يستغرق هذا دقيقة تقريبًا. لا يُرسل شيء إلا بعد اختيارك فتح الصالون مع إحدى المصممات.'],
   stStepOcc:['Occasion','المناسبة'], stStepMood:['Style','الأسلوب'], stStepWhen:['Timing','التوقيت'], stStepYou:['Your details','بياناتكِ'], stStepMatch:['Your match','ترشيحكِ'],
   stQOcc:['What is the piece for?','ما المناسبة؟'],
   stQMood:['Which feels closest to you?','أيّ طابع أقرب لذوقكِ؟'],
@@ -895,7 +1073,7 @@ var L = {
   stIdea:['Anything else she should know?','أي تفاصيل إضافية تودّين إخبارها بها؟'],
   stIdeaPh:['Optional — colour, fabric, a reference you love…','اختياري — اللون، القماش، إلهام تحبينه…'],
   stQYou:['Last, who should your designer reach?','أخيرًا، بمن تتواصل مصممتكِ؟'],
-  stYouSub:['We only use this to open your Fitting Room and send you her reply.','نستخدم هذا فقط لفتح غرفة قياسكِ وإرسال ردّها لكِ.'],
+  stYouSub:['We only use this to open your Salon and send you her reply.','نستخدم هذا فقط لفتح صالونكِ وإرسال ردّها لكِ.'],
   stNameL:['Your name','اسمكِ'], stEmailL:['Email','البريد الإلكتروني'], stPhoneL:['Phone (with country code)','الجوال (مع رمز الدولة)'],
   stPassL:['Create a password','أنشئي كلمة مرور'],
   stWarnNameEmail:['Name and email are required so we can create your account.','الاسم والبريد الإلكتروني مطلوبان لإنشاء حسابكِ.'],
@@ -912,14 +1090,14 @@ var L = {
   /* ---- apply-as-a-designer wizard (merchant onboarding) ---- */
   jnEyebrow:['Apply as a designer','قدّمي كمصممة'],
   jnTitle:['Bring your atelier to The Showroom.','وصّلي أتيليهكِ بذا شوروم.'],
-  jnSub:['Five short steps, and your application reaches our team right away.','خمس خطوات قصيرة، ويصل طلبكِ لفريقنا مباشرة.'],
-  jnStep0:['Why join','لماذا تنضمين'], jnStep1:['Your atelier','أتيليهكِ'], jnStep2:['Your work','أعمالكِ'], jnStep3:['Verification','التحقق'], jnStep4:['Review','المراجعة'],
+  jnSub:['Three short steps, and your application reaches our team right away.','ثلاث خطوات قصيرة، ويصل طلبكِ لفريقنا مباشرة.'],
+  jnStep0:['Why join','لماذا تنضمين'], jnStep1:['Your details','تفاصيلكِ'], jnStepConfirm:['Confirm email','تأكيد البريد الإلكتروني'], jnStep4:['Review','المراجعة'],
   jnB0t:['Reach shoppers Kingdom-wide','وصول لمتسوقات في كل المملكة'], jnB0d:['Your profile is shown to shoppers looking for exactly your style.','يظهر ملفك لمتسوقات يبحثن عن أسلوبك تحديدًا.'],
   jnB1t:['Sketch and quote faster','ارسمي وسعّري أسرع'], jnB1d:['The AI Atelier turns a brief into concepts in minutes, so you spend your time refining, not starting from zero.','يحوّل الأتيليه الذكي الطلب إلى تصاميم خلال دقائق، فيتبقى لكِ وقت التعديل لا البدء من الصفر.'],
   jnB2t:['One place for every order','كل الطلبات في مكان واحد','0'],
   jnB2d:['Messages, approvals, measurements and your Insights dashboard, together.','المحادثات والموافقات والمقاسات ولوحة تحليلاتك، كلها في مكان واحد.'],
   jnStartCta:['Begin your application','ابدئي طلب التقديم'],
-  jnFeeNote:['Platform fee and payout schedule are confirmed during verification.','تُحدَّد عمولة المنصة وجدول الدفع أثناء التحقق.'],
+  jnFeeNote:['Platform fee and payout schedule are confirmed once your application is approved.','تُحدَّد عمولة المنصة وجدول الدفع بعد اعتماد طلبكِ.'],
   jnNameL:['Studio or designer name','اسم الأتيليه أو المصممة'],
   jnEmailL:['Email','البريد الإلكتروني'], jnPhoneL:['Phone (with country code)','الجوال (مع رمز الدولة)'],
   jnPassL:['Create a password','أنشئي كلمة مرور'],
@@ -944,22 +1122,44 @@ var L = {
   jnPhotosNotImg:['skipped — only images or PDF files are accepted','تم تجاهلها — يُقبل فقط ملفات الصور أو PDF'],
   jnPhotosMax:['You can upload up to 8 photos.','يمكنكِ رفع حتى 8 صور.'],
   jnPhotosRemove:['Remove','إزالة'],
-  jnDoc0:['A valid commercial or freelance (Maroof) registration','سجل تجاري أو توثيق حر (معروف) ساري'],
-  jnDoc1:['A national ID or Iqama for verification','هوية وطنية أو إقامة للتحقق'],
-  jnDoc2:['The photos of your work you just uploaded','صور أعمالكِ التي رفعتِها للتو'],
-  jnTermsL:['I understand the platform fee and terms are shared during verification, and I agree to be contacted about my application.',
-            'أتفهّم أن عمولة المنصة وشروطها تُشارَك أثناء التحقق، وأوافق على التواصل معي بخصوص طلبي.'],
+  jnTermsL:['I understand the platform fee and terms are shared once I\u2019m approved, and I agree to be contacted about my application.',
+            'أتفهّم أن عمولة المنصة وشروطها تُشارَك بعد اعتماد طلبي، وأوافق على التواصل معي بخصوص طلبي.'],
   jnSubmit:['Submit application','إرسال الطلب'],
   jnReviewName:['Name','الاسم'], jnReviewEmail:['Email','البريد الإلكتروني'], jnReviewPhone:['Phone','الجوال'], jnReviewCity:['City','المدينة'], jnReviewYears:['Experience','الخبرة'], jnReviewSpec:['Specialty','التخصص'], jnReviewLink:['Link','الرابط'], jnReviewPhotos:['Photos','الصور'],
-  jnDoneTitle:['Application received.','تم استلام طلبكِ.'],
-  jnDoneText:['Thank you — our team will review your application within a few business days and reach out by phone or email.',
-              'شكرًا لكِ — يراجع فريقنا طلبكِ خلال أيام عمل قليلة ويتواصل معكِ هاتفيًا أو عبر البريد.'],
-  jnDoneCta:['Back to home','العودة للرئيسية'],
-  reqMark:['required','مطلوب'],
+  optionalTag:['(optional)','(اختياري)'],
+  jnCodeL:['6-digit code','الرمز المكوّن من 6 أرقام'],
+  jnCodeSentTo:['We sent a 6-digit code to','أرسلنا رمزًا من 6 أرقام إلى'],
+  jnCodeResend:['Send a new code','إرسال رمز جديد'],
+  jnCodeResent:['A new code is on its way.','رمز جديد في طريقه إليكِ.'],
+  jnCodeWrong:['That code isn\u2019t right — check your inbox and try again.','هذا الرمز غير صحيح — تحققي من بريدكِ وحاولي مجددًا.'],
+  jnCodeEmpty:['Enter the 6-digit code we emailed you.','أدخلي الرمز المكوّن من 6 أرقام الذي أرسلناه إليكِ.'],
+  jnCodeVerifying:['Checking…','جارٍ التحقق…'],
+  jnCodeVerified:['Email confirmed ✓','تم تأكيد البريد الإلكتروني ✓'],
+  jnConfirmBtn:['Confirm','تأكيد'],
+  jnEmailChangedNote:['You changed your email — confirm it again before finishing.','غيّرتِ بريدكِ الإلكتروني — أكّديه مجددًا قبل الإنهاء.'],
+  jnFinish:['Finish','إنهاء'],
+  jnPendingEyebrow:['Application received','تم استلام الطلب'],
+  jnPendingTitle:['Your application is with our team.','طلبكِ الآن لدى فريقنا.'],
+  jnPendingText:['We review every new designer by hand — no automatic checks. We\u2019ll be in touch within a couple of business days, by email, to confirm you\u2019re live on The Showroom.',
+                 'نراجع كل مصممة جديدة بأنفسنا دون أي تحقق آلي. سنتواصل معكِ خلال يومي عمل تقريبًا عبر البريد لتأكيد ظهوركِ على ذا شوروم.'],
+  jnPendingBack:['Back to home','العودة للرئيسية'],
+
+  /* ---- designer landing page ("My account" for a logged-in designer) ---- */
+  dashCompleteL:['Profile complete','اكتمال الملف'],
+  dashReqTitle:['Your requests','طلباتكِ'],
+  dashTasksTitle:['To do','المهام'],
+  dashSocialTitle:['Social links','روابط التواصل'],
+  dashSocialSave:['Save links','حفظ الروابط'],
+  dashSocialBad:['A link must start with https://','يجب أن يبدأ الرابط بـ https://'],
+  dashSocialSaved:['Saved ✓','تم الحفظ ✓'],
+  reqStatus0:['New request','طلب جديد'], reqStatus1:['Sketching','قيد الرسم'], reqStatus2:['Awaiting client','بانتظار المتسوقة'], reqStatus3:['In tailoring','قيد التفصيل'], reqStatus4:['Delivered','تم التسليم'],
+  reqAction0:['Start sketching','ابدئي الرسم'], reqAction1:['Share with client','شاركي مع المتسوقة'], reqAction2:['Begin tailoring','ابدئي التفصيل'], reqAction3:['Mark delivered','تحديد كمسلَّمة'], reqAction4:['Completed','مكتمل'],
+  reqNeededBy:['Needed by','المطلوب بحلول'],
+  task0:['Upload at least 3 photos of your work','ارفعي 3 صور على الأقل من أعمالكِ'], task1:['Write about your work','اكتبي نبذة عن أعمالكِ'], task2:['Add a social link','أضيفي رابط تواصل اجتماعي'], task3:['Add your portfolio link','أضيفي رابط معرض أعمالكِ'], task4:['Reply to your first request','ردّي على أول طلب لكِ'],
 
   /* ---- designer log in ---- */
   dlEyebrow2:['Sign in','تسجيل الدخول'], dlTitle2:['Welcome back.','مرحبًا بعودتكِ.'],
-  dlSub2:['Sign in to see your custom orders, your Fitting Room messages, and your designer dashboard if you have one.','سجّلي الدخول لمتابعة طلباتكِ ورسائل غرفة القياس، ولوحة تحليلاتكِ إن كنتِ مصممة.'],
+  dlSub2:['Sign in to see your custom orders, your Salon messages, and your designer dashboard if you have one.','سجّلي الدخول لمتابعة طلباتكِ ورسائل الصالون، ولوحة تحليلاتكِ إن كنتِ مصممة.'],
   dlEmailL:['Email','البريد الإلكتروني'], dlPassL:['Password','كلمة المرور'], dlLoginCta:['Log in','تسجيل الدخول'],
   dlNote:['Not a designer yet?','لستِ مصممة بعد؟'], dlNoteShopper:['New here?','جديدة هنا؟'],
   dlWarn:['Enter your email and password to continue.','أدخلي بريدكِ الإلكتروني وكلمة المرور للمتابعة.'],
@@ -984,7 +1184,7 @@ var L = {
   acLikesEmpty:['Nothing liked yet — tap the heart on any piece to save it here.','لم تُعجبكِ أي قطعة بعد — اضغطي على القلب على أي قطعة لحفظها هنا.'],
   acViewedTitle:['Recently viewed','شُوهدت مؤخرًا'],
   acViewedEmpty:['Pieces you look at will appear here.','ستظهر هنا القطع التي تتصفّحينها.'],
-  acSignInCta:['View her Fitting Room','افتحي غرفة قياسها'],
+  acSignInCta:['View her Salon','افتحي صالونها'],
 
   /* ---- buying: add to cart + checkout (no payment gateway yet — a real
      team member follows up to confirm payment and measurements) ---- */
@@ -1012,6 +1212,16 @@ var L = {
 };
 
 function t(k){ return L[k] ? pick(L[k]) : k; }
+/* ---- required/optional field markers, shared by every form on the site:
+   a star right after a required label, an "(optional)" tag after an
+   optional one, and a one-line note above a form that uses either. Each
+   keeps its label and marker on one line inside a .field's flex column. */
+function reqLbl(key){ return '<span>'+t(key)+'<span class="req-star">*</span></span>'; }
+function optLbl(key){ return '<span>'+t(key)+' <span class="opt-tag">'+t('optionalTag')+'</span></span>'; }
+function reqNoteHtml(){ return '<p class="req-note"><span class="req-star">*</span>'+t('reqNote')+'</p>'; }
+function fieldErrorHtml(id){ return '<p class="field-error" id="'+id+'" hidden></p>'; }
+function showFieldError(id, msg){ var el=document.getElementById(id); if(el){ el.textContent=msg; el.hidden=false; } }
+function clearFieldErrors(ids){ ids.forEach(function(id){ var el=document.getElementById(id); if(el){ el.hidden=true; el.textContent=''; } }); }
 
 /* ---------------- static domain data ---------------- */
 var DESIGNERS = [
@@ -1030,9 +1240,19 @@ var CUTS = [
   {key:'flare', label:['Flare','كلوش'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-14 9c-5 4-8 9-9 16L2 182h96l-13-123c-1-7-4-12-9-16l-14-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M4 182h92'},
   {key:'bisht', label:['Bisht','بشت'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-14 9c-5 4-8 9-9 16L8 182h84l-11-123c-1-7-4-12-9-16l-14-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M10 182h80', cape:true}
 ];
-var FABRICS = [['Crepe','كريب'],['Nida','نيدا'],['Velvet','مخمل'],['Linen blend','مزيج كتان']];
+var FABRICS = [['Crepe','كريب'],['Nada','ندى'],['Velvet','مخمل'],['Linen blend','مزيج كتان']];
 var COLOURS = [['Black','أسود','#1C1A17'],['Navy','كحلي','#232D44'],['Burgundy','عنابي','#5E2430'],['Espresso','إسبريسو','#3E2C21'],['Olive','زيتي','#4C5234'],['Stone','حجري','#B7A787']];
 var EMBS = [['None','بدون',null],['Gold edging','حواف ذهبية','#B8903D'],['Tonal','نفس اللون','self']];
+/* ---- AI Atelier option set (Change 10): the extra controls beyond the
+   original cut/fabric/colour/emb, each one a real axis on the live
+   preview rather than decoration ---- */
+var SLEEVES = [['Fitted','ضيقة'],['Wide','واسعة'],['Bell','جرس']];
+var LENGTHS = [['Floor length','بطول الأرض'],['Ankle length','بطول الكاحل']];
+var NECKLINES = [['Round neck','ياقة دائرية'],['V-neck','ياقة V'],['Stand collar','ياقة واقفة']];
+var CLOSURES = [['Button front','أزرار أمامية'],['Zip front','سحاب أمامي'],['Open front','مفتوحة بلا إغلاق']];
+var MOTIFS = [['None','بدون'],['Floral','أزهار'],['Geometric','هندسي'],['Clean edging','حافة نظيفة']];
+var PLACEMENTS = [['Hem','الذيل'],['Cuffs','الأكمام'],['Neckline','الياقة'],['All over','كامل القطعة']];
+var EMB_THREADS = [['Gold','ذهبي','#B8903D'],['Tonal (matches fabric)','نفس لون القماش','self'],['Ivory','عاجي','#E8E1D3'],['Silver','فضي','#C7C7C7']];
 
 var COLLECTIONS = [
   [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1},PH.hoop,2400],
@@ -1040,7 +1260,7 @@ var COLLECTIONS = [
   [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1},PH.lace,1700],
   [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0},PH.satin,1250],
   [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1},PH.emb,2100],
-  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nida','يومي · نيدا'],{cut:0,colour:1,emb:0},PH.silk,980]
+  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nada','يومي · ندى'],{cut:0,colour:1,emb:0},PH.silk,980]
 ];
 var BESPOKE = [
   [['Wedding guest abaya','عباية لحضور زواج'],['Made for a shopper','صُممت لمتسوقة'],{cut:1,colour:2,emb:1},PH.abaya1],
@@ -1052,14 +1272,17 @@ var CITIES = [['Riyadh','الرياض'],['Jeddah','جدة'],['Dammam','الدم�
 
 /* ---------------- state ---------------- */
 var S = {
-  lang:'en', role:'client', screen:'home', designer:'noor',
+  lang:'en', theme:'dark', role:'client', screen:'home', designer:'noor',
   loggedIn:false, authUser:null,
   dtab:0, cut:1, fabric:0, colour:2, emb:1, mode:'sketch', gen:'idle', pickK:0, brief:null,
-  channel:'clients', thread:0, read:{},
+  sleeves:0, length:0, neckline:0, closure:2, motif:1, placement:0, embThread:0, shayla:true, view:'front', genApplied:null, savedDesigns:null,
+  channel:'clients', thread:0, read:{}, salonStep:'boxes', salonPick:null,
   draft:'', rating:0, ratingD:0, liked:{0:true}, likedD:{1:true},
   extra:{0:[],1:[],2:[]}, extraD:[],
   stStep:0, stOcc:0, stMood:0, stDate:'', stBudget:0, stIdea:'', stName:'', stEmail:'', stPhone:'', stPassword:'',
-  jnStep:0, jn:{name:'',email:'',phone:'',password:'',city:0,years:'',spec:'',link:'',about:'',docsAck:false,termsAck:false,photos:[]}, jnDone:false,
+  jnStep:0, jn:{name:'',email:'',phone:'',password:'',city:0,years:'',spec:'',link:'',about:'',termsAck:false,photos:[]}, jnDone:false,
+  jnEmailLocked:'', jnCode:'', jnCodeError:false, jnCodeErrorMsg:'', jnCodeBusy:false, jnCodeJustResent:false,
+  jnEmailEditingOnReview:false, jnReviewEmailDraft:'',
   dlEmail:'', dlError:false, dlErrorMsg:'', dlBusy:false,
   /* ---- shopper piece likes + recently-viewed, and the lightweight quick sign-up on the sign-in screen ---- */
   pieceLikes:{}, viewedPieces:[],
@@ -1067,7 +1290,15 @@ var S = {
   /* ---- cart + checkout (no payment gateway yet; a real order request is
      logged and the team follows up to arrange payment) ---- */
   cart:{}, cartStep:'cart', cartName:'', cartPhone:'', cartCity:0, cartAddress:'', cartEmail:'', cartPassword:'',
-  cartError:false, cartErrorMsg:'', cartBusy:false
+  cartError:false, cartErrorMsg:'', cartBusy:false,
+  /* ---- the "register on first action" gate: a visitor browses freely,
+     and only taking a real action (cart, like, custom order, atelier
+     generate/save/send, open a chat) opens this pop-up; picking "Continue
+     as a client" resumes the action right after she signs up. ---- */
+  pendingGateAction:null, gateName:'', gateEmail:'', gatePassword:'', gateError:false, gateErrorMsg:'', gateBusy:false,
+  /* ---- designer landing page ("My account" for a designer) ---- */
+  designerApp:null, designerAppLoading:false,
+  dashReqStatus:{0:0, 1:2, 2:3}, dashTasksDone:{}, dashSocialBusy:false
 };
 
 function describe(d){
@@ -1076,31 +1307,261 @@ function describe(d){
   var embTxt = (li===1 ? 'تطريز: ' : 'embroidery: ') + EMBS[d.emb][li];
   return [FABRICS[fabric][li], COLOURS[d.colour][li], CUTS[d.cut].label[li], embTxt].join(sep);
 }
+/* A fuller description for the Atelier's own design sheet, covering every
+   option on the new, richer option set (not just the original four). */
+function describeFull(o){
+  var sep = li===1 ? '، ' : ', ';
+  var parts = [CUTS[o.cut].label[li], FABRICS[o.fabric][li], COLOURS[o.colour][li], SLEEVES[o.sleeves][li], LENGTHS[o.length][li], NECKLINES[o.neckline][li], CLOSURES[o.closure][li]];
+  parts.push(MOTIFS[o.motif][li] === MOTIFS[0][li] ? (li===1?'بدون تطريز':'no embroidery') : MOTIFS[o.motif][li]+' ('+EMB_THREADS[o.embThread][li]+', '+PLACEMENTS[o.placement][li]+')');
+  parts.push(o.shayla ? (li===1?'مع شيلة متناسقة':'with a matching shayla') : (li===1?'بدون شيلة':'no shayla'));
+  return parts.join(sep);
+}
 
-/* ---------------- sketch drawing (Atelier "sketch" mode + Salon shared sketches only) ---------------- */
-function sketchSVG(opts){
+/* ---------------- describe-and-generate: read the typed brief and turn
+   recognised words into real option changes (Change 10). Order inside each
+   list matters — more specific phrases are checked before the general ones
+   they contain (e.g. "semi-flare" before bare "flare"). ---------------- */
+function matchBriefToOptions(text){
+  text = (text||'').toLowerCase();
+  var applied = {}, notes = [];
+  function firstMatch(checks, key, labelOf){
+    for(var i=0;i<checks.length;i++){
+      var kws = checks[i].kws;
+      for(var j=0;j<kws.length;j++){
+        if(kws[j] && text.indexOf(kws[j].toLowerCase())!==-1){
+          applied[key] = checks[i].i;
+          notes.push(labelOf(checks[i].i));
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+  firstMatch([
+    {i:3, kws:['bisht','بشت']},
+    {i:1, kws:['semi-flare','semiflare','semi flare','نص كلوش']},
+    {i:2, kws:['flare','flared','كلوش']},
+    {i:0, kws:['straight','مستقيم']}
+  ], 'cut', function(i){ return CUTS[i].label[li]; });
+  firstMatch([
+    {i:2, kws:['velvet','مخمل']},
+    {i:3, kws:['linen','كتان']},
+    {i:1, kws:['nada','ندى']},
+    {i:0, kws:['crepe','كريب']}
+  ], 'fabric', function(i){ return FABRICS[i][li]; });
+  firstMatch([
+    {i:2, kws:['burgundy','wine','عنابي']},
+    {i:3, kws:['espresso','chocolate','brown','إسبريسو','بني']},
+    {i:4, kws:['olive','green','زيتي','أخضر']},
+    {i:5, kws:['stone','beige','sand','light colour','فاتح','بيج','حجري']},
+    {i:1, kws:['navy','كحلي']},
+    {i:0, kws:['black','أسود']},
+    {i:2, kws:['dark colour','deep colour','غامق']}
+  ], 'colour', function(i){ return COLOURS[i][li]; });
+  firstMatch([
+    {i:1, kws:['wide sleeve','أكمام واسعة','واسعة']},
+    {i:2, kws:['bell sleeve','جرس']},
+    {i:0, kws:['fitted sleeve','slim sleeve','ضيقة']}
+  ], 'sleeves', function(i){ return SLEEVES[i][li]; });
+  firstMatch([
+    {i:1, kws:['ankle length','ankle-length','short','cropped','كاحل','قصير']},
+    {i:0, kws:['floor length','floor-length','long','طويل','أرض']}
+  ], 'length', function(i){ return LENGTHS[i][li]; });
+  firstMatch([
+    {i:1, kws:['v-neck','vneck','v neck']},
+    {i:2, kws:['stand collar','collar','ياقة واقفة','كولر']},
+    {i:0, kws:['round neck','دائري']}
+  ], 'neckline', function(i){ return NECKLINES[i][li]; });
+  firstMatch([
+    {i:1, kws:['zip','zipper','سحاب']},
+    {i:2, kws:['open front','no closure','مفتوحة']},
+    {i:0, kws:['button','أزرار']}
+  ], 'closure', function(i){ return CLOSURES[i][li]; });
+  var motifMatched = firstMatch([
+    {i:3, kws:['edging','trim','حواف']},
+    {i:2, kws:['geometric','هندسي']},
+    {i:1, kws:['floral','flowers','أزهار','ورد']},
+    {i:0, kws:['no embroidery','without embroidery','بدون تطريز']}
+  ], 'motif', function(i){ return MOTIFS[i][li]; });
+  if(!motifMatched && (text.indexOf('embroidery')!==-1 || text.indexOf('تطريز')!==-1)){
+    applied.motif = 1; notes.push(MOTIFS[1][li]);
+  }
+  if(applied.motif !== 0){
+    if(text.indexOf('heavy embroidery')!==-1 || text.indexOf('all over')!==-1 || text.indexOf('all-over')!==-1 || text.indexOf('كامل')!==-1){ applied.placement = 3; }
+    else if(text.indexOf('light embroidery')!==-1 || text.indexOf('خفيف')!==-1){ applied.placement = 0; }
+  }
+  firstMatch([
+    {i:3, kws:['silver','فضي']},
+    {i:2, kws:['ivory','عاجي']},
+    {i:1, kws:['tonal','same colour','نفس اللون']},
+    {i:0, kws:['gold','ذهبي']}
+  ], 'embThread', function(i){ return EMB_THREADS[i][li]; });
+  if(text.indexOf('no shayla')!==-1 || text.indexOf('without a shayla')!==-1 || text.indexOf('بدون شيلة')!==-1 || text.indexOf('بلا شيلة')!==-1){
+    applied.shayla = false; notes.push(li===1?'بدون شيلة':'no shayla');
+  } else if(text.indexOf('shayla')!==-1 || text.indexOf('شيلة')!==-1){
+    applied.shayla = true; notes.push(li===1?'مع شيلة':'with a shayla');
+  }
+  return {applied:applied, notes:notes};
+}
+
+/* ---------------- colour helpers for fabric-specific rendering ---------------- */
+function hexToRgb(hex){ hex=(hex||'#000000').replace('#',''); if(hex.length===3) hex=hex.split('').map(function(c){return c+c;}).join(''); var n=parseInt(hex,16)||0; return [(n>>16)&255,(n>>8)&255,n&255]; }
+function rgbToHex(r,g,b){ function h(x){ x=Math.max(0,Math.min(255,Math.round(x))); var s=x.toString(16); return s.length<2?'0'+s:s; } return '#'+h(r)+h(g)+h(b); }
+function shadeHex(hex, amt){ var c=hexToRgb(hex); return rgbToHex(c[0]+amt*2.55, c[1]+amt*2.55, c[2]+amt*2.55); }
+
+/* ---------------- garment drawing: Atelier canvas (sketch + render modes)
+   and Salon shared-sketch bubbles share this one renderer. style:'sketch'
+   (default, used by the Salon chat bubbles and older seeded designs) draws
+   a loose line-art concept; style:'render' draws the fuller, fabric-aware
+   preview used on the Atelier's own canvas. Every option below is a real
+   parameter, not decoration, so the preview updates live as any of them
+   change. ---------------- */
+var _svgUid = 0;
+function hemAt(cut, y){
+  var m = cut.hem.match(/M([\-\d.]+) [\-\d.]+h([\-\d.]+)/);
+  return m ? ('M'+m[1]+' '+y+'h'+m[2]) : cut.hem;
+}
+var SLEEVE_SHAPES = [
+  'M34,20 L24,86 L31,90 L40,23 Z',
+  'M33,20 L14,90 L28,95 L40,24 Z',
+  'M33,20 L6,96 L26,100 L40,24 Z'
+];
+var SLEEVE_CUFF = [[27.5,88],[21,92.5],[16,98]];
+function fabricFillDef(id, hex, fabricIdx){
+  if(fabricIdx===1){ // nida: a light diagonal sheen
+    return '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+      '<stop offset="0" stop-color="'+shadeHex(hex,16)+'"/>'+
+      '<stop offset="0.55" stop-color="'+hex+'"/>'+
+      '<stop offset="1" stop-color="'+shadeHex(hex,6)+'"/>'+
+      '</linearGradient>';
+  }
+  if(fabricIdx===2){ // velvet: deep shadow with a soft highlight, for visible depth
+    return '<radialGradient id="'+id+'" cx="35%" cy="22%" r="90%">'+
+      '<stop offset="0" stop-color="'+shadeHex(hex,22)+'"/>'+
+      '<stop offset="42%" stop-color="'+hex+'"/>'+
+      '<stop offset="100%" stop-color="'+shadeHex(hex,-24)+'"/>'+
+      '</radialGradient>';
+  }
+  if(fabricIdx===3){ // linen blend: lower opacity + a faint woven crosshatch
+    return '<pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
+      '<rect width="5" height="5" fill="'+hex+'" fill-opacity="0.68"/>'+
+      '<path d="M0,0 L0,5" stroke="'+shadeHex(hex,-12)+'" stroke-width="0.5" stroke-opacity="0.45"/>'+
+      '</pattern>';
+  }
+  // crepe (0): flat and matte, no sheen
+  return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+hex+'"/><stop offset="1" stop-color="'+hex+'"/>'+
+    '</linearGradient>';
+}
+function motifMark(motif, hex, x, y, scale){
+  if(motif===1){ // floral: a tiny four-point cluster
+    return '<g transform="translate('+x+','+y+') scale('+scale+')">'+
+      '<circle r="1.3" fill="'+hex+'"/><circle cx="2.3" r="0.95" fill="'+hex+'" fill-opacity="0.78"/>'+
+      '<circle cx="-2.3" r="0.95" fill="'+hex+'" fill-opacity="0.78"/><circle cy="2.1" r="0.95" fill="'+hex+'" fill-opacity="0.78"/>'+
+      '</g>';
+  }
+  if(motif===2){ // geometric: a small diamond
+    return '<path transform="translate('+x+','+y+') scale('+scale+')" d="M0,-2.1 L2.1,0 L0,2.1 L-2.1,0 Z" fill="'+hex+'"/>';
+  }
+  return '';
+}
+function embroideryGroup(motif, hex, placement, cut, hemY, mirror){
+  if(motif===0) return '';
+  var out = '';
+  if(motif===3){ // clean edging: a crisp line, not discrete marks
+    if(placement===0||placement===3) out += '<path d="'+hemAt(cut,hemY)+'" stroke="'+hex+'" stroke-width="2.2" fill="none"/>';
+    if(placement===2||placement===3) out += '<path d="M40,13 Q50,23 60,13" stroke="'+hex+'" stroke-width="1.6" fill="none"/>';
+    if(placement===1||placement===3) out += '<path d="M'+(mirror[0][0]-3)+','+mirror[0][1]+' Q'+mirror[0][0]+','+(mirror[0][1]+3)+' '+(mirror[0][0]+3)+','+mirror[0][1]+'" stroke="'+hex+'" stroke-width="1.6" fill="none"/>'
+      +'<path d="M'+(mirror[1][0]-3)+','+mirror[1][1]+' Q'+mirror[1][0]+','+(mirror[1][1]+3)+' '+(mirror[1][0]+3)+','+mirror[1][1]+'" stroke="'+hex+'" stroke-width="1.6" fill="none"/>';
+    return out;
+  }
+  if(placement===0||placement===3){
+    for(var i=0;i<5;i++){ var hx = 22+i*14; if(hx<96) out += motifMark(motif, hex, hx, hemY-7, 1); }
+  }
+  if(placement===2||placement===3){ out += motifMark(motif, hex, 50, 17, 0.85); }
+  if(placement===1||placement===3){
+    out += motifMark(motif, hex, mirror[0][0], mirror[0][1], 0.85);
+    out += motifMark(motif, hex, mirror[1][0], mirror[1][1], 0.85);
+  }
+  if(placement===3){
+    [[34,52],[66,52],[42,78],[58,78],[50,104]].forEach(function(p){ if(p[1]<hemY-10) out += motifMark(motif, hex, p[0], p[1], 0.7); });
+  }
+  return out;
+}
+function sketchSVG(opts, style){
   opts = opts || {};
-  var cut = CUTS[opts.cut==null?S.cut:opts.cut];
-  var colourHex = COLOURS[opts.colour==null?S.colour:opts.colour][2];
+  style = style === 'render' ? 'render' : 'sketch';
+  var cutIdx = opts.cut==null?S.cut:opts.cut;
+  var cut = CUTS[cutIdx];
+  var fabricIdx = opts.fabric==null ? (S.fabric==null?0:S.fabric) : opts.fabric;
+  var colourIdx = opts.colour==null?S.colour:opts.colour;
+  var colourHex = COLOURS[colourIdx][2];
   var embIdx = opts.emb==null?S.emb:opts.emb;
-  var embHex = EMBS[embIdx][2]; if(embHex==='self') embHex = colourHex;
-  var fillOp = 0.1;
-  var inkW = 1;
-  var guide = '<path d="M50 4v180M8 46h84M8 182h84" stroke="#B7A787" stroke-width="0.4" stroke-dasharray="2 2" fill="none" opacity="0.6"/>';
-  var cape = cut.cape ? '<path d="M26 48L2 128l13 4 15-58zM74 48l24 80-13 4-15-58z" fill="'+colourHex+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>' : '';
-  var emb = embIdx!==0 ? '<path d="'+cut.hem+'" stroke="'+embHex+'" stroke-width="2.4" fill="none"/><path d="M40 36c3 4 14 4 20 0M50 46v36" stroke="'+embHex+'" stroke-width="1.3" fill="none" stroke-dasharray="3 1.5"/>' : '';
-  var centerline = '<path d="M50 48v134" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.6"/>';
-  return '<svg viewBox="0 0 100 196" style="height:100%; max-height:380px; color:#2E2A22" role="img" aria-label="'+(li===1?'رسمة تخطيطية للقطعة':'A rough sketch of the piece')+'">'+guide+cape+
-    '<path d="'+cut.top+'" fill="'+colourHex+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>'+
-    centerline+emb+'</svg>';
+  var motif = opts.motif==null ? (embIdx===0?0:1) : opts.motif;
+  var threadIdx = opts.embThread==null ? 0 : opts.embThread;
+  var threadHex = EMB_THREADS[threadIdx][2]; if(threadHex==='self') threadHex = colourHex;
+  if(motif!==0 && opts.emb==null){ var legacyHex = EMBS[embIdx][2]; if(legacyHex){ threadHex = legacyHex==='self'?colourHex:legacyHex; } }
+  var placement = opts.placement==null ? 3 : opts.placement;
+  var sleeves = opts.sleeves==null ? 0 : opts.sleeves;
+  var lengthIdx = opts.length==null ? 0 : opts.length;
+  var neckline = opts.neckline==null ? 0 : opts.neckline;
+  var closure = opts.closure==null ? (style==='render'?0:2) : opts.closure;
+  var shayla = opts.shayla==null ? false : opts.shayla;
+  var view = opts.view==='back' ? 'back' : 'front';
+  var uid = 'sv'+(_svgUid++);
+  var hemY = lengthIdx===1 ? 158 : 182;
+
+  var isRender = style === 'render';
+  var fillOp = isRender ? 1 : 0.12;
+  var inkW = isRender ? 0.6 : 1;
+  var fillId = 'fill'+uid;
+  var defs = isRender ? ('<defs>'+fabricFillDef(fillId, colourHex, fabricIdx)+'</defs>') : '';
+  var fill = isRender ? ('url(#'+fillId+')') : colourHex;
+
+  var guide = isRender ? '' : '<path d="M50 4v180M8 46h84M8 182h84" stroke="#B7A787" stroke-width="0.4" stroke-dasharray="2 2" fill="none" opacity="0.6"/>';
+  var head = '<ellipse cx="50" cy="-8" rx="11" ry="13" fill="'+(isRender?'#DCCFBB':'none')+'" fill-opacity="0.45" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.4"/>'+
+    '<path d="M45,3 L45,12 M55,3 L55,12" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.3" fill="none"/>';
+  var cape = cut.cape ? '<path d="M26 48L2 128l13 4 15-58zM74 48l24 80-13 4-15-58z" fill="'+fill+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>' : '';
+
+  var sleeveShape = SLEEVE_SHAPES[sleeves];
+  var sleeveLeft = '<path d="'+sleeveShape+'" fill="'+fill+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>';
+  var sleeveRight = '<g transform="translate(100,0) scale(-1,1)"><path d="'+sleeveShape+'" fill="'+fill+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/></g>';
+  var cuffL = SLEEVE_CUFF[sleeves], cuffR = [100-SLEEVE_CUFF[sleeves][0], SLEEVE_CUFF[sleeves][1]];
+
+  var neckStroke = view==='front' ? [
+    '<path d="M42,13 Q50,21 58,13" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>',
+    '<path d="M42,13 L50,24 L58,13" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>',
+    '<path d="M43,10 L43,18 M57,10 L57,18 M43,10 Q50,6 57,10" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>'
+  ][neckline] : '<path d="M44,12 Q50,16 56,12" fill="none" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.25"/>';
+
+  var closureMark = '';
+  if(view==='front'){
+    if(closure===0){ var dots=''; for(var dy=26; dy<hemY-6; dy+=16){ dots += '<circle cx="50" cy="'+dy+'" r="1.1" fill="currentColor" fill-opacity="0.5"/>'; } closureMark = dots; }
+    else if(closure===1){ closureMark = '<path d="M50 '+24+' L50 '+(hemY-6)+'" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1 2" fill="none" stroke-opacity="0.6"/>'; }
+  } else {
+    closureMark = '<path d="M50 24 L50 '+(hemY-6)+'" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.2" fill="none"/>';
+  }
+
+  /* embroidery "at the neckline" isn't visible from behind, so the back
+     view quietly falls back to the hem/all-over portion instead */
+  var embPlacementUsed = (view==='back' && placement===2) ? 0 : placement;
+  var emb = embroideryGroup(motif, threadHex, embPlacementUsed, cut, hemY, [cuffL, cuffR]);
+
+  var shaylaShape = shayla ? '<path d="M29,-19 Q50,-31 71,-19 L76,11 Q68,2 64,-3 Q50,-11 36,-3 Q32,2 24,11 Z" fill="'+fill+'" fill-opacity="'+(isRender?0.92:0.14)+'" stroke="currentColor" stroke-width="'+inkW+'" stroke-opacity="0.6"/>' : '';
+
+  var clipId = 'clip'+uid;
+  var clip = '<clipPath id="'+clipId+'"><rect x="-26" y="-32" width="152" height="'+(hemY+40)+'"/></clipPath>';
+  var hemLine = '<path d="'+hemAt(cut,hemY)+'" stroke="currentColor" stroke-width="'+(isRender?1.1:0.7)+'" stroke-opacity="0.7" fill="none"/>';
+
+  var body = '<g clip-path="url(#'+clipId+')">'+cape+sleeveLeft+sleeveRight+
+    '<path d="'+cut.top+'" fill="'+fill+'" fill-opacity="'+fillOp+'" stroke="currentColor" stroke-width="'+inkW+'"/>'+
+    closureMark+emb+'</g>'+hemLine;
+
+  var label = view==='back' ? (li===1?'الخلف':'Back') : (li===1?'الأمام':'Front');
+  return '<svg viewBox="-26 -34 152 224" style="display:block; color:#2E2A22" role="img" aria-label="'+(li===1?'معاينة القطعة · ':'Piece preview · ')+label+'">'+
+    defs+clip+guide+head+shaylaShape+neckStroke+body+'</svg>';
 }
 function miniSketch(d){ return sketchSVG({cut:d.cut, colour:d.colour, emb:d.emb}); }
-function renderPhotoFor(colourIdx,embIdx){
-  if(embIdx>=1 && (colourIdx===2 || colourIdx===3)) return PH.pattern;
-  if(embIdx>=1) return PH.abaya2;
-  if(colourIdx>=4) return PH.satin;
-  return PH.abaya1;
-}
 
 /* ---------------- render: shell ---------------- */
 function applyLang(){
@@ -1110,6 +1571,10 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
   document.querySelectorAll('#langSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===S.lang); });
+}
+function applyTheme(){
+  document.body.setAttribute('data-theme', S.theme === 'light' ? 'light' : 'dark');
+  document.querySelectorAll('#themeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.themeBtn===S.theme); });
 }
 
 function renderNav(){
@@ -1144,9 +1609,31 @@ function go(screen){
   if(screen === 'insights' && S.role !== 'designer') screen = 'dlogin';
   if(screen === 'account' && !(S.loggedIn && S.role !== 'designer')) screen = 'dlogin';
   if(screen === 'cart' && S.role === 'designer') screen = 'insights';
+  if(screen === 'salon'){ S.salonStep = 'boxes'; S.salonPick = null; }
   S.screen = screen;
   renderAll();
   window.scrollTo({top:0, behavior:'smooth'});
+}
+/* A few places link straight to a specific designer's chat (her public
+   profile, the "message your shoppers" insights card). The Salon still
+   opens on boxes for ordinary navigation, but an explicit "message her" /
+   "message them" click should land directly in that conversation rather
+   than making her re-pick the same box. */
+function openSalonChatWith(threadIdx, channel){
+  requireAuth(function(){
+    S.channel = channel || 'clients';
+    if(S.channel === 'clients'){ S.thread = threadIdx; S.read[threadIdx] = true; }
+    go('salon');
+    S.salonStep = 'chat';
+    renderAll();
+  });
+}
+/* Shared by every [data-go] button on the site: starting a custom order is
+   the one navigation target that's a gated action (she needs an account to
+   actually place one) — everything else is free browsing. */
+function dataGoHandler(target){
+  if(target === 'start'){ requireAuth(function(){ go('start'); }); }
+  else { go(target); }
 }
 function playEnter(el){
   if(!el) return;
@@ -1171,7 +1658,7 @@ function renderHome(){
   var pillars = [
     ['needle', ['Designer profiles','ملفات المصممات'], ['Her story, her collections, her bespoke work and verified shopper reviews in one place.','قصتها ومجموعاتها وأعمالها الخاصة وتقييمات متسوقاتها الموثّقات في مكان واحد.'], ['Meet them','تعرّفي عليهن'], 'designers'],
     ['spark', ['AI Atelier','الأتيليه الذكي'], ['Shoppers sketch their idea with AI, and designers turn briefs into concepts and refine cut, fabric and embroidery.','ترسم المتسوقة فكرتها بالذكاء الاصطناعي، وتحوّل المصممة الطلب إلى تصاميم وتعدّل القصّة والقماش والتطريز.'], isD?['Open the atelier','افتحي الأتيليه']:['Sketch your idea','ارسمي فكرتك'], 'atelier'],
-    ['fold', ['The Fitting Room','غرفة القياس'], ['A private channel to share ideas, feedback and ratings until the design is exactly right.','قناة خاصة لمشاركة الأفكار والملاحظات والتقييمات حتى يكتمل التصميم.'], ['Open the Fitting Room','افتحي غرفة القياس'], 'salon']
+    ['fold', ['The Salon','الصالون'], ['A private channel to share ideas, feedback and ratings until the design is exactly right.','قناة خاصة لمشاركة الأفكار والملاحظات والتقييمات حتى يكتمل التصميم.'], ['Open the Salon','افتحي الصالون'], 'salon']
   ];
   document.getElementById('pillars').innerHTML = pillars.map(function(p){
     return '<button type="button" class="pillar" data-go="'+p[4]+'"><span class="icon">'+PILLAR_ICONS[p[0]]+'</span><h3>'+p[1][li]+'</h3><span class="lede">'+p[2][li]+'</span><span class="cta">'+p[3][li]+' '+(li===1?'←':'→')+'</span></button>';
@@ -1180,14 +1667,14 @@ function renderHome(){
   var how = [
     [['Share your brief','شاركي طلبك'],['Tell the designer the occasion, the mood and the date.','أخبري المصممة بالمناسبة والأسلوب والتاريخ.']],
     [['She sketches with AI','ترسم بالذكاء الاصطناعي'],['Concepts arrive quickly, each refined by her own hand.','تصلك التصاميم بسرعة، وكل واحد منها بلمستها.']],
-    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your private Fitting Room.','قيّمي وعلّقي وتبادلي الأفكار في غرفة قياسك الخاصة.']],
+    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your Salon.','قيّمي وعلّقي وتبادلي الأفكار في صالونكِ.']],
     [['Tailored to you','تُفصَّل على مقاسك'],['The approved design is made to your measurements.','يُنفَّذ التصميم المعتمد على مقاسك.']]
   ];
   document.getElementById('howGrid').innerHTML = how.map(function(h,i){
     return '<div class="how-step"><span class="n">'+ROMAN[i]+'</span><strong>'+h[0][li]+'</strong><span class="t">'+h[1][li]+'</span></div>';
   }).join('');
 
-  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ go(b.dataset.go); }; });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ dataGoHandler(b.dataset.go); }; });
 
   var homeGrid = document.getElementById('homeCollGrid');
   var tagText = t('homeCollTag');
@@ -1219,8 +1706,8 @@ function renderProfile(){
   document.getElementById('pfBio').textContent = d.bio[li];
   var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة','✓ ترسم بالأتيليه الذكي'] : ['✓ Verified designer','✓ Accepts custom orders','✓ Sketches in the AI Atelier'];
   document.getElementById('pfBadges').innerHTML = badges.map(function(b){ return '<span class="badge">'+b+'</span>'; }).join('');
-  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي غرفة قياس معها':'Open her Fitting Room';
-  cta1.onclick = function(){ go('salon'); };
+  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي صالونها':'Open her Salon';
+  cta1.onclick = function(){ var idx = DESIGNERS.indexOf(d); openSalonChatWith(idx<0?0:idx, 'clients'); };
   var cta2 = document.getElementById('pfCta2'); cta2.textContent = isD ? (li===1?'شاهدي كيف ترسم بالذكاء الاصطناعي':'See how she sketches with AI') : (li===1?'ارسمي فكرتك بالذكاء الاصطناعي':'Sketch your idea with AI');
   cta2.onclick = function(){ go('atelier'); };
 
@@ -1249,11 +1736,13 @@ function renderProfile(){
   if(S.stDate) cmDate.value = S.stDate;
   var cmIdea = document.getElementById('cmIdea');
   if(S.stIdea && !cmIdea.value) cmIdea.value = S.stIdea;
+  cmIdea.oninput = function(){ clearFieldErrors(['cmIdeaErr']); };
   if(S.stOcc!=null){ var occSel = document.getElementById('cmOcc'); occSel.selectedIndex = S.stOcc; }
   document.getElementById('cmSend').onclick = function(){
     var idea = document.getElementById('cmIdea').value.trim();
-    if(idea){ S.extra[0] = S.extra[0].concat([{from:S.role, text:idea}]); }
-    S.thread = 0; go('salon');
+    if(!idea){ showFieldError('cmIdeaErr', t('cartWarnFields')); return; }
+    S.extra[0] = S.extra[0].concat([{from:S.role, text:idea}]);
+    openSalonChatWith(0, 'clients');
   };
 }
 function starsHtml(n, fillColor){
@@ -1262,8 +1751,61 @@ function starsHtml(n, fillColor){
 }
 
 /* ---------------- render: atelier ---------------- */
+function currentAtelierOpts(){
+  return {cut:S.cut, fabric:S.fabric, colour:S.colour, emb:S.emb, sleeves:S.sleeves, length:S.length,
+    neckline:S.neckline, closure:S.closure, motif:S.motif, embThread:S.embThread, placement:S.placement,
+    shayla:S.shayla, view:S.view};
+}
+function swatchGroup(elId, key, arr, labelOf, cols){
+  document.getElementById(elId).innerHTML = arr.map(function(item,i){
+    return '<button type="button" class="swatch-opt" data-pick="'+key+'" data-i="'+i+'" aria-pressed="'+(S[key]===i)+'">'+labelOf(item)+'</button>';
+  }).join('');
+}
+function renderDesignSheet(o){
+  var rows = [
+    [t('atCut'), CUTS[o.cut].label[li]], [t('atSleeves'), SLEEVES[o.sleeves][li]], [t('atLength'), LENGTHS[o.length][li]],
+    [t('atNeckline'), NECKLINES[o.neckline][li]], [t('atClosure'), CLOSURES[o.closure][li]],
+    [t('atFabric'), FABRICS[o.fabric][li]], [t('atColour'), COLOURS[o.colour][li]],
+    [t('atMotif'), MOTIFS[o.motif][li]]
+  ];
+  if(o.motif!==0){ rows.push([t('atThread'), EMB_THREADS[o.embThread][li]]); rows.push([t('atPlacement'), PLACEMENTS[o.placement][li]]); }
+  rows.push([t('atShayla'), o.shayla ? t('atShaylaOn') : t('atShaylaOff')]);
+  document.getElementById('designSheetList').innerHTML = rows.map(function(r){
+    return '<dt class="lede" style="font-weight:600">'+r[0]+'</dt><dd style="margin:0">'+r[1]+'</dd>';
+  }).join('');
+}
+function renderSavedDesigns(){
+  var list = S.savedDesigns || [];
+  var wrap = document.getElementById('savedDesignsWrap');
+  wrap.hidden = list.length === 0;
+  document.getElementById('savedDesignsGrid').innerHTML = list.map(function(d,i){
+    return '<div class="concept" style="cursor:default">'+sketchSVG(d, 'render')+
+      '<strong>'+(d.savedAt||'')+'</strong>'+
+      '<div style="display:flex; gap:8px; justify-content:center; margin-block-start:4px">'+
+      '<button type="button" class="join-link" data-load="'+i+'">'+t('atReload')+'</button>'+
+      '<button type="button" class="join-link" data-del="'+i+'">'+t('atDelete')+'</button>'+
+      '</div></div>';
+  }).join('');
+  document.querySelectorAll('#savedDesignsGrid [data-load]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = list[Number(b.dataset.load)];
+      S.cut=d.cut; S.fabric=d.fabric; S.colour=d.colour; S.emb=d.emb; S.sleeves=d.sleeves; S.length=d.length;
+      S.neckline=d.neckline; S.closure=d.closure; S.motif=d.motif; S.embThread=d.embThread; S.placement=d.placement;
+      S.shayla=d.shayla; S.pickK=0;
+      renderAtelier();
+    });
+  });
+  document.querySelectorAll('#savedDesignsGrid [data-del]').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.savedDesigns.splice(Number(b.dataset.del), 1);
+      saveLocalJSON('showroom_saved_designs', S.savedDesigns);
+      renderSavedDesigns();
+    });
+  });
+}
 function renderAtelier(){
   var isD = S.role === 'designer';
+  if(S.savedDesigns == null) S.savedDesigns = loadLocalJSON('showroom_saved_designs', []);
   document.getElementById('atEyebrow').textContent = isD ? (li===1?'الأتيليه الذكي · مساحة عمل المصممة':'AI Atelier · Designer workspace') : (li===1?'الأتيليه الذكي · ارسمي فكرتك':'AI Atelier · Sketch your idea');
   document.getElementById('atTitle').textContent = isD ? (li===1?'من الطلب إلى الرسمة في دقائق.':'From brief to sketch in minutes.') : (li===1?'من فكرتك إلى رسمة في دقائق.':'From your idea to a sketch in minutes.');
   document.getElementById('atSub').textContent = isD ? (li===1?'تقرأ المصممة طلب المتسوقة، ويقترح الذكاء الاصطناعي رسومات أولية، ثم تعدّل كل خط بنفسها قبل المشاركة.':'The designer reads the shopper’s brief, lets AI draft concepts, then refines every line herself before sharing.') : (li===1?'صفي العباية اللي في بالك، ويقترح الذكاء الاصطناعي رسومات أولية، ثم أرسليها لمصممتك لتكمل التفاصيل.':'Describe the abaya you have in mind, let AI draft concepts, then send your favourite to your designer to perfect.');
@@ -1279,72 +1821,115 @@ function renderAtelier(){
   }
   lab.querySelector('.field-caption').textContent = briefLbl;
 
-  document.getElementById('cutOpts').innerHTML = CUTS.map(function(c,i){ return '<button type="button" class="swatch-opt" data-pick="cut" data-i="'+i+'" aria-pressed="'+(S.cut===i)+'">'+c.label[li]+'</button>'; }).join('');
-  document.getElementById('fabricOpts').innerHTML = FABRICS.map(function(f,i){ return '<button type="button" class="swatch-opt" data-pick="fabric" data-i="'+i+'" aria-pressed="'+(S.fabric===i)+'">'+f[li]+'</button>'; }).join('');
-  document.getElementById('embOpts').innerHTML = EMBS.map(function(e,i){ return '<button type="button" class="swatch-opt" data-pick="emb" data-i="'+i+'" aria-pressed="'+(S.emb===i)+'">'+e[li]+'</button>'; }).join('');
+  swatchGroup('cutOpts', 'cut', CUTS, function(c){ return c.label[li]; });
+  swatchGroup('sleeveOpts', 'sleeves', SLEEVES, function(s){ return s[li]; });
+  swatchGroup('lengthOpts', 'length', LENGTHS, function(s){ return s[li]; });
+  swatchGroup('necklineOpts', 'neckline', NECKLINES, function(s){ return s[li]; });
+  swatchGroup('closureOpts', 'closure', CLOSURES, function(s){ return s[li]; });
+  swatchGroup('fabricOpts', 'fabric', FABRICS, function(f){ return f[li]; });
+  swatchGroup('motifOpts', 'motif', MOTIFS, function(s){ return s[li]; });
+  swatchGroup('placementOpts', 'placement', PLACEMENTS, function(s){ return s[li]; });
+  document.getElementById('embDetailWrap').hidden = S.motif === 0;
   document.getElementById('colourLegend').textContent = t('atColour') + ': ' + COLOURS[S.colour][li];
   document.getElementById('colourOpts').innerHTML = COLOURS.map(function(c,i){ return '<button type="button" class="colour-dot" data-pick="colour" data-i="'+i+'" aria-pressed="'+(S.colour===i)+'" aria-label="'+c[li]+'" style="background:'+c[2]+'"></button>'; }).join('');
+  document.getElementById('threadOpts').innerHTML = EMB_THREADS.map(function(c,i){
+    var hex = c[2]==='self' ? COLOURS[S.colour][2] : c[2];
+    return '<button type="button" class="colour-dot" data-pick="embThread" data-i="'+i+'" aria-pressed="'+(S.embThread===i)+'" aria-label="'+c[li]+'" style="background:'+hex+'"></button>';
+  }).join('');
   document.querySelectorAll('[data-pick]').forEach(function(b){
     b.addEventListener('click', function(){
       S[b.dataset.pick] = Number(b.dataset.i);
-      S.pickK = 0;
+      S.pickK = 0; S.gen = 'idle';
       renderAtelier();
     });
+  });
+  document.querySelectorAll('#shaylaSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed', (b.dataset.shayla==='1') === !!S.shayla);
+    b.onclick = function(){ S.shayla = b.dataset.shayla==='1'; renderAtelier(); };
   });
 
   document.getElementById('atSummary').textContent = describe({cut:S.cut,fabric:S.fabric,colour:S.colour,emb:S.emb});
   document.querySelectorAll('#modeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode===S.mode); b.onclick=function(){ S.mode=b.dataset.mode; renderAtelier(); }; });
-  if(S.mode==='render'){
-    document.getElementById('atCanvas').innerHTML = '<img src="'+photo(renderPhotoFor(S.colour,S.emb),760,840)+'" alt="" loading="lazy">';
-  } else {
-    document.getElementById('atCanvas').innerHTML = sketchSVG({mode:'sketch'});
-  }
+  document.querySelectorAll('#viewSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.view===S.view); b.onclick=function(){ S.view=b.dataset.view; renderAtelier(); }; });
+  document.getElementById('atCanvas').innerHTML = sketchSVG(currentAtelierOpts(), S.mode);
+  renderDesignSheet(currentAtelierOpts());
+  renderSavedDesigns();
 
   var genBtn = document.getElementById('genBtn');
-  genBtn.textContent = S.gen==='running' ? (li===1?'جاري الرسم…':'Sketching…') : (S.gen==='done' ? (li===1?'ارسمي من جديد':'Regenerate concepts') : (li===1?'ارسمي التصاميم بالذكاء الاصطناعي':'Generate concepts with AI'));
+  genBtn.textContent = S.gen==='running' ? t('atGenerating') : (S.gen==='done' ? t('atRegenerate') : t('atGenerate'));
   genBtn.disabled = S.gen==='running';
   genBtn.onclick = function(){
     S.gen = 'running'; renderAtelier();
-    setTimeout(function(){ S.gen = 'done'; S.pickK = 0; renderAtelier(); }, 1300);
+    setTimeout(function(){
+      var match = matchBriefToOptions(S.brief);
+      Object.keys(match.applied).forEach(function(k){ S[k] = match.applied[k]; });
+      S.genApplied = match.notes;
+      S.gen = 'done'; S.pickK = 0;
+      renderAtelier();
+    }, 1100);
   };
   document.getElementById('genStatus').hidden = S.gen!=='running';
-  document.getElementById('genStatus').textContent = li===1?'نرسم ثلاثة تصاميم من الطلب…':'Sketching three concepts from the brief…';
+  document.getElementById('genStatus').textContent = t('atGenerating');
+
+  var appliedNote = document.getElementById('genAppliedNote');
+  if(S.gen==='done' && S.genApplied){
+    appliedNote.hidden = false;
+    appliedNote.textContent = S.genApplied.length ? (t('atAppliedFrom') + S.genApplied.join(li===1?'، ':', ')) : t('atAppliedNone');
+  } else { appliedNote.hidden = true; }
 
   var cw = document.getElementById('conceptsWrap'); cw.hidden = S.gen!=='done';
   if(S.gen==='done'){
+    var base = currentAtelierOpts();
+    function variantOf(overrides){ var v = {}; Object.keys(base).forEach(function(k){ v[k]=base[k]; }); Object.keys(overrides).forEach(function(k){ v[k]=overrides[k]; }); return v; }
     var variants = [
-      {cut:S.cut, colour:S.colour, emb:S.emb},
-      {cut:S.cut, colour:(S.colour+1)%6, emb:2},
-      {cut:(S.cut+1)%3, colour:S.colour, emb:1}
+      variantOf({}),
+      variantOf({colour:(base.colour+1)%COLOURS.length, motif: base.motif===0?1:base.motif, placement:3}),
+      variantOf({cut:(base.cut+1)%CUTS.length, sleeves:(base.sleeves+1)%SLEEVES.length, neckline:(base.neckline+1)%NECKLINES.length})
     ];
     document.getElementById('conceptGrid').innerHTML = variants.map(function(v,i){
-      return '<button type="button" class="concept" data-k="'+i+'" aria-pressed="'+(S.pickK===i)+'"><img src="'+photo(renderPhotoFor(v.colour,v.emb),300,340)+'" alt="" loading="lazy" style="border-radius:10px">'+
-        '<strong>'+(li===1?'تصميم ':'Concept ')+(i+1)+'</strong><span>'+COLOURS[v.colour][li]+', '+CUTS[v.cut].label[li]+'</span></button>';
+      return '<button type="button" class="concept" data-k="'+i+'" aria-pressed="'+(S.pickK===i)+'">'+sketchSVG(v,'render')+
+        '<strong>'+t('atConceptLabel')+' '+(i+1)+'</strong><span>'+COLOURS[v.colour][li]+', '+CUTS[v.cut].label[li]+'</span></button>';
     }).join('');
     document.querySelectorAll('#conceptGrid [data-k]').forEach(function(b){
       b.addEventListener('click', function(){
         var k = Number(b.dataset.k), v = variants[k];
-        S.cut=v.cut; S.colour=v.colour; S.emb=v.emb; S.pickK=0;
+        Object.keys(v).forEach(function(key){ S[key] = v[key]; });
+        S.pickK = k;
         renderAtelier();
       });
     });
   }
 
+  document.getElementById('saveDesignBtn').textContent = t('atSaveDesign');
+  document.getElementById('saveDesignBtn').onclick = function(){
+    var d = currentAtelierOpts();
+    d.savedAt = new Date().toLocaleDateString(li===1?'ar-SA':'en-US', {month:'short', day:'numeric'});
+    S.savedDesigns = (S.savedDesigns||[]).concat([d]);
+    saveLocalJSON('showroom_saved_designs', S.savedDesigns);
+    renderSavedDesigns();
+    var btn = document.getElementById('saveDesignBtn');
+    var original = t('atSaveDesign');
+    btn.textContent = t('atSaved');
+    setTimeout(function(){ btn.textContent = original; }, 1400);
+  };
+
   var shareClient = document.getElementById('shareClientBtn');
-  shareClient.textContent = li===1?'شاركيها مع المتسوقة في غرفة القياس':'Share with your shopper in the Fitting Room';
-  if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في غرفة القياس':'Send to my designer in the Fitting Room';
+  shareClient.textContent = li===1?'شاركيها مع المتسوقة في الصالون':'Share with your shopper in the Salon';
+  if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في الصالون':'Send to my designer in the Salon';
   shareClient.onclick = function(){
-    S.extra[0] = S.extra[0].concat([{from:S.role, sketch:{cut:S.cut,colour:S.colour,emb:S.emb,fabric:S.fabric}}]);
-    S.thread = 0; S.channel = 'clients';
-    go('salon');
+    requireAuth(function(){
+      S.extra[0] = S.extra[0].concat([{from:S.role, sketch:currentAtelierOpts()}]);
+      openSalonChatWith(0, 'clients');
+    });
   };
   var shareCircle = document.getElementById('shareCircleBtn');
   shareCircle.hidden = !isD;
   shareCircle.textContent = li===1?'شاركيها في مجلس المصممات':'Share with the designers’ circle';
   shareCircle.onclick = function(){
-    S.extraD = S.extraD.concat([{from:'me', sketch:{cut:S.cut,colour:S.colour,emb:S.emb,fabric:S.fabric}}]);
-    S.channel = 'circle';
-    go('salon');
+    requireAuth(function(){
+      S.extraD = S.extraD.concat([{from:'me', sketch:currentAtelierOpts()}]);
+      openSalonChatWith(0, 'circle');
+    });
   };
   document.getElementById('atBackBtn').onclick = function(){ go('profile'); };
 }
@@ -1376,13 +1961,121 @@ var SEED_CIRCLE = [
 function threadMsgs(i){ return THREADS[i].seed.concat(S.extra[i]||[]); }
 function unreadOf(i){ return (S.read[i] || i===S.thread) ? 0 : THREADS[i].unread; }
 
+function availState(i){ return ['now','soon','later'][i%3]; }
+function availLabel(state){ return state==='now'?t('availNow'):(state==='soon'?t('availSoon'):t('availLater')); }
+
 function renderSalon(){
   var isD = S.role === 'designer';
-  var circle = isD && S.channel === 'circle';
-  document.getElementById('channelWrap').hidden = !isD;
-  document.querySelectorAll('#channelSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ch===S.channel); b.onclick=function(){ S.channel=b.dataset.ch; renderSalon(); }; });
+  document.getElementById('salonBoxesPane').hidden = S.salonStep !== 'boxes';
+  document.getElementById('salonChatPane').hidden = S.salonStep !== 'chat';
+  if(S.salonStep === 'boxes'){ renderSalonBoxes(isD); }
+  else { renderSalonChat(isD); }
+}
 
-  document.getElementById('slEyebrow').textContent = circle ? (li===1?'غرفة القياس · مجلس المصممات':'The Fitting Room · Designers’ circle') : (li===1?'غرفة القياس · قناة خاصة':'The Fitting Room · Private channel');
+/* ---- boxes-first landing: a box per designer (shopper) or per client,
+   plus a Designers' circle tab (designer) — opening the Salon always
+   shows this first, never a chat directly ---- */
+function renderSalonBoxes(isD){
+  var circleTab = isD && S.channel === 'circle';
+  document.getElementById('slEyebrow').textContent = li===1?'الصالون':'The Salon';
+  document.getElementById('slTitle').textContent = isD
+    ? (li===1?'اخترِي متسوقة أو انضمّي لمجلس المصممات.':'Pick a shopper, or join the designers’ circle.')
+    : (li===1?'اخترِي مصممة لتبدئي المحادثة.':'Pick a designer to start the conversation.');
+  document.getElementById('slSub').textContent = isD
+    ? (li===1?'كل محادثاتك مع متسوقاتك، وصوت واحد يجمع كل مصممات المنصة.':'Every conversation with your shoppers, plus one shared voice for every designer on the platform.')
+    : (li===1?'لكل مصممة ملفها الكامل هنا — افتحي محادثتها متى شئتِ.':'Each designer’s full profile is right here — open her chat whenever you’re ready.');
+
+  var tabs = document.getElementById('salonTabs');
+  tabs.hidden = !isD;
+  document.querySelectorAll('#salonTabs [data-stab]').forEach(function(b){
+    b.setAttribute('aria-selected', b.dataset.stab === S.channel);
+    b.onclick = function(){ S.channel = b.dataset.stab; S.salonPick = null; renderSalonBoxes(isD); };
+  });
+
+  var grid = document.getElementById('salonBoxGrid');
+  var warn = document.getElementById('salonPickWarn');
+  warn.hidden = true;
+  warn.textContent = t('slSelectFirst');
+
+  if(circleTab){
+    grid.innerHTML = '<button type="button" class="tile" data-box="circle" aria-pressed="'+(S.salonPick==='circle')+'" style="flex-direction:row; align-items:center; gap:14px; padding:16px">'
+      +'<input type="radio" class="salon-radio" '+(S.salonPick==='circle'?'checked':'')+' tabindex="-1">'
+      +'<span style="display:flex; flex-direction:column; gap:3px"><strong style="font-size:15px">'+(li===1?'مجلس المصممات':'Designers’ circle')+'</strong><span class="lede" style="font-size:12.5px">'+t('slCircleIntro')+'</span></span>'
+      +'</button>';
+  } else if(isD){
+    grid.innerHTML = THREADS.map(function(th,i){
+      var state = availState(i);
+      return '<button type="button" class="tile" data-box="'+i+'" aria-pressed="'+(S.salonPick===i)+'" style="padding:14px; gap:10px">'
+        +'<div class="salon-box-top"><strong style="font-size:14.5px">'+th.title[li]+'</strong><input type="radio" class="salon-radio" '+(S.salonPick===i?'checked':'')+' tabindex="-1"></div>'
+        +'<span class="lede" style="font-size:12.5px">'+(li===1?'متسوقة':'Shopper')+'</span>'
+        +'<div class="avail-row"><span class="avail-dot" data-state="'+state+'"></span><span>'+availLabel(state)+'</span></div>'
+        +'</button>';
+    }).join('');
+  } else {
+    var startFrom = Math.min.apply(null, COLLECTIONS.map(function(c){ return c[4]; }));
+    grid.innerHTML = DESIGNERS.map(function(d,i){
+      var state = availState(i);
+      return '<button type="button" class="tile" data-box="'+i+'" aria-pressed="'+(S.salonPick===i)+'">'
+        +'<div class="tile-art"><img src="'+photo(d.photo,400,300)+'" alt="" loading="lazy"></div>'
+        +'<div class="tile-body" style="gap:6px">'
+        +'<div class="salon-box-top"><strong style="font-size:15px">'+d.no+'</strong><input type="radio" class="salon-radio" '+(S.salonPick===i?'checked':'')+' tabindex="-1"></div>'
+        +'<span style="color:var(--ink)">'+d.bio[li]+'</span>'
+        +'<span>'+d.city[li]+' · '+d.spec[li]+'</span>'
+        +'<span>'+t('pfNoReviews')+'</span>'
+        +'<span>'+COLLECTIONS.length+' '+t('slPiecesFrom')+' SAR '+startFrom+'</span>'
+        +'<span class="badge" style="align-self:flex-start; margin-block-start:2px">'+t('verified')+'</span>'
+        +'<div class="avail-row" style="margin-block-start:2px"><span class="avail-dot" data-state="'+state+'"></span><span>'+availLabel(state)+'</span></div>'
+        +'<a href="#" data-view-d="'+d.id+'" class="join-link" style="margin-block-start:4px">'+t('slViewProfile')+'</a>'
+        +'</div></button>';
+    }).join('');
+  }
+
+  document.querySelectorAll('#salonBoxGrid [data-box]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('[data-view-d]')) return;
+      S.salonPick = b.dataset.box === 'circle' ? 'circle' : Number(b.dataset.box);
+      renderSalonBoxes(isD);
+    });
+  });
+  document.querySelectorAll('#salonBoxGrid [data-view-d]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); S.designer = a.dataset.viewD; go('profile'); });
+  });
+
+  document.getElementById('salonOpenChatBtn').onclick = function(){
+    if(S.salonPick === null || S.salonPick === undefined){ warn.hidden = false; return; }
+    var pick = S.salonPick, toCircle = circleTab;
+    requireAuth(function(){
+      if(toCircle){ S.channel='circle'; } else { S.channel='clients'; S.thread=pick; S.read[pick]=true; }
+      S.salonStep = 'chat';
+      renderSalon();
+    });
+  };
+
+  var totalUnread = unreadOf(0)+unreadOf(1)+unreadOf(2);
+  document.getElementById('histTitle').textContent = isD ? (li===1?'محادثات المتسوقات':'Shopper conversations') : (li===1?'المحادثات السابقة':'Previous conversations');
+  document.getElementById('histNote').textContent = totalUnread ? (li===1? totalUnread+' إشعارات جديدة' : totalUnread+' new notifications') : (li===1?'لا توجد إشعارات جديدة':'No new notifications');
+  document.getElementById('historyList').innerHTML = THREADS.map(function(th,i){
+    var all = threadMsgs(i), last = all[all.length-1], open = (S.channel==='clients' && i===S.thread), n = unreadOf(i);
+    var preview = last.sketch ? (li===1?'تصميم مشارَك':'Shared concept') : (Array.isArray(last.text)?last.text[li]:last.text);
+    return '<button type="button" class="history-item" data-thread="'+i+'" aria-current="'+open+'"><span style="flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px"><strong style="font-size:14.5px">'+th.title[li]+'</strong><span class="preview">'+escapeHtml(preview)+'</span></span><span class="lede" style="font-size:12px; flex:none">'+(open?(li===1?'مفتوحة الآن':'Open now'):th.when[li])+'</span>'+(n>0?'<span class="unread-dot">'+n+'</span>':'')+'</button>';
+  }).join('');
+  document.querySelectorAll('#historyList [data-thread]').forEach(function(b){
+    b.addEventListener('click', function(){
+      requireAuth(function(){
+        S.channel='clients'; S.thread = Number(b.dataset.thread); S.read[S.thread]=true;
+        S.salonStep='chat'; renderSalon();
+      });
+    });
+  });
+}
+
+/* ---- the actual chat: unchanged thread/composer/aside logic, now
+   reached only from a selected box, with a link back to the list ---- */
+function renderSalonChat(isD){
+  var circle = isD && S.channel === 'circle';
+  document.getElementById('salonBackBtn').onclick = function(){ S.salonStep = 'boxes'; renderSalon(); };
+
+  document.getElementById('slEyebrow').textContent = circle ? (li===1?'الصالون · مجلس المصممات':'The Salon · Designers’ circle') : (li===1?'الصالون · قناة خاصة':'The Salon · Private channel');
   document.getElementById('slTitle').textContent = circle ? (li===1?'كل مصممات المنصة في محادثة واحدة.':'Every designer on the platform, one conversation.') : (li===1?'المصممة والمتسوقة في محادثة واحدة.':'Designer and shopper, one conversation.');
   document.getElementById('slSub').textContent = circle ? (li===1?'تبادلن الرسومات والملاحظات والتقييمات والأفكار بين المصممات. المتسوقات لا يرين هذه القناة.':'Trade sketches, feedback, ratings and ideas with fellow designers. Shoppers never see this channel.') : (li===1?'شاركن الرسومات والملاحظات والتقييمات والأفكار حتى يكتمل التصميم.':'Share sketches, feedback, ratings and ideas until the design is exactly right.');
 
@@ -1414,22 +2107,6 @@ function renderSalon(){
     input.value='';
     renderSalon();
   };
-
-  var historyWrap = document.getElementById('historyWrap');
-  historyWrap.hidden = circle;
-  if(!circle){
-    var totalUnread = unreadOf(0)+unreadOf(1)+unreadOf(2);
-    document.getElementById('histTitle').textContent = isD ? (li===1?'محادثات المتسوقات':'Shopper conversations') : (li===1?'المحادثات السابقة':'Previous conversations');
-    document.getElementById('histNote').textContent = totalUnread ? (li===1? totalUnread+' إشعارات جديدة' : totalUnread+' new notifications') : (li===1?'لا توجد إشعارات جديدة':'No new notifications');
-    document.getElementById('historyList').innerHTML = THREADS.map(function(th,i){
-      var all = threadMsgs(i), last = all[all.length-1], open = i===S.thread, n = unreadOf(i);
-      var preview = last.sketch ? (li===1?'تصميم مشارَك':'Shared concept') : (Array.isArray(last.text)?last.text[li]:last.text);
-      return '<button type="button" class="history-item" data-thread="'+i+'" aria-current="'+open+'"><span style="flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px"><strong style="font-size:14.5px">'+th.title[li]+'</strong><span class="preview">'+escapeHtml(preview)+'</span></span><span class="lede" style="font-size:12px; flex:none">'+(open?(li===1?'مفتوحة الآن':'Open now'):th.when[li])+'</span>'+(n>0?'<span class="unread-dot">'+n+'</span>':'')+'</button>';
-    }).join('');
-    document.querySelectorAll('#historyList [data-thread]').forEach(function(b){
-      b.addEventListener('click', function(){ S.thread = Number(b.dataset.thread); S.read[S.thread]=true; renderSalon(); });
-    });
-  }
 
   var rKey = circle ? 'ratingD' : 'rating';
   var rating = S[rKey];
@@ -1482,10 +2159,112 @@ function renderSalon(){
 function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
 /* ---------------- render: insights ---------------- */
+function designerCompletenessChecks(app){
+  var photosCount = (app.photos && app.photos.length) || 0;
+  return [ photosCount >= 3, !!(app.about && app.about.trim()), !!(app.instagram || app.tiktok || app.snapchat), !!(app.portfolio_link && app.portfolio_link.trim()) ];
+}
+function renderDesignerDashboardHeader(app){
+  var brand = app.name || (S.authUser && S.authUser.name) || '';
+  document.getElementById('dashBrandName').textContent = brand;
+  document.getElementById('dashBrandCity').textContent = app.city || '';
+  document.getElementById('dashPortrait').src = photo(PH.hands, 160, 160);
+  document.getElementById('dashPortrait').alt = li===1 ? 'يد مصممة تعمل على القماش' : 'A designer\u2019s hand at work';
+
+  var checks = designerCompletenessChecks(app);
+  var done = checks.filter(Boolean).length;
+  var pct = Math.round(done/checks.length*100);
+  document.getElementById('dashCompleteL').textContent = t('dashCompleteL');
+  document.getElementById('dashCompletePct').textContent = pct+'%';
+  document.getElementById('dashCompleteFill').style.width = pct+'%';
+
+  /* ---- requests list: sample pieces/clients (no real order-to-designer
+     assignment pipeline exists yet — same sample-data convention the rest
+     of this dashboard already uses) but fully interactive: she really can
+     move each one through its five statuses this session. ---- */
+  document.getElementById('dashReqTitle').textContent = t('dashReqTitle');
+  var sampleReqs = [
+    [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], ['Haya A.','هيا أ.'], '2026-02-10'],
+    [['Eid abaya, ivory edging','عباية عيد بحواف عاجية'], ['Noura S.','نورة س.'], '2026-01-28'],
+    [['Velvet evening abaya','عباية سهرة مخمل'], ['Dana M.','دانة م.'], '2026-02-02']
+  ];
+  document.getElementById('dashReqList').innerHTML = sampleReqs.map(function(r,i){
+    var st = S.dashReqStatus[i]==null?0:S.dashReqStatus[i];
+    var atEnd = st>=4;
+    return '<div style="background:var(--surface); padding:16px; display:flex; flex-wrap:wrap; align-items:center; gap:14px">'+
+      '<div style="flex:1 1 220px; min-width:0"><strong style="font-size:14.5px">'+r[0][li]+'</strong><div class="lede" style="font-size:12.5px">'+r[1][li]+' \u00b7 '+t('reqNeededBy')+' '+r[2]+'</div></div>'+
+      '<span class="badge" style="font-size:12px">'+t('reqStatus'+st)+'</span>'+
+      '<button type="button" class="btn btn-ghost" data-req-idx="'+i+'" '+(atEnd?'disabled':'')+' style="min-height:38px; padding:0 14px; font-size:12.5px">'+t('reqAction'+st)+'</button>'+
+    '</div>';
+  }).join('');
+  document.querySelectorAll('#dashReqList [data-req-idx]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = Number(btn.dataset.reqIdx);
+      var st = S.dashReqStatus[i]==null?0:S.dashReqStatus[i];
+      if(st<4) S.dashReqStatus[i] = st+1;
+      renderDesignerDashboardHeader(S.designerApp||{});
+    });
+  });
+
+  /* ---- task checklist: her own to-do list, manually ticked and
+     remembered on her account. ---- */
+  document.getElementById('dashTasksTitle').textContent = t('dashTasksTitle');
+  document.getElementById('dashTaskList').innerHTML = [0,1,2,3,4].map(function(i){
+    return '<label class="check-row"><input type="checkbox" data-task-idx="'+i+'" '+(S.dashTasksDone[i]?'checked':'')+'><span>'+t('task'+i)+'</span></label>';
+  }).join('');
+  document.querySelectorAll('#dashTaskList [data-task-idx]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      S.dashTasksDone[Number(cb.dataset.taskIdx)] = cb.checked;
+      saveMyTasksDone(S.dashTasksDone);
+    });
+  });
+
+  /* ---- social links: real, saved to her application row, shown on her
+     public profile once it exists. A link must start with https://. ---- */
+  document.getElementById('dashSocialTitle').textContent = t('dashSocialTitle');
+  document.getElementById('dashInstagram').value = app.instagram || '';
+  document.getElementById('dashTiktok').value = app.tiktok || '';
+  document.getElementById('dashSnapchat').value = app.snapchat || '';
+  document.getElementById('dashSocialSave').textContent = t('dashSocialSave');
+  document.getElementById('dashSocialSave').onclick = function(){
+    var warn = document.getElementById('dashSocialWarn');
+    var ig = document.getElementById('dashInstagram').value.trim();
+    var tt = document.getElementById('dashTiktok').value.trim();
+    var sc = document.getElementById('dashSnapchat').value.trim();
+    var bad = [ig,tt,sc].some(function(v){ return v && v.indexOf('https://')!==0; });
+    if(bad){ warn.hidden=false; warn.style.color='var(--mark)'; warn.textContent = t('dashSocialBad'); return; }
+    var links = { instagram: ig||null, tiktok: tt||null, snapchat: sc||null };
+    saveMySocialLinks(links, function(ok){
+      warn.hidden = false; warn.style.color = ok ? 'var(--good)' : 'var(--mark)';
+      warn.textContent = ok ? t('dashSocialSaved') : t('cartWarnGeneric');
+      if(ok){ S.designerApp = Object.assign({}, S.designerApp, links); renderDesignerDashboardHeader(S.designerApp); }
+    });
+  };
+}
 function renderInsights(){
+  if(!S.designerApp && !S.designerAppLoading){
+    S.designerAppLoading = true;
+    fetchMyDesignerApplication(function(row){
+      S.designerApp = row || {};
+      S.dashTasksDone = (row && row.tasks_done) || {};
+      S.designerAppLoading = false;
+      if(S.screen === 'insights') renderInsights();
+    });
+    return; // nothing to show until her application loads (a beat, at most)
+  }
+  var app = S.designerApp || {};
+  var isPending = app.status === 'pending_review';
+  document.getElementById('dashPending').hidden = !isPending;
+  document.getElementById('dashBody').hidden = isPending;
+  if(isPending){
+    document.getElementById('dashPendingTitle').textContent = t('jnPendingTitle');
+    document.getElementById('dashPendingText').textContent = t('jnPendingText');
+    return;
+  }
+  renderDesignerDashboardHeader(app);
   document.getElementById('anEyebrow').textContent = li===1?'التحليلات · لوحة المصممة':'Insights · Designer dashboard';
   document.getElementById('anTitle').textContent = li===1?'دارك في نظرة واحدة.':'Your atelier at a glance.';
   document.getElementById('anSub').textContent = li===1?'المبيعات والطلبات المعلّقة والتقييمات وأداء رسوماتك في مكان واحد.':'Sales, orders on hold, ratings and how your sketches perform, in one place.';
+  document.getElementById('anSample').textContent = li===1?'بيانات تجريبية للنموذج':'Sample data for the prototype';
 
   var kpis = [
     [['Sold this month','المباعة هذا الشهر'],'42',['+6 vs last month','+6 عن الشهر الماضي']],
@@ -1514,7 +2293,7 @@ function renderInsights(){
   document.getElementById('anHoldNote').textContent = li===1?'المجموع 7 طلبات معلّقة.':'7 orders on hold in total.';
 
   document.getElementById('anQueueTitle').textContent = li===1?'الأطول تعليقًا':'Longest on hold';
-  document.getElementById('anQueueCta').textContent = li===1?'راسلي المتسوقات في غرفة القياس':'Message shoppers in the Fitting Room';
+  document.getElementById('anQueueCta').textContent = li===1?'راسلي المتسوقات في الصالون':'Message shoppers in the Salon';
   document.getElementById('anQueueCta').onclick = function(){ go('salon'); };
   var queue = [
     [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], li===1?'طلب خاص':'Private order', ['Awaiting shopper approval','بانتظار موافقة المتسوقة'], ['6 days','6 أيام']],
@@ -1544,7 +2323,7 @@ function renderInsights(){
     return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/14*100)+'%"></div></div></div>';
   }).join('');
 
-  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي وغرفة القياس':'AI Atelier and Fitting Room';
+  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي والصالون':'AI Atelier and the Salon';
   var funnel = [[['AI concepts generated','تصاميم مولّدة بالذكاء الاصطناعي'],64],[['Shared with shoppers','تمت مشاركتها مع المتسوقات'],38],[['Approved by shoppers','اعتمدتها المتسوقات'],29]];
   document.getElementById('funnelBars').innerHTML = funnel.map(function(r){
     return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/64*100)+'%"></div></div></div>';
@@ -1591,9 +2370,34 @@ function applySession(session){
   if(S.role !== 'designer') fetchRemoteLikes();
 }
 function signOut(){
-  function done(){ S.loggedIn=false; S.authUser=null; S.role='client'; go('home'); }
+  function done(){ S.loggedIn=false; S.authUser=null; S.role='client'; S.designerApp=null; S.dashTasksDone={}; go('home'); }
   if(!sb){ done(); return; }
   sb.auth.signOut().then(done).catch(function(e){ console.error('Supabase signOut failed', e); done(); });
+}
+
+/* ---------------- the register-on-first-action gate ----------------
+   A visitor can open every page freely. Only a real action (add to cart,
+   like a piece, start a custom order, generate/save/send in the AI
+   Atelier, open a Salon chat) runs through requireAuth first. Logged-in
+   users never see this — the check is a no-op for them. */
+function requireAuth(action){
+  if(S.loggedIn){ action(); return; }
+  S.pendingGateAction = action;
+  openGate();
+}
+function openGate(){
+  S.gateName=''; S.gateEmail=''; S.gatePassword=''; S.gateError=false; S.gateErrorMsg=''; S.gateBusy=false;
+  var overlay = document.getElementById('gateOverlay');
+  document.getElementById('gateMain').hidden = false;
+  document.getElementById('gateSignup').hidden = true;
+  var ni=document.getElementById('gateNameInput'), ei=document.getElementById('gateEmailInput'), pi=document.getElementById('gatePassInput');
+  if(ni) ni.value=''; if(ei) ei.value=''; if(pi) pi.value='';
+  var warn = document.getElementById('gateWarn'); if(warn) warn.hidden = true;
+  overlay.hidden = false;
+}
+function closeGate(){
+  document.getElementById('gateOverlay').hidden = true;
+  S.pendingGateAction = null;
 }
 if(sb){
   sb.auth.getSession().then(function(res){
@@ -1620,6 +2424,7 @@ function saveLocalJSON(key, val){
 S.pieceLikes = loadLocalJSON('showroom_likes', {});
 S.viewedPieces = loadLocalJSON('showroom_viewed', []);
 S.cart = loadLocalJSON('showroom_cart', {});
+S.theme = loadLocalJSON('showroom_theme', 'dark');
 
 function homeDesignerFor(idx){ return DESIGNERS[idx % DESIGNERS.length]; }
 function pieceKey(ctx, list, idx){ return ctx + '|' + list + '|' + idx; }
@@ -1769,25 +2574,29 @@ function wirePieceCards(containerEl){
   containerEl.querySelectorAll('[data-like-key]').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.stopPropagation();
-      toggleLike(btn.dataset.likeKey);
-      var pressed = isPieceLiked(btn.dataset.likeKey);
-      btn.setAttribute('aria-pressed', pressed);
-      var acGrid = document.getElementById('acLikesGrid');
-      if(acGrid) renderAccount();
+      requireAuth(function(){
+        toggleLike(btn.dataset.likeKey);
+        var pressed = isPieceLiked(btn.dataset.likeKey);
+        btn.setAttribute('aria-pressed', pressed);
+        var acGrid = document.getElementById('acLikesGrid');
+        if(acGrid) renderAccount();
+      });
     });
   });
   containerEl.querySelectorAll('[data-cart-key]').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.stopPropagation();
-      addToCart(btn.dataset.cartKey);
-      var pressed = isInCart(btn.dataset.cartKey);
-      btn.setAttribute('aria-pressed', pressed);
-      btn.textContent = pressed ? t('pieceInCart') : t('pieceAddCart');
-      if(S.screen === 'cart') renderCart();
+      requireAuth(function(){
+        addToCart(btn.dataset.cartKey);
+        var pressed = isInCart(btn.dataset.cartKey);
+        btn.setAttribute('aria-pressed', pressed);
+        btn.textContent = pressed ? t('pieceInCart') : t('pieceAddCart');
+        if(S.screen === 'cart') renderCart();
+      });
     });
   });
   containerEl.querySelectorAll('[data-start-link]').forEach(function(btn){
-    btn.addEventListener('click', function(e){ e.stopPropagation(); go('start'); });
+    btn.addEventListener('click', function(e){ e.stopPropagation(); requireAuth(function(){ go('start'); }); });
   });
 }
 function renderAccount(){
@@ -1852,13 +2661,13 @@ function renderCart(){
     var authFields = document.getElementById('ccAuthFields');
     authFields.hidden = loggedShopper;
 
-    var ccName = document.getElementById('ccNameInput'); ccName.value = S.cartName; ccName.oninput = function(){ S.cartName = ccName.value; };
+    var ccName = document.getElementById('ccNameInput'); ccName.value = S.cartName; ccName.oninput = function(){ S.cartName = ccName.value; clearFieldErrors(['ccNameErr']); };
     var ccPhone = document.getElementById('ccPhoneInput'); ccPhone.value = S.cartPhone; ccPhone.oninput = function(){ S.cartPhone = ccPhone.value; };
     var ccCity = document.getElementById('ccCityInput');
     ccCity.innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.cartCity===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
     ccCity.onchange = function(){ S.cartCity = Number(ccCity.value); };
-    var ccAddr = document.getElementById('ccAddressInput'); ccAddr.value = S.cartAddress; ccAddr.oninput = function(){ S.cartAddress = ccAddr.value; };
-    var ccEmail = document.getElementById('ccEmailInput'); if(ccEmail){ ccEmail.value = S.cartEmail; ccEmail.oninput = function(){ S.cartEmail = ccEmail.value; }; }
+    var ccAddr = document.getElementById('ccAddressInput'); ccAddr.value = S.cartAddress; ccAddr.oninput = function(){ S.cartAddress = ccAddr.value; clearFieldErrors(['ccAddressErr']); };
+    var ccEmail = document.getElementById('ccEmailInput'); if(ccEmail){ ccEmail.value = S.cartEmail; ccEmail.oninput = function(){ S.cartEmail = ccEmail.value; clearFieldErrors(['ccEmailErr']); }; }
     var ccPass = document.getElementById('ccPassInput'); if(ccPass){ ccPass.value = S.cartPassword; ccPass.oninput = function(){ S.cartPassword = ccPass.value; }; }
 
     var ccWarn = document.getElementById('ccWarn');
@@ -1869,13 +2678,15 @@ function renderCart(){
     placeBtn.disabled = !!S.cartBusy;
     placeBtn.textContent = S.cartBusy ? t('cartPlacing') : t('cartCheckoutCta');
     placeBtn.onclick = function(){
-      if(!S.cartName.trim() || !S.cartPhone.trim() || !S.cartAddress.trim()){
-        S.cartError = true; S.cartErrorMsg = t('cartWarnFields'); renderCart(); return;
-      }
+      clearFieldErrors(['ccNameErr','ccAddressErr','ccEmailErr']);
+      var ok = true;
+      if(!S.cartName.trim()){ showFieldError('ccNameErr', t('cartWarnFields')); ok = false; }
+      if(!S.cartAddress.trim()){ showFieldError('ccAddressErr', t('cartWarnFields')); ok = false; }
       if(!loggedShopper){
-        if(!S.cartEmail.trim()){ S.cartError = true; S.cartErrorMsg = t('cartWarnNameEmail'); renderCart(); return; }
-        if(S.cartPassword.trim().length < 6){ S.cartError = true; S.cartErrorMsg = t('cartWarnPass'); renderCart(); return; }
+        if(!S.cartEmail.trim()){ showFieldError('ccEmailErr', t('cartWarnNameEmail')); ok = false; }
+        else if(S.cartPassword.trim().length < 6){ S.cartError = true; S.cartErrorMsg = t('cartWarnPass'); renderCart(); return; }
       }
+      if(!ok){ S.cartError = false; renderCart(); return; }
       S.cartError = false; S.cartBusy = true; renderCart();
       function afterAuth(){
         submitOrder().then(function(){
@@ -1937,22 +2748,81 @@ function signUpShopper(cb){
     cb && cb(null);
   }).catch(function(e){ console.error('Supabase signUp failed (shopper):', e); cb && cb(null); });
 }
-function signUpDesigner(cb){
-  if(!sb){ cb && cb(null); return; }
-  sb.auth.signUp({
-    email: S.jn.email.trim(),
-    password: S.jn.password,
-    options: { data: { role: 'designer', name: S.jn.name.trim(), phone: S.jn.phone.trim() || null } }
+/* ---- real email verification for designer onboarding: a one-time 6-digit
+   code, sent and checked through Supabase Auth's own email-OTP flow (no
+   separate email service to stand up). Her password is set afterwards,
+   once the address is confirmed, via updateUser. ---- */
+function sendDesignerEmailCode(email, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.signInWithOtp({
+    email: email.trim(),
+    options: { shouldCreateUser: true, data: { role: 'designer', name: (S.jn.name||'').trim() || null } }
   }).then(function(res){
-    if(res.error){
-      var msg = (res.error.message||'').toLowerCase();
-      if(msg.indexOf('already registered')>-1 || msg.indexOf('already exists')>-1 || msg.indexOf('already been registered')>-1){ cb && cb('exists'); return; }
-      console.error('Supabase signUp error (designer):', res.error);
-      cb && cb(null); return;
-    }
+    if(res.error){ console.error('Supabase OTP send error (designer):', res.error); cb && cb(false); return; }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase OTP send failed (designer):', e); cb && cb(false); });
+}
+function verifyDesignerEmailCode(email, token, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.verifyOtp({ email: email.trim(), token: token.trim(), type: 'email' }).then(function(res){
+    if(res.error){ cb && cb(false); return; }
     if(res.data && res.data.session) applySession(res.data.session);
-    cb && cb(null);
-  }).catch(function(e){ console.error('Supabase signUp failed (designer):', e); cb && cb(null); });
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase OTP verify failed (designer):', e); cb && cb(false); });
+}
+/* Re-confirming a changed email on the Review step uses Supabase's own
+   email-change flow: she already has a verified session from the step
+   above, so this updates that account's address rather than creating a
+   second one. */
+function sendDesignerEmailChangeCode(newEmail, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.updateUser({ email: newEmail.trim() }).then(function(res){
+    if(res.error){ console.error('Supabase email-change error:', res.error); cb && cb(false); return; }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase email-change failed:', e); cb && cb(false); });
+}
+function verifyDesignerEmailChangeCode(newEmail, token, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.verifyOtp({ email: newEmail.trim(), token: token.trim(), type: 'email_change' }).then(function(res){
+    if(res.error){ cb && cb(false); return; }
+    if(res.data && res.data.session) applySession(res.data.session);
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase email-change verify failed:', e); cb && cb(false); });
+}
+function finishDesignerAccount(cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.updateUser({
+    password: S.jn.password,
+    data: { role: 'designer', name: S.jn.name.trim(), phone: S.jn.phone.trim() || null }
+  }).then(function(res){
+    if(res.error){ console.error('Supabase finish-account error:', res.error); cb && cb(false); return; }
+    if(res.data && res.data.user) applySession({ user: res.data.user });
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase finish-account failed:', e); cb && cb(false); });
+}
+
+/* ---- designer landing page: her own application row backs the brand
+   header, completeness bar, social links and task checklist. ---- */
+function fetchMyDesignerApplication(cb){
+  if(!sb || !S.authUser){ cb(null); return; }
+  sb.from('designer_applications').select('*').eq('user_id', S.authUser.id).order('created_at',{ascending:false}).limit(1)
+    .then(function(res){
+      if(!res || res.error || !res.data || !res.data.length){ cb(null); return; }
+      cb(res.data[0]);
+    }).catch(function(e){ console.error('Supabase fetch designer_applications failed:', e); cb(null); });
+}
+function saveMySocialLinks(links, cb){
+  if(!sb || !S.authUser){ cb && cb(false); return; }
+  sb.from('designer_applications').update(links).eq('user_id', S.authUser.id).then(function(res){
+    if(res && res.error){ cb && cb(false); return; }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase update social links failed:', e); cb && cb(false); });
+}
+function saveMyTasksDone(tasksDone){
+  if(!sb || !S.authUser) return;
+  sb.from('designer_applications').update({ tasks_done: tasksDone }).eq('user_id', S.authUser.id).then(function(res){
+    if(res && res.error) console.error('Supabase update tasks_done failed:', res.error);
+  }).catch(function(e){ console.error('Supabase update tasks_done failed:', e); });
 }
 
 function submitDesignerApplication(){
@@ -1971,7 +2841,8 @@ function submitDesignerApplication(){
       about: S.jn.about || null,
       photos: photoUrls && photoUrls.length ? photoUrls : null,
       user_id: (S.authUser && S.authUser.id) || null,
-      lang: li===1?'ar':'en'
+      lang: li===1?'ar':'en',
+      status: 'pending_review'
     }).then(function(res){
       if(res && res.error) console.error('Supabase insert error (designer_applications):', res.error);
     }).catch(function(e){ console.error('Supabase insert failed (designer_applications):', e); });
@@ -2005,7 +2876,8 @@ function renderStart(){
   var card = document.getElementById('stCard');
   if(S.stStep===0){
     card.innerHTML =
-      '<h2 style="font-size:22px">'+t('stQOcc')+'</h2>'+
+      '<h2 style="font-size:22px">'+t('stQOcc')+'<span class="req-star">*</span></h2>'+
+      reqNoteHtml()+
       '<div class="tile-grid" id="occTiles"></div>'+
       '<div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="stNextBtn">'+t('stNext')+'</button></div>';
     document.getElementById('occTiles').innerHTML = OCCASIONS.map(function(o,i){
@@ -2034,18 +2906,21 @@ function renderStart(){
     card.innerHTML =
       '<h2 style="font-size:22px">'+t('stQWhen')+'</h2>'+
       '<div class="wiz-grid2">'+
-        '<label class="field">'+t('stNeeded')+'<input type="date" id="stDateInput"></label>'+
-        '<label class="field">'+t('stBudget')+'<select id="stBudgetInput"></select></label>'+
+        '<label class="field">'+optLbl('stNeeded')+'<input type="date" id="stDateInput"></label>'+
+        '<label class="field">'+optLbl('stBudget')+'<select id="stBudgetInput"></select></label>'+
       '</div>'+
-      '<label class="field">'+t('stIdea')+'<textarea id="stIdeaInput" rows="3" placeholder="'+t('stIdeaPh')+'"></textarea></label>'+
+      '<label class="field">'+reqLbl('stIdea')+'<textarea id="stIdeaInput" rows="3" placeholder="'+t('stIdeaPh')+'"></textarea>'+fieldErrorHtml('stIdeaErr')+'</label>'+
       '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="stBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="stNextBtn">'+t('stNext')+'</button></div>';
     var dIn = document.getElementById('stDateInput'); dIn.value = S.stDate; dIn.oninput = function(){ S.stDate = dIn.value; };
     var bIn = document.getElementById('stBudgetInput');
     bIn.innerHTML = [t('stB0'),t('stB1'),t('stB2')].map(function(b,i){ return '<option value="'+i+'" '+(S.stBudget===i?'selected':'')+'>'+b+'</option>'; }).join('');
     bIn.onchange = function(){ S.stBudget = Number(bIn.value); };
-    var iIn = document.getElementById('stIdeaInput'); iIn.value = S.stIdea; iIn.oninput = function(){ S.stIdea = iIn.value; };
+    var iIn = document.getElementById('stIdeaInput'); iIn.value = S.stIdea; iIn.oninput = function(){ S.stIdea = iIn.value; clearFieldErrors(['stIdeaErr']); };
     document.getElementById('stBackBtn').onclick = function(){ S.stStep=1; renderStart(); };
-    document.getElementById('stNextBtn').onclick = function(){ S.stStep=3; renderStart(); };
+    document.getElementById('stNextBtn').onclick = function(){
+      if(!S.stIdea.trim()){ showFieldError('stIdeaErr', t('cartWarnFields')); return; }
+      S.stStep=3; renderStart();
+    };
   } else if(S.stStep===3){
     // Already a signed-in shopper? Don't make her re-enter contact info and
     // a password she already has — that's a redundant step with no value.
@@ -2057,13 +2932,14 @@ function renderStart(){
     card.innerHTML =
       '<h2 style="font-size:22px">'+t('stQYou')+'</h2>'+
       '<span class="lede" style="font-size:13.5px">'+t('stYouSub')+'</span>'+
+      reqNoteHtml()+
       '<div class="wiz-grid2">'+
-        '<label class="field">'+t('stNameL')+'<input type="text" id="stNameInput" autocomplete="name"></label>'+
-        '<label class="field">'+t('stEmailL')+'<input type="email" id="stEmailInput" autocomplete="email"'+(alreadyShopper?' disabled':'')+'></label>'+
+        '<label class="field">'+reqLbl('stNameL')+'<input type="text" id="stNameInput" autocomplete="name"></label>'+
+        '<label class="field">'+reqLbl('stEmailL')+'<input type="email" id="stEmailInput" autocomplete="email"'+(alreadyShopper?' disabled':'')+'></label>'+
       '</div>'+
       '<div class="wiz-grid2">'+
-        '<label class="field">'+t('stPhoneL')+'<input type="tel" id="stPhoneInput" autocomplete="tel"></label>'+
-        (alreadyShopper ? '' : '<label class="field">'+t('stPassL')+'<input type="password" id="stPassInput" autocomplete="new-password"></label>')+
+        '<label class="field">'+optLbl('stPhoneL')+'<input type="tel" id="stPhoneInput" autocomplete="tel"></label>'+
+        (alreadyShopper ? '' : '<label class="field">'+reqLbl('stPassL')+'<input type="password" id="stPassInput" autocomplete="new-password"></label>')+
       '</div>'+
       '<span class="lede" id="stYouWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
       '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="stBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="stNextBtn">'+t('stNext')+'</button></div>';
@@ -2176,8 +3052,8 @@ function renderJoin(){
   document.getElementById('jnEyebrow').textContent = t('jnEyebrow');
   document.getElementById('jnTitle').textContent = t('jnTitle');
   document.getElementById('jnSub').textContent = t('jnSub');
-  var steps = [t('jnStep0'), t('jnStep1'), t('jnStep2'), t('jnStep3'), t('jnStep4')];
-  if(!S.jnDone) stepper('jnStepper', steps, S.jnStep);
+  var steps = [t('jnStep1'), t('jnStepConfirm'), t('jnStep4')];
+  if(!S.jnDone && S.jnStep>0) stepper('jnStepper', steps, S.jnStep-1);
   else document.getElementById('jnStepper').innerHTML = '';
 
   var card = document.getElementById('jnCard');
@@ -2185,10 +3061,10 @@ function renderJoin(){
     card.innerHTML =
       '<div style="display:flex; gap:16px; align-items:center">'+
         '<span class="confirm-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></span>'+
-        '<h2 style="font-size:24px">'+t('jnDoneTitle')+'</h2>'+
+        '<h2 style="font-size:24px">'+t('jnPendingTitle')+'</h2>'+
       '</div>'+
-      '<p class="lede">'+t('jnDoneText')+'</p>'+
-      '<div class="wiz-actions"><span></span><button type="button" class="btn btn-dark" id="jnDoneBtn">'+t('jnDoneCta')+'</button></div>';
+      '<p class="lede">'+t('jnPendingText')+'</p>'+
+      '<div class="wiz-actions"><span></span><button type="button" class="btn btn-dark" id="jnDoneBtn">'+t('jnPendingBack')+'</button></div>';
     document.getElementById('jnDoneBtn').onclick = function(){ S.jnDone=false; S.jnStep=0; go('home'); };
     return;
   }
@@ -2206,60 +3082,19 @@ function renderJoin(){
     document.getElementById('jnNextBtn').onclick = function(){ S.jnStep=1; renderJoin(); };
   } else if(S.jnStep===1){
     card.innerHTML =
+      reqNoteHtml()+
       '<div class="wiz-grid2">'+
-        '<label class="field">'+t('jnNameL')+'<input type="text" id="jnName"></label>'+
-        '<label class="field">'+t('jnCityL')+'<select id="jnCity"></select></label>'+
-        '<label class="field">'+t('jnEmailL')+'<input type="email" id="jnEmail" autocomplete="email"></label>'+
-        '<label class="field">'+t('jnPhoneL')+'<input type="tel" id="jnPhone" autocomplete="tel"></label>'+
-        '<label class="field">'+t('jnYearsL')+'<input type="number" min="0" id="jnYears"></label>'+
-        '<label class="field">'+t('jnSpecL')+'<input type="text" id="jnSpec"></label>'+
-        '<label class="field">'+t('jnPassL')+'<input type="password" id="jnPassInput" autocomplete="new-password"></label>'+
+        '<label class="field">'+reqLbl('jnNameL')+'<input type="text" id="jnName">'+fieldErrorHtml('jnNameErr')+'</label>'+
+        '<label class="field">'+reqLbl('jnCityL')+'<select id="jnCity"></select></label>'+
+        '<label class="field">'+reqLbl('jnEmailL')+'<input type="email" id="jnEmail" autocomplete="email">'+fieldErrorHtml('jnEmailErr')+'</label>'+
+        '<label class="field">'+optLbl('jnPhoneL')+'<input type="tel" id="jnPhone" autocomplete="tel"></label>'+
+        '<label class="field">'+optLbl('jnYearsL')+'<input type="number" min="0" id="jnYears"></label>'+
+        '<label class="field">'+optLbl('jnSpecL')+'<input type="text" id="jnSpec"></label>'+
+        '<label class="field">'+reqLbl('jnPassL')+'<input type="password" id="jnPassInput" autocomplete="new-password">'+fieldErrorHtml('jnPassErr')+'</label>'+
       '</div>'+
-      '<label class="field">'+t('jnLinkL')+'<input type="text" id="jnLink" placeholder="'+t('jnLinkPh')+'"></label>'+
-      '<span class="lede" id="jnStep1Warn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
-      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnNextBtn">'+t('stNext')+'</button></div>';
-    document.getElementById('jnName').value = S.jn.name;
-    document.getElementById('jnCity').innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.jn.city===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
-    document.getElementById('jnEmail').value = S.jn.email;
-    document.getElementById('jnPhone').value = S.jn.phone;
-    document.getElementById('jnYears').value = S.jn.years;
-    document.getElementById('jnSpec').value = S.jn.spec;
-    document.getElementById('jnPassInput').value = S.jn.password;
-    document.getElementById('jnLink').value = S.jn.link;
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=0; renderJoin(); };
-    document.getElementById('jnNextBtn').onclick = function(){
-      var name = document.getElementById('jnName').value;
-      var email = document.getElementById('jnEmail').value;
-      var phone = document.getElementById('jnPhone').value;
-      var pass = document.getElementById('jnPassInput').value;
-      var warn = document.getElementById('jnStep1Warn');
-      if(!name.trim() || !email.trim()){
-        warn.hidden = false; warn.textContent = t('jnWarnNameEmail'); return;
-      }
-      if(pass.trim().length < 6){
-        warn.hidden = false; warn.textContent = t('jnWarnPass'); return;
-      }
-      warn.hidden = true;
-      S.jn.name = name;
-      S.jn.email = email;
-      S.jn.phone = phone;
-      S.jn.password = pass;
-      S.jn.city = Number(document.getElementById('jnCity').value);
-      S.jn.years = document.getElementById('jnYears').value;
-      S.jn.spec = document.getElementById('jnSpec').value;
-      S.jn.link = document.getElementById('jnLink').value;
-      var btn = document.getElementById('jnNextBtn');
-      btn.disabled = true; btn.textContent = t('jnCreating');
-      signUpDesigner(function(err){
-        btn.disabled = false; btn.textContent = t('stNext');
-        if(err === 'exists'){ warn.hidden = false; warn.textContent = t('jnWarnExists'); return; }
-        S.jnStep=2; renderJoin();
-      });
-    };
-  } else if(S.jnStep===2){
-    card.innerHTML =
-      '<label class="field">'+t('jnAboutL')+'<textarea id="jnAbout" rows="5" placeholder="'+t('jnAboutPh')+'"></textarea></label>'+
-      '<div class="field"><span>'+t('jnPhotosL')+'</span>'+
+      '<label class="field">'+optLbl('jnLinkL')+'<input type="text" id="jnLink" placeholder="'+t('jnLinkPh')+'"></label>'+
+      '<label class="field">'+optLbl('jnAboutL')+'<textarea id="jnAbout" rows="4" placeholder="'+t('jnAboutPh')+'"></textarea></label>'+
+      '<div class="field"><span>'+t('jnPhotosL')+' <span class="opt-tag">'+t('optionalTag')+'</span></span>'+
         '<div class="upload-zone" id="jnDropzone" tabindex="0" role="button" aria-label="'+t('jnPhotosBtn')+'">'+
           '<strong id="jnUploadBtnLabel">'+t('jnPhotosBtn')+'</strong>'+
           '<span class="hint">'+t('jnPhotosHint')+'</span>'+
@@ -2268,44 +3103,177 @@ function renderJoin(){
         '<div class="upload-thumbs" id="jnThumbs"></div>'+
         '<span class="upload-warn" id="jnPhotoWarn" hidden></span>'+
       '</div>'+
-      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnNextBtn">'+t('stNext')+'</button></div>';
+      '<span class="lede" id="jnStep1Warn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
+      '<div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="jnNextBtn">'+t('stNext')+'</button></div>';
+    document.getElementById('jnName').value = S.jn.name;
+    document.getElementById('jnCity').innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.jn.city===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
+    document.getElementById('jnEmail').value = S.jn.email;
+    document.getElementById('jnPhone').value = S.jn.phone;
+    document.getElementById('jnYears').value = S.jn.years;
+    document.getElementById('jnSpec').value = S.jn.spec;
+    document.getElementById('jnPassInput').value = S.jn.password;
+    document.getElementById('jnLink').value = S.jn.link;
     document.getElementById('jnAbout').value = S.jn.about;
     wireJnPhotoUpload();
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=1; renderJoin(); };
-    document.getElementById('jnNextBtn').onclick = function(){ S.jn.about = document.getElementById('jnAbout').value; S.jnStep=3; renderJoin(); };
-  } else if(S.jnStep===3){
+    document.getElementById('jnNextBtn').onclick = function(){
+      var name = document.getElementById('jnName').value;
+      var email = document.getElementById('jnEmail').value;
+      var phone = document.getElementById('jnPhone').value;
+      var pass = document.getElementById('jnPassInput').value;
+      var warn = document.getElementById('jnStep1Warn');
+      clearFieldErrors(['jnNameErr','jnEmailErr','jnPassErr']);
+      var ok = true;
+      if(!name.trim()){ showFieldError('jnNameErr', t('jnWarnNameEmail')); ok = false; }
+      if(!email.trim()){ showFieldError('jnEmailErr', t('jnWarnNameEmail')); ok = false; }
+      if(!ok){ warn.hidden = false; warn.textContent = t('jnWarnNameEmail'); return; }
+      if(pass.trim().length < 6){ showFieldError('jnPassErr', t('jnWarnPass')); warn.hidden = false; warn.textContent = t('jnWarnPass'); return; }
+      warn.hidden = true;
+      S.jn.name = name; S.jn.email = email; S.jn.phone = phone; S.jn.password = pass;
+      S.jn.city = Number(document.getElementById('jnCity').value);
+      S.jn.years = document.getElementById('jnYears').value;
+      S.jn.spec = document.getElementById('jnSpec').value;
+      S.jn.link = document.getElementById('jnLink').value;
+      S.jn.about = document.getElementById('jnAbout').value;
+      var btn = document.getElementById('jnNextBtn');
+      btn.disabled = true; btn.textContent = t('jnCreating');
+      sendDesignerEmailCode(email, function(sent){
+        btn.disabled = false; btn.textContent = t('stNext');
+        if(!sent){ warn.hidden = false; warn.textContent = t('jnWarnExists'); return; }
+        S.jnCodeJustResent = false;
+        S.jnStep=2; renderJoin();
+      });
+    };
+  } else if(S.jnStep===2){
     card.innerHTML =
-      '<div>'+
-        '<div class="check-row"><span>1.</span><span>'+t('jnDoc0')+'</span></div>'+
-        '<div class="check-row"><span>2.</span><span>'+t('jnDoc1')+'</span></div>'+
-        '<div class="check-row"><span>3.</span><span>'+t('jnDoc2')+'</span></div>'+
-      '</div>'+
-      '<label class="check-row" style="border-top:1px solid var(--line); padding-top:16px"><input type="checkbox" id="jnTerms"><span>'+t('jnTermsL')+'</span></label>'+
-      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnNextBtn" disabled>'+t('stNext')+'</button></div>';
-    var chk = document.getElementById('jnTerms'); chk.checked = S.jn.termsAck;
-    var nextBtn = document.getElementById('jnNextBtn'); nextBtn.disabled = !S.jn.termsAck;
-    chk.onchange = function(){ S.jn.termsAck = chk.checked; nextBtn.disabled = !chk.checked; };
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=2; renderJoin(); };
-    nextBtn.onclick = function(){ if(S.jn.termsAck){ S.jnStep=4; renderJoin(); } };
+      '<p class="lede">'+t('jnCodeSentTo')+' <strong>'+escapeHtml(S.jn.email)+'</strong></p>'+
+      '<label class="field">'+reqLbl('jnCodeL')+'<input type="text" inputmode="numeric" maxlength="6" id="jnCodeInput" autocomplete="one-time-code" style="letter-spacing:.3em; font-size:18px"></label>'+
+      '<span class="lede" id="jnCodeWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
+      (S.jnCodeJustResent ? '<span class="lede" style="font-size:12.5px; color:var(--good)">'+t('jnCodeResent')+'</span>' : '')+
+      '<div class="wiz-actions">'+
+        '<button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button>'+
+        '<span style="display:flex; gap:12px; align-items:center">'+
+          '<button type="button" class="join-link" id="jnResendBtn">'+t('jnCodeResend')+'</button>'+
+          '<button type="button" class="btn btn-gold" id="jnConfirmBtn">'+t('jnConfirmBtn')+'</button>'+
+        '</span>'+
+      '</div>';
+    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=1; renderJoin(); };
+    document.getElementById('jnResendBtn').onclick = function(){
+      var btn = document.getElementById('jnResendBtn'); btn.disabled = true;
+      sendDesignerEmailCode(S.jn.email, function(sent){
+        btn.disabled = false;
+        S.jnCodeJustResent = !!sent;
+        renderJoin();
+      });
+    };
+    document.getElementById('jnConfirmBtn').onclick = function(){
+      var code = document.getElementById('jnCodeInput').value;
+      var warn = document.getElementById('jnCodeWarn');
+      if(!code || !code.trim()){ warn.hidden = false; warn.textContent = t('jnCodeEmpty'); return; }
+      var btn = document.getElementById('jnConfirmBtn');
+      btn.disabled = true; btn.textContent = t('jnCodeVerifying');
+      verifyDesignerEmailCode(S.jn.email, code, function(okCode){
+        btn.disabled = false; btn.textContent = t('jnConfirmBtn');
+        if(!okCode){ warn.hidden = false; warn.textContent = t('jnCodeWrong'); return; }
+        warn.hidden = true;
+        S.jnEmailLocked = S.jn.email;
+        S.jnStep = 3; renderJoin();
+      });
+    };
   } else {
     var cityName = CITIES[S.jn.city] ? CITIES[S.jn.city][li] : '';
+    var emailChanged = S.jn.email !== S.jnEmailLocked;
     card.innerHTML =
-      '<div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewName')+'</span><strong>'+escapeHtml(S.jn.name||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewEmail')+'</span><strong>'+escapeHtml(S.jn.email||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewPhone')+'</span><strong>'+escapeHtml(S.jn.phone||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewCity')+'</span><strong>'+escapeHtml(cityName)+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewYears')+'</span><strong>'+escapeHtml(S.jn.years||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewSpec')+'</span><strong>'+escapeHtml(S.jn.spec||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewLink')+'</span><strong>'+escapeHtml(S.jn.link||'—')+'</strong></div>'+
-        '<div class="review-row"><span class="l">'+t('jnReviewPhotos')+'</span><strong>'+S.jn.photos.length+'</strong></div>'+
+      reqNoteHtml()+
+      '<div class="wiz-grid2">'+
+        '<label class="field">'+reqLbl('jnNameL')+'<input type="text" id="jrName">'+fieldErrorHtml('jrNameErr')+'</label>'+
+        '<label class="field">'+reqLbl('jnCityL')+'<select id="jrCity"></select></label>'+
+        '<label class="field">'+reqLbl('jnEmailL')+'<input type="email" id="jrEmail" autocomplete="email">'+fieldErrorHtml('jrEmailErr')+'</label>'+
+        '<label class="field">'+optLbl('jnPhoneL')+'<input type="tel" id="jrPhone" autocomplete="tel"></label>'+
+        '<label class="field">'+optLbl('jnYearsL')+'<input type="number" min="0" id="jrYears"></label>'+
+        '<label class="field">'+optLbl('jnSpecL')+'<input type="text" id="jrSpec"></label>'+
       '</div>'+
-      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnSubmitBtn">'+t('jnSubmit')+'</button></div>';
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=3; renderJoin(); };
+      '<label class="field">'+optLbl('jnLinkL')+'<input type="text" id="jrLink"></label>'+
+      '<label class="field">'+optLbl('jnAboutL')+'<textarea id="jrAbout" rows="4"></textarea></label>'+
+      '<div class="field"><span>'+t('jnPhotosL')+' <span class="opt-tag">'+t('optionalTag')+'</span></span>'+
+        '<div class="upload-zone" id="jnDropzone" tabindex="0" role="button" aria-label="'+t('jnPhotosBtn')+'">'+
+          '<strong id="jnUploadBtnLabel">'+t('jnPhotosBtn')+'</strong>'+
+          '<span class="hint">'+t('jnPhotosHint')+'</span>'+
+          '<input type="file" id="jnPhotoInput" accept="image/png,image/jpeg,image/webp,application/pdf" multiple style="display:none">'+
+        '</div>'+
+        '<div class="upload-thumbs" id="jnThumbs"></div>'+
+        '<span class="upload-warn" id="jnPhotoWarn" hidden></span>'+
+      '</div>'+
+      (emailChanged ?
+        '<div style="border:1px solid var(--gold); background:var(--gold-soft); padding:14px; display:flex; flex-direction:column; gap:10px">'+
+          '<span class="lede" style="font-size:13px; color:var(--gold-ink)">'+t('jnEmailChangedNote')+'</span>'+
+          '<label class="field">'+reqLbl('jnCodeL')+'<input type="text" inputmode="numeric" maxlength="6" id="jrCodeInput" style="letter-spacing:.3em"></label>'+
+          '<span class="lede" id="jrCodeWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
+          '<div class="wiz-actions"><button type="button" class="join-link" id="jrSendCodeBtn">'+t('jnCodeResend')+'</button><button type="button" class="btn btn-gold" id="jrVerifyCodeBtn">'+t('jnConfirmBtn')+'</button></div>'+
+        '</div>' : '')+
+      '<label class="check-row" style="border-top:1px solid var(--line); padding-top:16px"><input type="checkbox" id="jnTerms"><span>'+t('jnTermsL')+'</span></label>'+
+      '<span class="lede" id="jnReviewWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
+      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnSubmitBtn">'+t('jnFinish')+'</button></div>';
+    document.getElementById('jrName').value = S.jn.name;
+    document.getElementById('jrCity').innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.jn.city===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
+    document.getElementById('jrEmail').value = S.jn.email;
+    document.getElementById('jrPhone').value = S.jn.phone;
+    document.getElementById('jrYears').value = S.jn.years;
+    document.getElementById('jrSpec').value = S.jn.spec;
+    document.getElementById('jrLink').value = S.jn.link;
+    document.getElementById('jrAbout').value = S.jn.about;
+    wireJnPhotoUpload();
+    var chk = document.getElementById('jnTerms'); chk.checked = S.jn.termsAck;
+    chk.onchange = function(){ S.jn.termsAck = chk.checked; };
+    ['jrName','jrCity','jrPhone','jrYears','jrSpec','jrLink','jrAbout'].forEach(function(id){
+      var el = document.getElementById(id);
+      var key = {jrName:'name',jrCity:'city',jrPhone:'phone',jrYears:'years',jrSpec:'spec',jrLink:'link',jrAbout:'about'}[id];
+      el.addEventListener('input', function(){ S.jn[key] = (key==='city') ? Number(el.value) : el.value; });
+      if(id==='jrCity') el.addEventListener('change', function(){ S.jn.city = Number(el.value); });
+    });
+    (function(){
+      var jrEmailEl = document.getElementById('jrEmail');
+      jrEmailEl.addEventListener('input', function(){ S.jn.email = jrEmailEl.value; });
+      jrEmailEl.addEventListener('change', function(){ renderJoin(); });
+    })();
+    if(emailChanged){
+      document.getElementById('jrSendCodeBtn').onclick = function(){
+        var btn = document.getElementById('jrSendCodeBtn'); btn.disabled = true;
+        sendDesignerEmailChangeCode(S.jn.email, function(sent){
+          btn.disabled = false;
+          var w = document.getElementById('jrCodeWarn');
+          w.hidden = false; w.style.color = sent ? 'var(--good)' : 'var(--mark)';
+          w.textContent = sent ? t('jnCodeResent') : t('cartWarnGeneric');
+        });
+      };
+      document.getElementById('jrVerifyCodeBtn').onclick = function(){
+        var code = document.getElementById('jrCodeInput').value;
+        var w = document.getElementById('jrCodeWarn');
+        if(!code || !code.trim()){ w.hidden=false; w.style.color='var(--mark)'; w.textContent = t('jnCodeEmpty'); return; }
+        var btn = document.getElementById('jrVerifyCodeBtn'); btn.disabled = true;
+        verifyDesignerEmailChangeCode(S.jn.email, code, function(okCode){
+          btn.disabled = false;
+          if(!okCode){ w.hidden=false; w.style.color='var(--mark)'; w.textContent = t('jnCodeWrong'); return; }
+          S.jnEmailLocked = S.jn.email;
+          renderJoin();
+        });
+      };
+    }
+    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=2; renderJoin(); };
     document.getElementById('jnSubmitBtn').onclick = function(){
+      var reviewWarn = document.getElementById('jnReviewWarn');
+      clearFieldErrors(['jrNameErr','jrEmailErr']);
+      var ok = true;
+      if(!S.jn.name.trim()){ showFieldError('jrNameErr', t('jnWarnNameEmail')); ok = false; }
+      if(!S.jn.email.trim()){ showFieldError('jrEmailErr', t('jnWarnNameEmail')); ok = false; }
+      if(!ok){ reviewWarn.hidden=false; reviewWarn.textContent = t('jnWarnNameEmail'); return; }
+      if(S.jn.email !== S.jnEmailLocked){ reviewWarn.hidden=false; reviewWarn.textContent = t('jnEmailChangedNote'); return; }
+      if(!S.jn.termsAck){ reviewWarn.hidden=false; reviewWarn.textContent = t('jnTermsL'); return; }
+      reviewWarn.hidden = true;
       var btn = document.getElementById('jnSubmitBtn');
       btn.disabled = true; btn.textContent = t('jnSubmitting');
-      submitDesignerApplication().then(function(){ S.jnDone=true; renderJoin(); }).catch(function(){ S.jnDone=true; renderJoin(); });
+      finishDesignerAccount(function(){
+        submitDesignerApplication().then(function(){ S.designerApp=null; S.jnDone=true; renderJoin(); }).catch(function(){ S.designerApp=null; S.jnDone=true; renderJoin(); });
+      });
     };
   }
 }
@@ -2415,6 +3383,7 @@ function quickSignUpShopper(name, email, password, cb){
 
 function renderAll(){
   applyLang();
+  applyTheme();
   renderNav();
   ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','cart'].forEach(function(name){
     var el = document.getElementById('screen-'+name);
@@ -2438,7 +3407,7 @@ function renderAll(){
   document.getElementById('footStart').textContent = t('footStart');
   document.getElementById('footJoin').textContent = t('footJoin');
   document.getElementById('footBrowse').textContent = t('footBrowse');
-  document.querySelectorAll('.foot-links [data-go]').forEach(function(b){ b.onclick = function(){ go(b.dataset.go); }; });
+  document.querySelectorAll('.foot-links [data-go]').forEach(function(b){ b.onclick = function(){ dataGoHandler(b.dataset.go); }; });
 }
 
 /* ---------------- static wiring ---------------- */
@@ -2468,6 +3437,47 @@ function closeMobileNav(){
 document.querySelectorAll('#langSeg button').forEach(function(b){
   b.addEventListener('click', function(){ S.lang = b.dataset.lang; renderAll(); });
 });
+document.querySelectorAll('#themeSeg button').forEach(function(b){
+  b.addEventListener('click', function(){ S.theme = b.dataset.themeBtn; saveLocalJSON('showroom_theme', S.theme); applyTheme(); });
+});
+(function(){
+  var overlay = document.getElementById('gateOverlay');
+  var mainPane = document.getElementById('gateMain');
+  var signupPane = document.getElementById('gateSignup');
+  document.getElementById('gateCloseBtn').addEventListener('click', closeGate);
+  document.getElementById('gateKeepBrowsing').addEventListener('click', closeGate);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeGate(); });
+  document.getElementById('gateImDesigner').addEventListener('click', function(){
+    overlay.hidden = true; S.pendingGateAction = null; go('join');
+  });
+  document.getElementById('gateContinueClient').addEventListener('click', function(){
+    mainPane.hidden = true; signupPane.hidden = false;
+    document.getElementById('gateNameInput').focus();
+  });
+  document.getElementById('gateBackBtn').addEventListener('click', function(){
+    signupPane.hidden = true; mainPane.hidden = false;
+  });
+  var ni=document.getElementById('gateNameInput'), ei=document.getElementById('gateEmailInput'), pi=document.getElementById('gatePassInput');
+  ni.addEventListener('input', function(){ S.gateName = ni.value; });
+  ei.addEventListener('input', function(){ S.gateEmail = ei.value; });
+  pi.addEventListener('input', function(){ S.gatePassword = pi.value; });
+  document.getElementById('gateCreateBtn').addEventListener('click', function(){
+    var warn = document.getElementById('gateWarn');
+    var name=(ni.value||'').trim(), email=(ei.value||'').trim(), pass=pi.value||'';
+    S.gateName=name; S.gateEmail=email; S.gatePassword=pass;
+    if(!name || !email){ warn.hidden=false; warn.textContent = t('cartWarnNameEmail'); return; }
+    if(pass.length < 6){ warn.hidden=false; warn.textContent = t('cartWarnPass'); return; }
+    warn.hidden = true;
+    quickSignUpShopper(name, email, pass, function(result){
+      if(result === 'exists'){ warn.hidden=false; warn.textContent = t('cartWarnExists'); return; }
+      if(result !== 'ok'){ warn.hidden=false; warn.textContent = t('cartWarnGeneric'); return; }
+      overlay.hidden = true;
+      var pending = S.pendingGateAction; S.pendingGateAction = null;
+      renderAll();
+      if(pending) pending();
+    });
+  });
+})();
 
 renderAll();
 })();
