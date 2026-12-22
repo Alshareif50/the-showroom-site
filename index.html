@@ -682,6 +682,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <button type="button" class="tab" data-stab="clients" data-i18n="chClients">My shoppers</button>
         <button type="button" class="tab" data-stab="circle" data-i18n="chCircle">Designers' circle</button>
       </div>
+      <span class="lede" id="salonPendingShareNote" style="font-size:13px; color:var(--gold); display:block; margin-block-start:10px" hidden></span>
       <div class="tile-grid" id="salonBoxGrid" style="margin-block-start:20px"></div>
       <div class="wiz-actions" style="align-items:center">
         <span class="lede" id="salonPickWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
@@ -903,6 +904,77 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     </div>
   </section>
 
+  <section class="section" id="screen-comingSoon" hidden>
+    <div class="section-head" style="padding-block-start:32px; max-width:70ch">
+      <span class="eyebrow" id="csEyebrowEl"></span>
+      <h1 id="csTitleEl"></h1>
+      <p class="lede" style="font-size:15.5px" id="csSubEl"></p>
+    </div>
+    <div style="border-radius:var(--r-lg); overflow:hidden; margin-block-end:28px; max-width:900px">
+      <img id="csHeroImg" src="" alt="" style="width:100%; height:auto; display:block; max-height:460px; object-fit:cover">
+    </div>
+    <div class="ins-card" style="max-width:560px; display:flex; flex-direction:column; gap:14px; align-items:flex-start">
+      <strong style="font-size:19px" id="csBoxTitleEl"></strong>
+      <p class="lede" style="font-size:14.5px" id="csBoxSubEl"></p>
+      <button type="button" class="btn btn-gold" id="csInterestBtn"></button>
+      <span class="lede" style="font-size:13.5px; display:flex; align-items:center; gap:8px" id="csInterestDone" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--good)" stroke-width="2.5" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        <span id="csInterestDoneText"></span>
+      </span>
+    </div>
+    <button type="button" class="btn btn-ghost" id="csBackBtn" style="margin-block-start:24px"></button>
+  </section>
+
+  <section class="section" id="screen-admin" hidden>
+    <div class="section-head" style="padding-block-start:32px">
+      <span class="eyebrow" id="adEyebrow"></span>
+      <h1 id="adTitleEl"></h1>
+      <p class="lede" style="font-size:15.5px" id="adSubEl"></p>
+    </div>
+    <p class="lede" id="adNoAccess" hidden></p>
+    <div id="adBody">
+      <div class="ins-card" style="margin-block-end:20px" id="adAppsCard">
+        <h2 style="font-size:19px" id="adAppsTitle"></h2>
+        <div id="adAppsList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
+      </div>
+      <div class="ins-card" style="margin-block-end:20px" id="adReqCard">
+        <h2 style="font-size:19px" id="adReqTitle"></h2>
+        <div id="adReqListAdmin" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
+      </div>
+      <div class="ins-card" style="margin-block-end:20px" id="adOrdCard">
+        <h2 style="font-size:19px" id="adOrdTitle"></h2>
+        <div id="adOrdList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
+      </div>
+      <div class="ins-card" style="margin-block-end:20px" id="adIntCard">
+        <h2 style="font-size:19px" id="adIntTitle"></h2>
+        <div id="adIntList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
+      </div>
+      <div class="ins-card" style="margin-block-end:20px" id="adAdminsCard">
+        <h2 style="font-size:19px" id="adAdminsTitle"></h2>
+        <p class="lede" style="font-size:13px; margin-block-end:4px" id="adAdminsSub"></p>
+        <p class="lede" style="font-size:12px; opacity:.8; margin-block-end:14px" id="adOwnerNote"></p>
+        <div id="adAdminsList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); margin-block-end:16px"></div>
+        <div style="display:flex; flex-direction:column; gap:10px; padding:16px; background:var(--surface); border:1px dashed var(--line)">
+          <div style="display:flex; flex-wrap:wrap; gap:10px">
+            <label class="field" style="flex:1 1 220px"><span id="adNewAdminEmailLbl"></span><input type="email" id="adNewAdminEmail" autocomplete="off"></label>
+            <label class="field" style="flex:1 1 160px"><span id="adNewAdminPhoneLbl"></span><input type="tel" id="adNewAdminPhone" autocomplete="off"></label>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px 18px" id="adNewAdminCaps">
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewApps" checked> <span id="adNewCapViewAppsLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapApproveApps"> <span id="adNewCapApproveAppsLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewRequests" checked> <span id="adNewCapViewRequestsLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewOrders" checked> <span id="adNewCapViewOrdersLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewInterest" checked> <span id="adNewCapViewInterestLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapManageAdmins"> <span id="adNewCapManageAdminsLbl"></span></label>
+          </div>
+          <p class="lede" id="adAdminAddMsg" style="font-size:12.5px; min-height:16px"></p>
+          <button type="button" class="btn btn-gold" id="adAdminAddBtn" style="align-self:flex-start; min-height:36px; padding:0 18px"></button>
+        </div>
+        <p class="lede" style="font-size:12px; opacity:.8; margin-block-start:12px" id="adPhoneNote"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="screen-cart" hidden>
     <div class="section-head">
       <span class="eyebrow" data-i18n="cartEyebrow">Your cart</span>
@@ -1047,11 +1119,54 @@ var L = {
   slSend:['Send','إرسال'],
   slOpenChat:['Open chat','افتحي المحادثة'], slBackToList:['Back to the list','رجوع للقائمة'],
   slSelectFirst:['Select someone first.','اختاري أحدًا أولًا.'],
+  slPendingShare:['Pick who should see the design you just made.','اختاري من سيرى التصميم الذي صممتِه.'],
   slPiecesFrom:['pieces · from','قطع · تبدأ من'],
   slViewProfile:['View profile','عرض الملف'],
   availNow:['Available now','متاحة الآن'], availSoon:['Back in 1 hour','تعود خلال ساعة'], availLater:['Away until tomorrow','غائبة حتى الغد'],
   slCircleIntro:['One conversation with every designer on the platform.','محادثة واحدة مع كل مصممات المنصة.'],
   nHome:['Home','الرئيسية'], nDesigners:['Designers','المصممات'], nAtelier:['AI Atelier','الأتيليه الذكي'], nSalon:['The Salon','الصالون'], nInsights:['Insights','التحليلات'],
+  nAdmin:['Admin','الإدارة'],
+  /* ---- "coming soon" teaser (AI Atelier + The Salon, soft-launch scope) ---- */
+  csEyebrow:['Coming soon','قريبًا'],
+  csTitle:['The AI Atelier and the Salon are being polished.','الأتيليه الذكي والصالون قيد التجهيز.'],
+  csSub:['We\u2019re focusing first on the two essentials — browsing and ordering abayas, and designers getting set up — before bringing back AI sketching and direct messaging, done properly.',
+         'نركّز أولًا على الأساسيين — تصفح وطلب العبايات، وانضمام المصممات — قبل إعادة إطلاق الرسم بالذكاء الاصطناعي والمراسلة المباشرة بشكل متقن.'],
+  csBoxTitle:['Want to be the first to try it?','تحبين تكونين أول من يجرّبه؟'],
+  csBoxSub:['Tell us you\u2019re interested and we\u2019ll reach out the moment it\u2019s ready.','أخبرينا باهتمامك وسنتواصل معكِ فور جاهزيته.'],
+  csInterestBtn:['I\u2019m interested','أنا مهتمة'],
+  csInterestDone:['You\u2019re marked as interested — we\u2019ll let you know first.','تم تسجيل اهتمامك — سنُعلمكِ أولًا.'],
+  csBack:['Back to Home','العودة للرئيسية'],
+  /* ---- admin page ---- */
+  adminTitle:['Admin','لوحة الإدارة'], adminSub:['Everything happening on The Showroom, in one place.','كل ما يحدث في Showroom، في مكان واحد.'],
+  adminTabApps:['Designer applications','طلبات المصممات'], adminTabRequests:['Commission requests','طلبات التفصيل الخاصة'],
+  adminTabOrders:['Orders','الطلبات'], adminTabInterest:['Interested (AI Atelier / Salon)','مهتمّات (الأتيليه/الصالون)'],
+  adminApprove:['Approve','قبول'], adminReject:['Reject','رفض'], adminReapprove:['Re-approve','إعادة القبول'],
+  adminStatusApproved:['Approved · live on the site','مقبولة · منشورة بالموقع'], adminStatusRejected:['Rejected','مرفوضة'], adminStatusPending:['Pending review','بانتظار المراجعة'],
+  adminNoRows:['Nothing here yet.','لا يوجد شيء هنا بعد.'], adminLoading:['Loading…','جارٍ التحميل…'],
+  adminNoAccess:['This page is restricted to The Showroom\u2019s admins.','هذه الصفحة مخصّصة لإدارة Showroom فقط.'],
+  adminTabAdmins:['Admin access','صلاحيات الإدارة'],
+  adminAdminsSub:['Grant other people access to this page, and choose exactly what each one can do.','امنح أشخاصًا آخرين صلاحية الدخول لهذه الصفحة، واختر بالضبط ما يمكن لكل شخص فعله.'],
+  adminOwnerNote:['Your own sign-in email always keeps full access and isn\u2019t listed below.','بريدك الخاص لتسجيل الدخول يحتفظ دائمًا بكل الصلاحيات ولا يظهر في القائمة أدناه.'],
+  adminPhoneNote:['Phone numbers are stored for your own reference only \u2014 signing in to the site is still by email.','أرقام الجوال تُحفظ للمرجع فقط \u2014 تسجيل الدخول للموقع يبقى بالبريد الإلكتروني.'],
+  capViewApps:['View designer applications','عرض طلبات المصممات'],
+  capApproveApps:['Approve / reject applications','قبول / رفض الطلبات'],
+  capViewRequests:['View commission requests','عرض طلبات التفصيل الخاصة'],
+  capViewOrders:['View orders','عرض الطلبات'],
+  capViewInterest:['View "interested" signups','عرض المهتمّات'],
+  capManageAdmins:['Manage other admins','إدارة باقي المسؤولين'],
+  adminNewEmailLbl:['Email address','البريد الإلكتروني'],
+  adminNewPhoneLbl:['Phone (optional)','رقم الجوال (اختياري)'],
+  adminAddBtn:['+ Add admin','+ إضافة مسؤول'],
+  adminSaveBtn:['Save','حفظ'],
+  adminRevoke:['Revoke access','إلغاء الصلاحية'],
+  adminRestore:['Restore access','استعادة الصلاحية'],
+  adminActiveLabel:['Active','نشطة'],
+  adminInactiveLabel:['Access revoked','الصلاحية ملغاة'],
+  adminEmailRequired:['Enter an email address.','أدخل بريدًا إلكترونيًا.'],
+  adminEmailInvalid:['That doesn\u2019t look like a valid email.','هذا لا يبدو بريدًا إلكترونيًا صحيحًا.'],
+  adminDuplicateEmail:['That email already has admin access \u2014 edit their capabilities in the list below instead.','هذا البريد لديه صلاحية إدارة بالفعل \u2014 عدّل صلاحياته من القائمة أدناه بدلاً من ذلك.'],
+  adminAddOk:['Added. They\u2019ll see the Admin link the next time they sign in.','تمت الإضافة. سيظهر لهم رابط الإدارة عند تسجيل الدخول القادم.'],
+  adminSaving:['Saving\u2026','جارٍ الحفظ…'],
   footStart:['Start a custom order','ابدئي طلبًا'], footJoin:['Apply as a designer','قدّمي كمصممة'], footBrowse:['Browse designers','تصفّحي المصممات'],
   footLine:['© 2026 The Showroom · Riyadh, Saudi Arabia','© 2026 ذا شوروم · الرياض، المملكة العربية السعودية'],
 
@@ -1233,6 +1348,83 @@ var DESIGNERS = [
     bio:['A Dammam atelier specialising in bisht-cut and occasion abayas, with a small waitlist of returning shoppers each Eid.','محترف في الدمام متخصص بعبايات قصة البشت والمناسبات، ولديه قائمة انتظار صغيرة من متسوقات يعدن كل عيد.']}
 ];
 
+/* ---- admins: who can open the /admin page, and what each one can do
+   there (Change: admin delegation). The owner's own email is a permanent
+   super-admin with every capability, hardcoded here and inside the
+   database function admin_has_capability() so it can never be edited
+   away by mistake. Every other admin is a row in the Supabase
+   `admin_users` table, added/edited from the Admin page itself (Admin
+   access section, visible only to whoever has the manage_admins
+   capability) — granting or revoking a capability there changes BOTH
+   what this page shows them AND what the database's RLS policies
+   actually let them read/write; this client-side check alone was never
+   the real security boundary. ---- */
+var OWNER_EMAILS = ['alshareifmohammed86@gmail.com'];
+function isAdminUser(){
+  if(!S.authUser || !S.authUser.email) return false;
+  if(OWNER_EMAILS.indexOf(S.authUser.email.toLowerCase()) !== -1) return true;
+  return !!(S.adminCaps && S.adminCaps.is_admin);
+}
+function hasAdminCap(cap){
+  if(!S.authUser || !S.authUser.email) return false;
+  if(OWNER_EMAILS.indexOf(S.authUser.email.toLowerCase()) !== -1) return true; // the owner has every capability
+  return !!(S.adminCaps && S.adminCaps['can_'+cap]);
+}
+function fetchAdminCaps(cb){
+  if(!sb || !S.authUser){ S.adminCaps = null; if(cb) cb(); return; }
+  if(OWNER_EMAILS.indexOf(S.authUser.email.toLowerCase()) !== -1){
+    // the owner never needs the round trip — every capability is true by definition
+    S.adminCaps = { is_admin:true, can_view_apps:true, can_approve_apps:true, can_view_requests:true, can_view_orders:true, can_view_interest:true, can_manage_admins:true };
+    if(cb) cb();
+    return;
+  }
+  S.adminCapsLoading = true;
+  sb.rpc('get_my_admin_capabilities').then(function(res){
+    S.adminCapsLoading = false;
+    var row = (res && res.data && res.data[0]) || null;
+    S.adminCaps = row || { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false };
+    if(cb) cb();
+  }).catch(function(e){
+    console.error('fetch admin capabilities failed', e);
+    S.adminCapsLoading = false;
+    S.adminCaps = { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false };
+    if(cb) cb();
+  });
+}
+
+/* ---- the full designer pool: the 3 sample designers plus every real,
+   approved designer loaded from Supabase (Change: designer publish). Used
+   everywhere a client browses/picks a designer; a real designer's own
+   profile/Salon-box never shows the sample COLLECTIONS/BESPOKE pieces,
+   since those are generic marketing samples, not anything she actually
+   listed. ---- */
+function allDesigners(){ return DESIGNERS.concat(S.realDesigners); }
+function designerPhotoSrc(d, w, h){
+  if(d.real) return (d.photos && d.photos[0]) || photo(PH.hands, w, h);
+  return photo(d.photo, w, h);
+}
+function loadRealDesigners(){
+  if(!sb) return;
+  sb.from('designer_applications').select('*').eq('status','approved').order('created_at',{ascending:true})
+    .then(function(res){
+      if(res && res.error){ console.error('Supabase fetch approved designers failed:', res.error); return; }
+      var rows = (res && res.data) || [];
+      S.realDesigners = rows.map(function(row){
+        var cityPair = [row.city||'', row.city||''];
+        var specPair = [row.specialty||(li===1?'':''), row.specialty||''];
+        var bioPair = [row.about||'', row.about||''];
+        return {
+          id:'real-'+row.id, no:row.name || (li===1?'مصممة':'Designer'),
+          city:cityPair, spec:specPair, bio:bioPair,
+          cut:0, colourIdx:0, embIdx:0, photo:null, photos:row.photos||null,
+          real:true, uid:row.user_id, appId:row.id
+        };
+      });
+      S.realDesignersLoaded = true;
+      renderAll();
+    }).catch(function(e){ console.error('Supabase fetch approved designers failed:', e); });
+}
+
 
 var CUTS = [
   {key:'straight', label:['Straight','مستقيمة'], top:'M50 12c-7 0-12 5-12 12 0 4 2 8 4 10l-12 9c-5 4-7 9-8 16L14 182h72l-8-123c-1-7-3-12-8-16l-12-9c2-2 4-6 4-10 0-7-5-12-12-12z', hem:'M18 182h64'},
@@ -1276,7 +1468,7 @@ var S = {
   loggedIn:false, authUser:null,
   dtab:0, cut:1, fabric:0, colour:2, emb:1, mode:'sketch', gen:'idle', pickK:0, brief:null,
   sleeves:0, length:0, neckline:0, closure:2, motif:1, placement:0, embThread:0, shayla:true, view:'front', genApplied:null, savedDesigns:null,
-  channel:'clients', thread:0, read:{}, salonStep:'boxes', salonPick:null,
+  channel:'clients', thread:0, read:{}, salonStep:'boxes', salonPick:null, pendingShare:null,
   draft:'', rating:0, ratingD:0, liked:{0:true}, likedD:{1:true},
   extra:{0:[],1:[],2:[]}, extraD:[],
   stStep:0, stOcc:0, stMood:0, stDate:'', stBudget:0, stIdea:'', stName:'', stEmail:'', stPhone:'', stPassword:'',
@@ -1298,7 +1490,21 @@ var S = {
   pendingGateAction:null, gateName:'', gateEmail:'', gatePassword:'', gateError:false, gateErrorMsg:'', gateBusy:false,
   /* ---- designer landing page ("My account" for a designer) ---- */
   designerApp:null, designerAppLoading:false,
-  dashReqStatus:{0:0, 1:2, 2:3}, dashTasksDone:{}, dashSocialBusy:false
+  dashReqStatus:{0:0, 1:2, 2:3}, dashTasksDone:{}, dashSocialBusy:false,
+  /* ---- real, approved designers merged in alongside the 3 sample ones
+     (Change: designer publish). Loaded once from Supabase. ---- */
+  realDesigners:[], realDesignersLoaded:false,
+  /* ---- real incoming commission requests for the logged-in real
+     designer (Change: live dashboard). ---- */
+  myRealRequests:null, myRealRequestsLoading:false,
+  /* ---- "coming soon" teaser for AI Atelier / the Salon, and the
+     seamless "I'm interested" box on it ---- */
+  interestSaved:false, interestBusy:false, interestChecked:false,
+  _salonBypass:false,
+  /* ---- admin delegation: which capabilities the signed-in account has
+     (Change: admin delegation). null = not fetched yet for this account. ---- */
+  adminCaps:null, adminCapsLoading:false,
+  adminUsers:null, adminUsersLoading:false, adminAddBusy:false, adminAddMsg:''
 };
 
 function describe(d){
@@ -1581,7 +1787,8 @@ function renderNav(){
   var isD = S.role === 'designer';
   var items = [['home','nHome'],['designers','nDesigners'],['atelier','nAtelier'],['salon','nSalon']];
   if(isD) items.push(['insights','nInsights']);
-  var curNav = S.screen === 'profile' ? 'designers' : S.screen;
+  if(isAdminUser()) items.push(['admin','nAdmin']);
+  var curNav = S.screen === 'profile' ? 'designers' : (S.screen === 'comingSoon' ? '__none__' : S.screen);
   document.getElementById('navLinks').innerHTML = items.map(function(it){
     var on = curNav === it[0];
     return '<button type="button" data-go="'+it[0]+'" aria-current="'+(on?'page':'false')+'">'+t(it[1])+'</button>';
@@ -1609,6 +1816,17 @@ function go(screen){
   if(screen === 'insights' && S.role !== 'designer') screen = 'dlogin';
   if(screen === 'account' && !(S.loggedIn && S.role !== 'designer')) screen = 'dlogin';
   if(screen === 'cart' && S.role === 'designer') screen = 'insights';
+  if(screen === 'admin' && !isAdminUser()) screen = 'home';
+  /* AI Atelier and the Salon-as-a-destination are "coming soon" for the
+     soft launch (per the team's December meeting) — the fancy/exploratory
+     discovery screens are teased, while messaging a SPECIFIC designer you
+     already know (a custom-order reply, "Open her Salon" from her profile)
+     keeps working, since that's core order-fulfilment plumbing rather than
+     a fancy feature. openSalonChatWith sets _salonBypass right before
+     calling go('salon') for that one legitimate case. */
+  if(screen === 'atelier') screen = 'comingSoon';
+  if(screen === 'salon' && !S._salonBypass) screen = 'comingSoon';
+  S._salonBypass = false;
   if(screen === 'salon'){ S.salonStep = 'boxes'; S.salonPick = null; }
   S.screen = screen;
   renderAll();
@@ -1623,6 +1841,7 @@ function openSalonChatWith(threadIdx, channel){
   requireAuth(function(){
     S.channel = channel || 'clients';
     if(S.channel === 'clients'){ S.thread = threadIdx; S.read[threadIdx] = true; }
+    S._salonBypass = true;
     go('salon');
     S.salonStep = 'chat';
     renderAll();
@@ -1684,9 +1903,9 @@ function renderHome(){
 
 /* ---------------- render: designers list ---------------- */
 function renderDesignerList(){
-  document.getElementById('designerGrid').innerHTML = DESIGNERS.map(function(d){
+  document.getElementById('designerGrid').innerHTML = allDesigners().map(function(d){
     return '<button type="button" class="designer-card" data-designer="'+d.id+'">'+
-      '<div class="designer-art"><span class="designer-no">'+d.no+'</span><img class="photo" src="'+photo(d.photo,900,1070)+'" alt="" loading="lazy"></div>'+
+      '<div class="designer-art"><span class="designer-no">'+d.no+'</span><img class="photo" src="'+designerPhotoSrc(d,900,1070)+'" alt="" loading="lazy"></div>'+
       '<div class="designer-body"><strong>'+d.no+' · '+d.city[li]+'</strong><span class="lede" style="font-size:13.5px">'+d.spec[li]+'</span><span class="verified-tag">✓ '+t('verified')+'</span></div>'+
       '</button>';
   }).join('');
@@ -1696,18 +1915,19 @@ function renderDesignerList(){
 }
 
 /* ---------------- render: profile ---------------- */
-function currentDesigner(){ var d; DESIGNERS.forEach(function(x){ if(x.id===S.designer) d=x; }); return d || DESIGNERS[0]; }
+function currentDesigner(){ var d; allDesigners().forEach(function(x){ if(x.id===S.designer) d=x; }); return d || DESIGNERS[0]; }
 function renderProfile(){
   var d = currentDesigner();
   var isD = S.role === 'designer';
-  document.getElementById('portraitArt').innerHTML = '<img class="photo" src="'+photo(d.photo,700,930)+'" alt="" loading="lazy">';
+  var dIdx = allDesigners().indexOf(d); if(dIdx < 0) dIdx = 0;
+  document.getElementById('portraitArt').innerHTML = '<img class="photo" src="'+designerPhotoSrc(d,700,930)+'" alt="" loading="lazy">';
   document.getElementById('pfEyebrow').textContent = (li===1?'مصممة · ':'Designer · ') + d.city[li];
-  document.getElementById('pfName').textContent = d.no + ' · ' + d.spec[li];
-  document.getElementById('pfBio').textContent = d.bio[li];
-  var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة','✓ ترسم بالأتيليه الذكي'] : ['✓ Verified designer','✓ Accepts custom orders','✓ Sketches in the AI Atelier'];
+  document.getElementById('pfName').textContent = d.no + (d.spec[li] ? ' · ' + d.spec[li] : '');
+  document.getElementById('pfBio').textContent = d.bio[li] || (li===1?'مصممة جديدة على Showroom.':'New to The Showroom.');
+  var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة'] : ['✓ Verified designer','✓ Accepts custom orders'];
   document.getElementById('pfBadges').innerHTML = badges.map(function(b){ return '<span class="badge">'+b+'</span>'; }).join('');
   var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي صالونها':'Open her Salon';
-  cta1.onclick = function(){ var idx = DESIGNERS.indexOf(d); openSalonChatWith(idx<0?0:idx, 'clients'); };
+  cta1.onclick = function(){ openSalonChatWith(dIdx, 'clients'); };
   var cta2 = document.getElementById('pfCta2'); cta2.textContent = isD ? (li===1?'شاهدي كيف ترسم بالذكاء الاصطناعي':'See how she sketches with AI') : (li===1?'ارسمي فكرتك بالذكاء الاصطناعي':'Sketch your idea with AI');
   cta2.onclick = function(){ go('atelier'); };
 
@@ -1721,6 +1941,13 @@ function renderProfile(){
   if(S.dtab === 2){
     grid.hidden = true; reviews.hidden = false;
     reviews.innerHTML = '<div class="review"><strong style="font-size:14.5px">'+t('pfNoReviews')+'</strong><span class="lede" style="font-size:14px">'+t('pfNoReviewsSub')+'</span></div>';
+  } else if(d.real){
+    /* A real, newly-approved designer has no catalogue yet (that's a
+       separate, bigger piece of work) — show an honest "message her
+       directly" state instead of generic sample pieces that aren't hers. */
+    grid.hidden = false; reviews.hidden = true;
+    grid.innerHTML = '<div class="review"><strong style="font-size:14.5px">'+(li===1?'لا قطع معروضة بعد':'No pieces listed yet')+'</strong>'+
+      '<span class="lede" style="font-size:14px">'+(li===1?'هذه مصممة جديدة بالمنصة — راسليها مباشرة لطلب قطعة خاصة.':'This designer is new to the platform — message her directly to request a custom piece.')+'</span></div>';
   } else {
     grid.hidden = false; reviews.hidden = true;
     var listName = S.dtab === 1 ? 'bespoke' : 'collections';
@@ -1741,8 +1968,8 @@ function renderProfile(){
   document.getElementById('cmSend').onclick = function(){
     var idea = document.getElementById('cmIdea').value.trim();
     if(!idea){ showFieldError('cmIdeaErr', t('cartWarnFields')); return; }
-    S.extra[0] = S.extra[0].concat([{from:S.role, text:idea}]);
-    openSalonChatWith(0, 'clients');
+    S.extra[dIdx] = (S.extra[dIdx]||[]).concat([{from:S.role, text:idea}]);
+    openSalonChatWith(dIdx, 'clients');
   };
 }
 function starsHtml(n, fillColor){
@@ -1918,8 +2145,13 @@ function renderAtelier(){
   if(!isD) shareClient.textContent = li===1?'أرسليها لمصممتي في الصالون':'Send to my designer in the Salon';
   shareClient.onclick = function(){
     requireAuth(function(){
-      S.extra[0] = S.extra[0].concat([{from:S.role, sketch:currentAtelierOpts()}]);
-      openSalonChatWith(0, 'clients');
+      // Don't assume which shopper/designer this goes to — stash it and let
+      // her pick a box in the Salon, same as any other "send to someone"
+      // action. The pending sketch is dropped into whichever conversation
+      // she actually opens (see renderSalonBoxes).
+      S.pendingShare = currentAtelierOpts();
+      S.channel = 'clients';
+      go('salon');
     });
   };
   var shareCircle = document.getElementById('shareCircleBtn');
@@ -1996,6 +2228,9 @@ function renderSalonBoxes(isD){
   var warn = document.getElementById('salonPickWarn');
   warn.hidden = true;
   warn.textContent = t('slSelectFirst');
+  var pendingNote = document.getElementById('salonPendingShareNote');
+  pendingNote.hidden = !S.pendingShare;
+  pendingNote.textContent = t('slPendingShare');
 
   if(circleTab){
     grid.innerHTML = '<button type="button" class="tile" data-box="circle" aria-pressed="'+(S.salonPick==='circle')+'" style="flex-direction:row; align-items:center; gap:14px; padding:16px">'
@@ -2013,16 +2248,19 @@ function renderSalonBoxes(isD){
     }).join('');
   } else {
     var startFrom = Math.min.apply(null, COLLECTIONS.map(function(c){ return c[4]; }));
-    grid.innerHTML = DESIGNERS.map(function(d,i){
+    grid.innerHTML = allDesigners().map(function(d,i){
       var state = availState(i);
+      var piecesLine = d.real
+        ? (li===1?'مصممة جديدة':'New designer')
+        : (COLLECTIONS.length+' '+t('slPiecesFrom')+' SAR '+startFrom);
       return '<button type="button" class="tile" data-box="'+i+'" aria-pressed="'+(S.salonPick===i)+'">'
-        +'<div class="tile-art"><img src="'+photo(d.photo,400,300)+'" alt="" loading="lazy"></div>'
+        +'<div class="tile-art"><img src="'+designerPhotoSrc(d,400,300)+'" alt="" loading="lazy"></div>'
         +'<div class="tile-body" style="gap:6px">'
         +'<div class="salon-box-top"><strong style="font-size:15px">'+d.no+'</strong><input type="radio" class="salon-radio" '+(S.salonPick===i?'checked':'')+' tabindex="-1"></div>'
-        +'<span style="color:var(--ink)">'+d.bio[li]+'</span>'
-        +'<span>'+d.city[li]+' · '+d.spec[li]+'</span>'
+        +'<span style="color:var(--ink)">'+(d.bio[li]||'')+'</span>'
+        +'<span>'+d.city[li]+(d.spec[li]?' · '+d.spec[li]:'')+'</span>'
         +'<span>'+t('pfNoReviews')+'</span>'
-        +'<span>'+COLLECTIONS.length+' '+t('slPiecesFrom')+' SAR '+startFrom+'</span>'
+        +'<span>'+piecesLine+'</span>'
         +'<span class="badge" style="align-self:flex-start; margin-block-start:2px">'+t('verified')+'</span>'
         +'<div class="avail-row" style="margin-block-start:2px"><span class="avail-dot" data-state="'+state+'"></span><span>'+availLabel(state)+'</span></div>'
         +'<a href="#" data-view-d="'+d.id+'" class="join-link" style="margin-block-start:4px">'+t('slViewProfile')+'</a>'
@@ -2045,7 +2283,7 @@ function renderSalonBoxes(isD){
     if(S.salonPick === null || S.salonPick === undefined){ warn.hidden = false; return; }
     var pick = S.salonPick, toCircle = circleTab;
     requireAuth(function(){
-      if(toCircle){ S.channel='circle'; } else { S.channel='clients'; S.thread=pick; S.read[pick]=true; }
+      if(toCircle){ S.channel='circle'; } else { S.channel='clients'; S.thread=pick; S.read[pick]=true; deliverPendingShare(pick); }
       S.salonStep = 'chat';
       renderSalon();
     });
@@ -2063,10 +2301,19 @@ function renderSalonBoxes(isD){
     b.addEventListener('click', function(){
       requireAuth(function(){
         S.channel='clients'; S.thread = Number(b.dataset.thread); S.read[S.thread]=true;
+        deliverPendingShare(S.thread);
         S.salonStep='chat'; renderSalon();
       });
     });
   });
+}
+/* A design sent from the AI Atelier ("send to my designer" / "share with
+   your shopper") waits here, un-aimed at anyone, until she actually picks
+   a box or an existing conversation — then it lands in that chat. */
+function deliverPendingShare(threadIdx){
+  if(!S.pendingShare) return;
+  S.extra[threadIdx] = (S.extra[threadIdx]||[]).concat([{from:S.role, sketch:S.pendingShare}]);
+  S.pendingShare = null;
 }
 
 /* ---- the actual chat: unchanged thread/composer/aside logic, now
@@ -2177,11 +2424,43 @@ function renderDesignerDashboardHeader(app){
   document.getElementById('dashCompletePct').textContent = pct+'%';
   document.getElementById('dashCompleteFill').style.width = pct+'%';
 
-  /* ---- requests list: sample pieces/clients (no real order-to-designer
-     assignment pipeline exists yet — same sample-data convention the rest
-     of this dashboard already uses) but fully interactive: she really can
-     move each one through its five statuses this session. ---- */
+  /* ---- requests list: real incoming commission requests once this
+     designer is a real, approved applicant with at least one matched
+     request (Change: live dashboard). Until then, falls back to the
+     original interactive sample data so the screen never looks empty or
+     broken during the soft launch. ---- */
   document.getElementById('dashReqTitle').textContent = t('dashReqTitle');
+  if(S.myRealRequests === null && !S.myRealRequestsLoading && S.authUser){
+    S.myRealRequestsLoading = true;
+    fetchMyRealRequests(function(rows){
+      S.myRealRequests = rows || [];
+      S.myRealRequestsLoading = false;
+      if(S.screen === 'insights') renderDesignerDashboardHeader(S.designerApp||{});
+    });
+  }
+  if(S.myRealRequests && S.myRealRequests.length){
+    document.getElementById('dashReqList').innerHTML = S.myRealRequests.map(function(r){
+      var st = REQ_STAGE_KEYS.indexOf(r.status); if(st<0) st = 0;
+      var atEnd = st>=4;
+      var label = r.idea || r.occasion || (li===1?'طلب تفصيل':'Commission request');
+      var who = r.client_name || (li===1?'متسوقة':'A shopper');
+      return '<div style="background:var(--surface); padding:16px; display:flex; flex-wrap:wrap; align-items:center; gap:14px">'+
+        '<div style="flex:1 1 220px; min-width:0"><strong style="font-size:14.5px">'+label+'</strong><div class="lede" style="font-size:12.5px">'+who+(r.needed_by?' \u00b7 '+t('reqNeededBy')+' '+r.needed_by:'')+'</div></div>'+
+        '<span class="badge" style="font-size:12px">'+t('reqStatus'+st)+'</span>'+
+        '<button type="button" class="btn btn-ghost" data-real-req-id="'+r.id+'" data-real-req-st="'+st+'" '+(atEnd?'disabled':'')+' style="min-height:38px; padding:0 14px; font-size:12.5px">'+t('reqAction'+st)+'</button>'+
+      '</div>';
+    }).join('');
+    document.querySelectorAll('#dashReqList [data-real-req-id]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.dataset.realReqId, st = Number(btn.dataset.realReqSt);
+        if(st>=4) return;
+        advanceRealRequestStatus(id, REQ_STAGE_KEYS[st+1], function(){
+          renderDesignerDashboardHeader(S.designerApp||{});
+        });
+      });
+    });
+    return;
+  }
   var sampleReqs = [
     [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], ['Haya A.','هيا أ.'], '2026-02-10'],
     [['Eid abaya, ivory edging','عباية عيد بحواف عاجية'], ['Noura S.','نورة س.'], '2026-01-28'],
@@ -2341,6 +2620,15 @@ function stepper(elId, steps, current){
   }).join('');
 }
 function matchDesignerFor(occIdx, moodIdx){
+  /* Once real, approved designers exist, give THEM the real incoming
+     commission requests (that's the whole point of publishing them) —
+     spread deterministically across occasion+mood so the same answers
+     always match the same designer, rather than randomly. The 3 sample
+     designers only get matched again once there are no real ones yet. */
+  if(S.realDesigners && S.realDesigners.length){
+    var ri = ((occIdx||0) * 4 + (moodIdx||0)) % S.realDesigners.length;
+    return S.realDesigners[ri];
+  }
   if(moodIdx===1) return DESIGNERS[0];
   if(moodIdx===3) return DESIGNERS[1];
   if(occIdx===0 || moodIdx===2) return DESIGNERS[2];
@@ -2364,13 +2652,30 @@ function applySession(session){
   }
   var u = session.user;
   var meta = u.user_metadata || {};
+  var prevId = S.authUser && S.authUser.id;
   S.loggedIn = true;
   S.authUser = { id: u.id, email: u.email, name: meta.name || '' };
   S.role = meta.role === 'designer' ? 'designer' : 'client';
+  if(prevId !== u.id){
+    /* a different account signed in — any per-account cache from before
+       (her incoming requests, interest-signal check, admin capabilities)
+       is stale now */
+    S.myRealRequests = null; S.myRealRequestsLoading = false;
+    S.interestSaved = false; S.interestChecked = false;
+    S.adminCaps = null; S.adminUsers = null;
+    adminLoaded = { apps:false, reqs:false, ords:false, ints:false, admins:false };
+    fetchAdminCaps(function(){ renderAll(); });
+  }
   if(S.role !== 'designer') fetchRemoteLikes();
 }
 function signOut(){
-  function done(){ S.loggedIn=false; S.authUser=null; S.role='client'; S.designerApp=null; S.dashTasksDone={}; go('home'); }
+  function done(){
+    S.loggedIn=false; S.authUser=null; S.role='client'; S.designerApp=null; S.dashTasksDone={};
+    S.myRealRequests=null; S.myRealRequestsLoading=false; S.interestSaved=false; S.interestChecked=false;
+    S.adminCaps=null; S.adminUsers=null; S.adminAddMsg='';
+    adminLoaded = { apps:false, reqs:false, ords:false, ints:false, admins:false };
+    go('home');
+  }
   if(!sb){ done(); return; }
   sb.auth.signOut().then(done).catch(function(e){ console.error('Supabase signOut failed', e); done(); });
 }
@@ -2405,6 +2710,7 @@ if(sb){
     if(session){ applySession(session); renderAll(); }
   }).catch(function(e){ console.error('Supabase getSession failed', e); });
   sb.auth.onAuthStateChange(function(_event, session){ applySession(session); renderAll(); });
+  loadRealDesigners();
 }
 
 /* ---------------- shopper piece likes + recently-viewed ----------------
@@ -2718,7 +3024,7 @@ function submitCommissionRequest(){
     needed_by: S.stDate || null,
     budget_tier: S.stBudget,
     idea: S.stIdea || null,
-    matched_designer: d ? d.no : null,
+    matched_designer: d ? (d.real ? String(d.uid) : d.no) : null,
     client_name: S.stName || null,
     client_email: S.stEmail || null,
     client_phone: S.stPhone || null,
@@ -2818,6 +3124,338 @@ function saveMySocialLinks(links, cb){
     cb && cb(true);
   }).catch(function(e){ console.error('Supabase update social links failed:', e); cb && cb(false); });
 }
+
+/* ---- real incoming commission requests for a real, approved designer
+   (Change: live dashboard). matched_designer stores her own auth user id
+   as text — set that way in submitCommissionRequest()/matchDesignerFor()
+   once she's a real designer. The 5 stages reuse the same reqStatus0..4 /
+   reqAction0..4 copy the sample dashboard already used. ---- */
+var REQ_STAGE_KEYS = ['new_request','sketching','awaiting_client','in_tailoring','delivered'];
+function fetchMyRealRequests(cb){
+  if(!sb || !S.authUser){ cb([]); return; }
+  sb.from('commission_requests').select('*').eq('matched_designer', String(S.authUser.id)).order('created_at',{ascending:false})
+    .then(function(res){
+      if(!res || res.error || !res.data){ cb([]); return; }
+      cb(res.data);
+    }).catch(function(e){ console.error('Supabase fetch my commission requests failed:', e); cb([]); });
+}
+function advanceRealRequestStatus(id, newStatus, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.from('commission_requests').update({status:newStatus}).eq('id', id).then(function(res){
+    if(res && res.error){ console.error('Supabase update request status failed:', res.error); cb && cb(false); return; }
+    if(S.myRealRequests){
+      S.myRealRequests = S.myRealRequests.map(function(r){ return r.id===id ? Object.assign({},r,{status:newStatus}) : r; });
+    }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase update request status failed:', e); cb && cb(false); });
+}
+/* ---------------- "coming soon" teaser: AI Atelier + the Salon ---------------- */
+function renderComingSoon(){
+  document.getElementById('csEyebrowEl').textContent = t('csEyebrow');
+  document.getElementById('csTitleEl').textContent = t('csTitle');
+  document.getElementById('csSubEl').textContent = t('csSub');
+  var img = document.getElementById('csHeroImg');
+  img.src = photo(PH.hoop, 1600, 900);
+  img.alt = t('csTitle');
+  document.getElementById('csBoxTitleEl').textContent = t('csBoxTitle');
+  document.getElementById('csBoxSubEl').textContent = t('csBoxSub');
+  document.getElementById('csBackBtn').textContent = t('csBack');
+  document.getElementById('csBackBtn').onclick = function(){ go('home'); };
+  renderInterestBox();
+}
+/* Seamless "I'm interested": logged out → the usual register gate, then
+   fires right away; logged in → just records it and flips to a check,
+   with no extra click. */
+function renderInterestBox(){
+  var btn = document.getElementById('csInterestBtn');
+  var done = document.getElementById('csInterestDone');
+  var doneText = document.getElementById('csInterestDoneText');
+  if(S.loggedIn && S.interestSaved){
+    btn.hidden = true; done.hidden = false;
+    doneText.textContent = t('csInterestDone');
+    return;
+  }
+  done.hidden = true; btn.hidden = false;
+  btn.textContent = t('csInterestBtn');
+  btn.disabled = !!S.interestBusy;
+  btn.onclick = function(){ requireAuth(submitInterest); };
+  if(S.loggedIn && S.authUser && !S.interestChecked){
+    S.interestChecked = true;
+    fetchMyInterest(function(has){
+      S.interestSaved = has;
+      if(S.screen === 'comingSoon') renderInterestBox();
+    });
+  }
+}
+function submitInterest(){
+  if(!sb || !S.authUser) return;
+  S.interestBusy = true; renderInterestBox();
+  sb.from('interest_signals').upsert(
+    { user_id:S.authUser.id, email:S.authUser.email, feature:'ai_atelier_salon' },
+    { onConflict:'user_id,feature' }
+  ).then(function(res){
+    S.interestBusy = false;
+    if(res && res.error){ console.error('Supabase interest upsert error:', res.error); renderInterestBox(); return; }
+    S.interestSaved = true;
+    if(S.screen==='comingSoon') renderComingSoon();
+  }).catch(function(e){ S.interestBusy=false; console.error('Supabase interest upsert failed:', e); renderInterestBox(); });
+}
+function fetchMyInterest(cb){
+  if(!sb || !S.authUser){ cb(false); return; }
+  sb.from('interest_signals').select('id').eq('user_id', S.authUser.id).eq('feature','ai_atelier_salon').limit(1)
+    .then(function(res){ cb(!!(res && res.data && res.data.length)); })
+    .catch(function(e){ console.error('Supabase fetch interest failed:', e); cb(false); });
+}
+
+/* ---------------- admin page ----------------
+   Gated two ways: isAdminUser()/hasAdminCap() hide the nav link, the
+   screen and each section client-side, and the matching Supabase RLS
+   policies (see migrations journey_completion_admin_interest and
+   admin_delegation_capabilities) enforce the same per-capability check
+   for real at the database level via admin_has_capability() — the
+   client-side check alone is not the actual security boundary. Every
+   admin beyond the owner is a row in the `admin_users` table, managed
+   from the "Admin access" section below (Change: admin delegation). */
+var adminLoaded = { apps:false, reqs:false, ords:false, ints:false, admins:false };
+function renderAdmin(){
+  document.getElementById('adEyebrow').textContent = li===1?'لوحة الإدارة':'Admin';
+  document.getElementById('adTitleEl').textContent = t('adminTitle');
+  document.getElementById('adSubEl').textContent = t('adminSub');
+  var noAccess = document.getElementById('adNoAccess');
+  var body = document.getElementById('adBody');
+  if(!isAdminUser()){
+    noAccess.hidden = false; noAccess.textContent = t('adminNoAccess');
+    body.hidden = true;
+    return;
+  }
+  noAccess.hidden = true; body.hidden = false;
+  document.getElementById('adAppsTitle').textContent = t('adminTabApps');
+  document.getElementById('adReqTitle').textContent = t('adminTabRequests');
+  document.getElementById('adOrdTitle').textContent = t('adminTabOrders');
+  document.getElementById('adIntTitle').textContent = t('adminTabInterest');
+  document.getElementById('adAdminsTitle').textContent = t('adminTabAdmins');
+  document.getElementById('adAdminsSub').textContent = t('adminAdminsSub');
+  document.getElementById('adOwnerNote').textContent = t('adminOwnerNote');
+  document.getElementById('adPhoneNote').textContent = t('adminPhoneNote');
+  document.getElementById('adNewAdminEmailLbl').textContent = t('adminNewEmailLbl');
+  document.getElementById('adNewAdminPhoneLbl').textContent = t('adminNewPhoneLbl');
+  document.getElementById('adAdminAddBtn').textContent = t('adminAddBtn');
+  document.getElementById('adAdminAddBtn').onclick = addAdminUser;
+  ['ViewApps','ApproveApps','ViewRequests','ViewOrders','ViewInterest','ManageAdmins'].forEach(function(key){
+    var lbl = document.getElementById('adNewCap'+key+'Lbl');
+    if(lbl) lbl.textContent = t('cap'+key);
+  });
+
+  // each section only shows/loads if this account actually has that
+  // capability — both so it isn't shown, and because the database would
+  // just hand back an empty list otherwise.
+  document.getElementById('adAppsCard').hidden = !hasAdminCap('view_apps');
+  document.getElementById('adReqCard').hidden = !hasAdminCap('view_requests');
+  document.getElementById('adOrdCard').hidden = !hasAdminCap('view_orders');
+  document.getElementById('adIntCard').hidden = !hasAdminCap('view_interest');
+  document.getElementById('adAdminsCard').hidden = !hasAdminCap('manage_admins');
+
+  if(hasAdminCap('view_apps') && !adminLoaded.apps){
+    adminLoaded.apps = true;
+    document.getElementById('adAppsList').innerHTML = t('adminLoading');
+    sb.from('designer_applications').select('*').order('created_at',{ascending:false}).then(function(res){
+      renderAdminApps((res && res.data) || []);
+    }).catch(function(e){ console.error('admin fetch designer_applications failed', e); renderAdminApps([]); });
+  }
+  if(hasAdminCap('view_requests') && !adminLoaded.reqs){
+    adminLoaded.reqs = true;
+    document.getElementById('adReqListAdmin').innerHTML = t('adminLoading');
+    sb.from('commission_requests').select('*').order('created_at',{ascending:false}).then(function(res){
+      renderAdminReqs((res && res.data) || []);
+    }).catch(function(e){ console.error('admin fetch commission_requests failed', e); renderAdminReqs([]); });
+  }
+  if(hasAdminCap('view_orders') && !adminLoaded.ords){
+    adminLoaded.ords = true;
+    document.getElementById('adOrdList').innerHTML = t('adminLoading');
+    sb.from('orders').select('*').order('created_at',{ascending:false}).then(function(res){
+      renderAdminOrders((res && res.data) || []);
+    }).catch(function(e){ console.error('admin fetch orders failed', e); renderAdminOrders([]); });
+  }
+  if(hasAdminCap('view_interest') && !adminLoaded.ints){
+    adminLoaded.ints = true;
+    document.getElementById('adIntList').innerHTML = t('adminLoading');
+    sb.from('interest_signals').select('*').order('created_at',{ascending:false}).then(function(res){
+      renderAdminInterest((res && res.data) || []);
+    }).catch(function(e){ console.error('admin fetch interest_signals failed', e); renderAdminInterest([]); });
+  }
+  if(hasAdminCap('manage_admins') && !adminLoaded.admins){
+    adminLoaded.admins = true;
+    document.getElementById('adAdminsList').innerHTML = t('adminLoading');
+    fetchAdminUsersList();
+  }
+}
+function adminRow(mainHtml, metaHtml){
+  return '<div style="background:var(--surface); padding:14px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:12px">'+
+    '<div style="flex:1 1 260px; min-width:0">'+mainHtml+'</div>'+metaHtml+'</div>';
+}
+function renderAdminApps(rows){
+  var list = document.getElementById('adAppsList');
+  if(!rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  var canApprove = hasAdminCap('approve_apps');
+  list.innerHTML = rows.map(function(r){
+    var statusLabel = r.status==='approved' ? t('adminStatusApproved') : (r.status==='rejected' ? t('adminStatusRejected') : t('adminStatusPending'));
+    var actions = '';
+    if(canApprove){
+      if(r.status !== 'approved') actions += '<button type="button" class="btn btn-gold" data-app-approve="'+r.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('adminApprove')+'</button>';
+      if(r.status !== 'rejected') actions += '<button type="button" class="btn btn-ghost" data-app-reject="'+r.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('adminReject')+'</button>';
+    }
+    return adminRow(
+      '<strong style="font-size:14px">'+(r.name||'—')+'</strong><div class="lede" style="font-size:12.5px">'+(r.email||'')+' \u00b7 '+(r.city||'')+' \u00b7 '+(r.specialty||'')+'</div>',
+      '<span class="badge" style="font-size:11.5px">'+statusLabel+'</span><div style="display:flex; gap:8px">'+actions+'</div>'
+    );
+  }).join('');
+  list.querySelectorAll('[data-app-approve]').forEach(function(b){
+    b.addEventListener('click', function(){ setDesignerApplicationStatus(b.dataset.appApprove,'approved'); });
+  });
+  list.querySelectorAll('[data-app-reject]').forEach(function(b){
+    b.addEventListener('click', function(){ setDesignerApplicationStatus(b.dataset.appReject,'rejected'); });
+  });
+}
+function setDesignerApplicationStatus(id, status){
+  sb.from('designer_applications').update({status:status}).eq('id', id).then(function(res){
+    if(res && res.error){ console.error('admin set application status failed', res.error); return; }
+    adminLoaded.apps = false;
+    loadRealDesigners(); // an approval/rejection changes who's publicly listed
+    renderAdmin();
+  }).catch(function(e){ console.error('admin set application status failed', e); });
+}
+function renderAdminReqs(rows){
+  var list = document.getElementById('adReqListAdmin');
+  if(!rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  list.innerHTML = rows.map(function(r){
+    var st = REQ_STAGE_KEYS.indexOf(r.status); if(st<0) st = 0;
+    return adminRow(
+      '<strong style="font-size:14px">'+(r.idea||r.occasion||'—')+'</strong><div class="lede" style="font-size:12.5px">'+(r.client_name||'')+' \u00b7 '+(r.client_email||'')+'</div>',
+      '<span class="badge" style="font-size:11.5px">'+t('reqStatus'+st)+'</span>'
+    );
+  }).join('');
+}
+function renderAdminOrders(rows){
+  var list = document.getElementById('adOrdList');
+  if(!rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  list.innerHTML = rows.map(function(r){
+    var itemCount = (r.items && r.items.length) || 0;
+    return adminRow(
+      '<strong style="font-size:14px">'+(r.shipping_name||'—')+'</strong><div class="lede" style="font-size:12.5px">'+itemCount+' item(s) \u00b7 '+(r.shipping_city||'')+'</div>',
+      '<strong style="font-size:13.5px">'+formatSAR(r.subtotal||0)+'</strong><span class="badge" style="font-size:11.5px">'+(r.status||'')+'</span>'
+    );
+  }).join('');
+}
+function renderAdminInterest(rows){
+  var list = document.getElementById('adIntList');
+  if(!rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  list.innerHTML = rows.map(function(r){
+    return adminRow('<strong style="font-size:14px">'+(r.email||r.user_id)+'</strong>', '<span class="lede" style="font-size:12px">'+(r.created_at||'').slice(0,10)+'</span>');
+  }).join('');
+}
+
+/* ---- Admin access: the roster of delegated admins (Change: admin
+   delegation). Only visible/loadable when hasAdminCap('manage_admins')
+   is true — enforced again at the database by admin_users' own RLS
+   policies, which check that exact same capability. ---- */
+var ADMIN_CAP_FIELDS = ['can_view_apps','can_approve_apps','can_view_requests','can_view_orders','can_view_interest','can_manage_admins'];
+function fetchAdminUsersList(){
+  sb.from('admin_users').select('*').order('created_at',{ascending:false}).then(function(res){
+    S.adminUsers = (res && res.data) || [];
+    renderAdminUsersList(S.adminUsers);
+  }).catch(function(e){ console.error('admin fetch admin_users failed', e); S.adminUsers = []; renderAdminUsersList([]); });
+}
+function renderAdminUsersList(rows){
+  var list = document.getElementById('adAdminsList');
+  if(!list) return;
+  if(!rows || !rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  list.innerHTML = rows.map(function(r){
+    function capBox(field, labelKey){
+      return '<label style="display:flex; align-items:center; gap:6px; font-size:12.5px; white-space:nowrap">'+
+        '<input type="checkbox" data-cap="'+field+'" '+(r[field]?'checked':'')+'> '+t(labelKey)+'</label>';
+    }
+    var caps = capBox('can_view_apps','capViewApps') + capBox('can_approve_apps','capApproveApps') +
+      capBox('can_view_requests','capViewRequests') + capBox('can_view_orders','capViewOrders') +
+      capBox('can_view_interest','capViewInterest') + capBox('can_manage_admins','capManageAdmins');
+    var statusLabel = r.active ? t('adminActiveLabel') : t('adminInactiveLabel');
+    return '<div class="admin-user-row" data-row-id="'+r.id+'" style="background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:10px">'+
+      '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between">'+
+        '<div><strong style="font-size:14px">'+(r.email||'')+'</strong>'+(r.phone?'<div class="lede" style="font-size:12px">'+r.phone+'</div>':'')+'</div>'+
+        '<span class="badge" style="font-size:11.5px">'+statusLabel+'</span>'+
+      '</div>'+
+      '<div style="display:flex; flex-wrap:wrap; gap:10px 16px">'+caps+'</div>'+
+      '<div style="display:flex; gap:8px; flex-wrap:wrap">'+
+        '<button type="button" class="btn btn-gold" data-save-admin="'+r.id+'" style="min-height:32px; padding:0 14px; font-size:12.5px">'+t('adminSaveBtn')+'</button>'+
+        '<button type="button" class="btn btn-ghost" data-toggle-active="'+r.id+'" data-active="'+(r.active?'1':'0')+'" style="min-height:32px; padding:0 14px; font-size:12.5px">'+(r.active?t('adminRevoke'):t('adminRestore'))+'</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  list.querySelectorAll('[data-save-admin]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.saveAdmin;
+      var rowEl = btn.closest('.admin-user-row');
+      var patch = {};
+      ADMIN_CAP_FIELDS.forEach(function(field){
+        var box = rowEl.querySelector('input[data-cap="'+field+'"]');
+        patch[field] = !!(box && box.checked);
+      });
+      updateAdminUser(id, patch);
+    });
+  });
+  list.querySelectorAll('[data-toggle-active]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.toggleActive;
+      var isActive = btn.dataset.active === '1';
+      updateAdminUser(id, { active: !isActive });
+    });
+  });
+}
+function updateAdminUser(id, patch){
+  sb.from('admin_users').update(patch).eq('id', id).then(function(res){
+    if(res && res.error){ console.error('admin update admin_users failed', res.error); return; }
+    fetchAdminUsersList();
+  }).catch(function(e){ console.error('admin update admin_users failed', e); });
+}
+function addAdminUser(){
+  var emailInput = document.getElementById('adNewAdminEmail');
+  var phoneInput = document.getElementById('adNewAdminPhone');
+  var msg = document.getElementById('adAdminAddMsg');
+  var email = (emailInput.value||'').trim().toLowerCase();
+  var phone = (phoneInput.value||'').trim();
+  if(!email){ msg.textContent = t('adminEmailRequired'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent = t('adminEmailInvalid'); return; }
+  var patch = {
+    email: email,
+    phone: phone || null,
+    can_view_apps: !!document.getElementById('adNewCapViewApps').checked,
+    can_approve_apps: !!document.getElementById('adNewCapApproveApps').checked,
+    can_view_requests: !!document.getElementById('adNewCapViewRequests').checked,
+    can_view_orders: !!document.getElementById('adNewCapViewOrders').checked,
+    can_view_interest: !!document.getElementById('adNewCapViewInterest').checked,
+    can_manage_admins: !!document.getElementById('adNewCapManageAdmins').checked,
+    active: true,
+    added_by: (S.authUser && S.authUser.email) || null
+  };
+  msg.textContent = t('adminSaving');
+  sb.from('admin_users').insert(patch).then(function(res){
+    if(res && res.error){
+      if(res.error.code === '23505'){ msg.textContent = t('adminDuplicateEmail'); return; }
+      console.error('admin insert admin_users failed', res.error);
+      msg.textContent = res.error.message || '';
+      return;
+    }
+    msg.textContent = t('adminAddOk');
+    emailInput.value = ''; phoneInput.value = '';
+    document.getElementById('adNewCapViewApps').checked = true;
+    document.getElementById('adNewCapApproveApps').checked = false;
+    document.getElementById('adNewCapViewRequests').checked = true;
+    document.getElementById('adNewCapViewOrders').checked = true;
+    document.getElementById('adNewCapViewInterest').checked = true;
+    document.getElementById('adNewCapManageAdmins').checked = false;
+    fetchAdminUsersList();
+  }).catch(function(e){ console.error('admin insert admin_users failed', e); msg.textContent = ''; });
+}
+
 function saveMyTasksDone(tasksDone){
   if(!sb || !S.authUser) return;
   sb.from('designer_applications').update({ tasks_done: tasksDone }).eq('user_id', S.authUser.id).then(function(res){
@@ -2975,10 +3613,10 @@ function renderStart(){
     card.innerHTML =
       '<span class="eyebrow">'+t('stMatchTitle')+'</span>'+
       '<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center">'+
-        '<span class="frame" style="width:140px; aspect-ratio:3/4; flex:none; overflow:hidden"><img class="photo" src="'+photo(d.photo,480,630)+'" alt="" loading="lazy"></span>'+
+        '<span class="frame" style="width:140px; aspect-ratio:3/4; flex:none; overflow:hidden"><img class="photo" src="'+designerPhotoSrc(d,480,630)+'" alt="" loading="lazy"></span>'+
         '<div style="flex:999 1 240px; min-width:0; display:flex; flex-direction:column; gap:8px">'+
-          '<strong style="font-family:var(--font-serif); font-size:28px">'+d.no+' · '+d.city[li]+'</strong>'+
-          '<span class="lede">'+d.spec[li]+'</span>'+
+          '<strong style="font-family:var(--font-serif); font-size:28px">'+d.no+(d.city[li]?' · '+d.city[li]:'')+'</strong>'+
+          '<span class="lede">'+(d.spec[li]||'')+'</span>'+
           '<span class="lede" style="font-size:13.5px">'+t('stMatchWhy')+'</span>'+
         '</div>'+
       '</div>'+
@@ -3385,7 +4023,7 @@ function renderAll(){
   applyLang();
   applyTheme();
   renderNav();
-  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','cart'].forEach(function(name){
+  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','cart','comingSoon','admin'].forEach(function(name){
     var el = document.getElementById('screen-'+name);
     var wasHidden = el.hidden;
     el.hidden = S.screen !== name;
@@ -3402,6 +4040,8 @@ function renderAll(){
   else if(S.screen==='dlogin') renderDlogin();
   else if(S.screen==='account') renderAccount();
   else if(S.screen==='cart') renderCart();
+  else if(S.screen==='comingSoon') renderComingSoon();
+  else if(S.screen==='admin') renderAdmin();
 
   document.getElementById('footLine').textContent = t('footLine');
   document.getElementById('footStart').textContent = t('footStart');
