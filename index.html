@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Showroom Atelier</title>
-<meta name="description" content="The Showroom: bespoke, custom-made abayas in Saudi Arabia. Meet verified designers, sketch your idea in the AI Atelier, and refine it together in The Salon. Apply as a designer or start your own custom order.">
+<meta name="description" content="The Showroom: shop real abaya pieces from verified designers across Saudi Arabia. Browse collections, see every detail, and have your piece delivered to you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -385,6 +385,34 @@ table.q td:last-child,table.q th:last-child{text-align:end}
 .extra-grid div span.v{font-family:var(--font-serif); font-size:28px; display:block}
 .extra-grid div span.l{font-size:12px; color:var(--muted)}
 
+/* C1: full-screen product detail page */
+.pd-layout{display:grid; grid-template-columns:1fr; gap:28px; max-width:1100px}
+@media (min-width:860px){.pd-layout{grid-template-columns:1.1fr 1fr; align-items:start}}
+.pd-gallery{position:relative}
+.pd-facts{display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-block-start:16px; padding:0}
+.pd-facts div{display:flex; flex-direction:column; gap:2px}
+.pd-facts dt{font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0}
+.pd-facts dd{font-size:14px; margin:0}
+@media (max-width:700px){
+  .pd-add-btn{position:sticky; bottom:12px; width:100%; box-shadow:0 6px 20px rgba(0,0,0,.25)}
+}
+
+/* C5: order progress tracker */
+.order-tracker{display:flex; flex-direction:column; gap:0; margin-block:18px}
+.ot-step{display:flex; gap:14px; position:relative; padding-bottom:22px}
+.ot-step:last-child{padding-bottom:0}
+.ot-step:not(:last-child)::before{content:''; position:absolute; inset-inline-start:7px; top:18px; bottom:-4px; width:2px; background:var(--line)}
+.ot-step.ot-done:not(:last-child)::before{background:var(--gold)}
+.ot-dot{width:16px; height:16px; border-radius:50%; border:2px solid var(--line); background:var(--surface); flex:none; margin-block-start:2px}
+.ot-done .ot-dot{background:var(--gold); border-color:var(--gold)}
+.ot-current .ot-dot{border-color:var(--gold); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 25%, transparent)}
+.ot-body{display:flex; flex-direction:column; gap:2px}
+.ot-body strong{font-size:14.5px}
+.ot-upcoming .ot-body strong{color:var(--muted); font-weight:500}
+.ot-date{font-size:12px; color:var(--muted)}
+.ot-next{font-size:12.5px; color:var(--gold-ink)}
+.ot-extra{font-size:12.5px; color:var(--muted)}
+
 /* wizards (join / start) */
 .stepper{display:flex; flex-wrap:wrap; gap:10px 4px; align-items:center; margin-block-end:8px}
 .step-pip{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted)}
@@ -523,7 +551,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <h1 style="margin-block-start:14px" data-i18n="heroTitle">Your abaya, designed with you.</h1>
         <p class="lede" style="margin-block-start:16px; font-size:16px; max-width:48ch" data-i18n="heroSub">Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in The Salon.</p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-gold" data-go="start" data-i18n="cta1">Start your custom order</button>
+          <button type="button" class="btn btn-gold" data-go="designers" data-i18n="cta1">Browse designers</button>
           <button type="button" class="btn btn-ghost" data-go="atelier" data-i18n="cta2">Enter the AI Atelier</button>
         </div>
       </div>
@@ -574,27 +602,12 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
     </div>
     <div class="profile-main">
-      <div class="profile-col">
+      <div class="profile-col" style="flex:1 1 100%">
         <div class="tabs" id="pfTabs" role="tablist"></div>
         <div class="piece-grid" id="pfGrid"></div>
         <div class="reviews" id="pfReviews" hidden></div>
       </div>
-      <aside class="sidebar">
-        <h2 style="font-size:24px" data-i18n="cmTitle">Order a custom piece</h2>
-        <p class="req-note"><span class="req-star">*</span><span data-i18n="reqNote"></span></p>
-        <label class="field"><span><span data-i18n="cmOcc">Occasion</span><span class="req-star">*</span></span>
-          <select id="cmOcc"></select>
-        </label>
-        <label class="field"><span><span data-i18n="cmDate">Needed by</span><span class="opt-tag" data-i18n="optionalTag">(optional)</span></span>
-          <input type="date" id="cmDate">
-        </label>
-        <label class="field"><span><span data-i18n="cmIdea">Describe your idea</span><span class="req-star">*</span></span>
-          <textarea id="cmIdea" data-i18n-ph="cmIdeaPh" placeholder="Colour, cut, embroidery…"></textarea>
-          <p class="field-error" id="cmIdeaErr" hidden></p>
-        </label>
-        <button type="button" class="btn btn-dark" id="cmSend" data-i18n="cmSend">Send and open The Salon</button>
-        <span class="lede" style="font-size:12.5px" id="cmNote"></span>
-      </aside>
+      <!-- "Order a custom piece" sidebar removed — not in phase one (C3) -->
     </div>
   </section>
 
@@ -744,13 +757,16 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     </div>
 
     <div id="dashBody" hidden>
-    <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-end; max-width:none">
-      <div style="max-width:640px">
+    <div class="section-head" style="padding-block-start:32px; display:flex; flex-wrap:wrap; justify-content:flex-start; gap:16px; align-items:flex-end; max-width:none; text-align:start">
+      <div style="max-width:640px; text-align:start; margin-inline-end:auto">
         <span class="eyebrow" id="anEyebrow"></span>
         <h1 id="anTitle"></h1>
         <p class="lede" style="font-size:15.5px" id="anSub"></p>
       </div>
-      <span style="border:1px solid var(--gold); color:var(--gold); padding:8px 14px; font-size:14px" id="anSample"></span>
+      <span style="display:flex; align-items:center; gap:10px">
+        <span class="lede" style="font-size:12.5px" id="anSample"></span>
+        <button type="button" class="btn btn-ghost" id="anRefreshBtn" style="min-height:34px; padding:0 14px; font-size:12.5px"></button>
+      </span>
     </div>
 
     <!-- ---- designer landing page: brand header + completeness ---- -->
@@ -766,8 +782,8 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
     </div>
 
-    <!-- ---- requests list ---- -->
-    <div class="ins-card" style="margin-block-end:20px">
+    <!-- ---- requests list: hidden in phase one (C3 "to decide") since custom ordering is removed for phase one ---- -->
+    <div class="ins-card" style="margin-block-end:20px" id="dashReqCard">
       <h2 style="font-size:20px" id="dashReqTitle"></h2>
       <div id="dashReqList" style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line)"></div>
     </div>
@@ -789,6 +805,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       </div>
     </div>
 
+    <div class="tabs" id="anPeriodTabs" role="tablist" style="margin-block-start:8px"></div>
     <div class="kpi-row" id="kpiRow" style="margin-block:24px"></div>
     <div class="ins-row" style="margin-block-end:20px">
       <div class="ins-card">
@@ -812,7 +829,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     <div class="ins-row" style="margin-block-end:20px">
       <div class="ins-card">
         <h2 style="font-size:22px" id="anRateTitle"></h2>
-        <div style="display:flex; align-items:baseline; gap:10px"><span style="font-family:var(--font-serif); font-size:52px; color:var(--gold)">4.6</span><span class="lede" style="font-size:13px" id="anRateOf"></span></div>
+        <div style="display:flex; align-items:baseline; gap:10px"><span style="font-family:var(--font-serif); font-size:52px; color:var(--gold)" id="anRateAvg"></span><span class="lede" style="font-size:13px" id="anRateOf"></span></div>
         <div class="hbar" id="ratingBars"></div>
       </div>
       <div class="ins-card">
@@ -882,7 +899,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <label class="field"><span><span data-i18n="qsPassL">Create a password</span><span class="req-star">*</span></span><input type="password" id="qsPassInput" autocomplete="new-password"></label>
         <span class="lede" id="qsWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
         <div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="qsCreateBtn" data-i18n="qsCreate">Create account</button></div>
-        <span class="lede" style="font-size:12.5px; display:block; margin-top:6px"><span data-i18n="dlNoteShopper">New here?</span> <button type="button" class="join-link" id="dlStartLink" data-i18n="footStart" style="font-size:inherit">Start a custom order</button></span>
+        <span class="lede" style="font-size:12.5px; display:block; margin-top:6px"><span data-i18n="dlNoteShopper">New here?</span> <button type="button" class="join-link" id="dlStartLink" data-i18n="footBrowse" style="font-size:inherit">Browse designers</button></span>
       </div>
     </div>
   </section>
@@ -891,6 +908,13 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     <div class="section-head">
       <span class="eyebrow" data-i18n="acTitle">My account</span>
       <h1 data-i18n="acSub">Abayas you’ve liked and recently looked at.</h1>
+    </div>
+    <div class="ins-card" style="flex-direction:row; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-block-end:28px">
+      <div>
+        <strong style="font-size:16px" id="acOrdersTitle"></strong>
+        <div class="lede" style="font-size:13px" id="acOrdersSub"></div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="acOrdersBtn" style="min-height:40px"></button>
     </div>
     <div>
       <h2 style="font-size:19px" data-i18n="acLikesTitle">My likes</h2>
@@ -901,6 +925,166 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       <h2 style="font-size:19px" data-i18n="acViewedTitle">Recently viewed</h2>
       <div class="account-grid" id="acViewedGrid"></div>
       <p class="account-empty" id="acViewedEmpty" data-i18n="acViewedEmpty" hidden>Pieces you look at will appear here.</p>
+    </div>
+  </section>
+
+  <section class="section" id="screen-myprofile" hidden>
+    <div class="section-head">
+      <span class="eyebrow" id="mpEyebrow"></span>
+      <h1 id="mpTitle"></h1>
+      <p class="lede" style="font-size:15.5px" id="mpSub"></p>
+    </div>
+    <div class="tabs" id="mpTabs" role="tablist" style="margin-block-end:24px"></div>
+
+    <div id="mpProfilePane">
+      <div class="ins-card" style="max-width:640px; gap:14px">
+        <div id="mpProfileView">
+          <div style="display:flex; gap:16px; align-items:center">
+            <img id="mpPortrait" src="" alt="" style="width:72px; height:72px; border-radius:50%; object-fit:cover">
+            <div>
+              <strong style="font-size:16px" id="mpViewName"></strong>
+              <div class="lede" style="font-size:13px" id="mpViewMeta"></div>
+            </div>
+          </div>
+          <p class="lede" style="font-size:14px; margin-block-start:12px" id="mpViewBio"></p>
+          <button type="button" class="btn btn-ghost" id="mpEditBtn" style="margin-block-start:14px"></button>
+        </div>
+        <div id="mpProfileEdit" hidden>
+          <div class="wiz-grid2">
+            <label class="field"><span id="mpFieldNameL"></span><input type="text" id="mpEditName"></label>
+            <label class="field"><span id="mpFieldCityL"></span><select id="mpEditCity"></select></label>
+            <label class="field"><span id="mpFieldSpecL"></span><input type="text" id="mpEditSpec"></label>
+            <label class="field"><span id="mpFieldYearsL"></span><input type="number" min="0" id="mpEditYears"></label>
+          </div>
+          <label class="field"><span id="mpFieldAboutL"></span><textarea id="mpEditAbout" rows="4"></textarea></label>
+          <div class="wiz-actions"><button type="button" class="btn btn-ghost" id="mpCancelBtn"></button><button type="button" class="btn btn-gold" id="mpSaveBtn"></button></div>
+          <span class="lede" id="mpEditWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="mpProductsPane" hidden>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-block-end:16px">
+        <div class="tabs" id="mpFilterTabs" role="tablist"></div>
+        <div style="display:flex; gap:8px">
+          <button type="button" class="btn btn-ghost" id="mpSyncBtn"></button>
+          <button type="button" class="btn btn-gold" id="mpAddBtn"></button>
+        </div>
+      </div>
+      <p class="lede" id="mpSyncNote" style="font-size:12.5px; margin-block-end:16px"></p>
+      <p id="mpProductsLoading" class="lede" hidden></p>
+      <p class="account-empty" id="mpProductsEmpty" hidden></p>
+      <div id="mpProductsList" style="display:flex; flex-direction:column; gap:14px"></div>
+    </div>
+
+    <div id="mpProductEditPane" hidden>
+      <div class="ins-card" style="max-width:640px; gap:14px">
+        <h2 style="font-size:18px" id="mpEditProductTitle"></h2>
+        <div class="wiz-grid2">
+          <label class="field"><span id="mpFPNameL"></span><input type="text" id="mpPName"></label>
+          <label class="field"><span id="mpFPPriceL"></span><input type="number" min="0" id="mpPPrice"></label>
+          <label class="field"><span id="mpFPCollectionL"></span><input type="text" id="mpPCollection"></label>
+          <label class="field"><span id="mpFPFabricL"></span><input type="text" id="mpPFabric"></label>
+          <label class="field"><span id="mpFPColourL"></span><input type="text" id="mpPColour"></label>
+          <label class="field"><span id="mpFPSizesL"></span><input type="text" id="mpPSizes" placeholder="S, M, L, XL"></label>
+          <label class="field"><span id="mpFPDeliveryL"></span><input type="text" id="mpPDelivery"></label>
+          <label class="field"><span id="mpFPImageL"></span><input type="text" id="mpPImage" placeholder="https://…"></label>
+        </div>
+        <label class="field"><span id="mpFPDescriptionL"></span><textarea id="mpPDescription" rows="3"></textarea></label>
+        <label class="field"><span id="mpFPCareL"></span><textarea id="mpPCare" rows="2"></textarea></label>
+        <label class="field"><span id="mpFPInstagramL"></span><input type="text" id="mpPInstagram" placeholder="https://instagram.com/p/…"></label>
+        <span class="lede" id="mpPWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+        <div class="wiz-actions"><button type="button" class="btn btn-ghost" id="mpPCancelBtn"></button><button type="button" class="btn btn-gold" id="mpPSaveBtn"></button></div>
+      </div>
+    </div>
+
+    <div id="mpSettingsPane" hidden>
+      <div class="ins-card" style="max-width:640px; gap:14px">
+        <h2 style="font-size:17px" id="mpDangerTitle"></h2>
+        <div id="mpDangerIntro">
+          <p class="lede" style="font-size:14px" id="mpDangerBody"></p>
+          <ul style="font-size:13.5px; color:var(--ink-soft); padding-inline-start:20px; display:flex; flex-direction:column; gap:4px">
+            <li id="mpDangerPoint1"></li>
+            <li id="mpDangerPoint2"></li>
+            <li id="mpDangerPoint3"></li>
+          </ul>
+          <button type="button" class="btn btn-ghost" id="mpDeleteStartBtn" style="margin-block-start:10px; border-color:#B4453A; color:#B4453A"></button>
+        </div>
+        <div id="mpDangerBlocked" hidden>
+          <p class="lede" style="font-size:14px" id="mpDangerBlockedMsg"></p>
+        </div>
+        <div id="mpDangerCode" hidden>
+          <p class="lede" style="font-size:13.5px" id="mpDangerCodeMsg"></p>
+          <label class="field"><span id="mpDangerCodeL"></span><input type="text" id="mpDangerCodeInput" inputmode="numeric" maxlength="6"></label>
+          <span class="lede" id="mpDangerCodeWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>
+          <div class="wiz-actions"><button type="button" class="btn btn-ghost" id="mpDangerCancelBtn"></button><button type="button" class="btn btn-gold" id="mpDangerConfirmBtn" style="background:#B4453A; border-color:#B4453A"></button></div>
+        </div>
+        <div id="mpDangerDone" hidden>
+          <p class="lede" style="font-size:14px" id="mpDangerDoneMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screen-restoreAccount" hidden>
+    <div class="section-head">
+      <span class="eyebrow" id="raEyebrow"></span>
+      <h1 id="raTitle"></h1>
+      <p class="lede" style="font-size:15.5px" id="raSub"></p>
+    </div>
+    <div class="ins-card" style="max-width:560px; gap:14px">
+      <button type="button" class="btn btn-gold" id="raRestoreBtn"></button>
+      <p class="lede" style="font-size:12.5px" id="raNote"></p>
+    </div>
+  </section>
+
+  <section class="section" id="screen-myorders" hidden>
+    <div class="section-head">
+      <span class="eyebrow" id="moEyebrow"></span>
+      <h1 id="moTitle"></h1>
+      <p class="lede" style="font-size:15.5px" id="moSub"></p>
+    </div>
+    <p id="moLoading" class="lede" hidden></p>
+    <p class="account-empty" id="moEmpty" hidden></p>
+    <div id="moList" style="display:flex; flex-direction:column; gap:16px"></div>
+  </section>
+
+  <section class="section" id="screen-product" hidden>
+    <button type="button" class="btn btn-ghost" id="pdBackBtn" style="margin-block-end:20px"></button>
+    <div class="pd-layout">
+      <div class="pd-gallery">
+        <img id="pdGalleryImg" class="photo" src="" alt="" style="width:100%; height:auto; border-radius:var(--r-lg); display:block">
+        <button type="button" class="piece-like" id="pdLikeBtn" style="position:absolute; top:16px; inset-inline-end:16px" aria-label=""></button>
+      </div>
+      <div class="pd-details">
+        <span class="eyebrow" id="pdTag"></span>
+        <h1 id="pdName" style="font-size:26px"></h1>
+        <p class="lede" id="pdCollection" style="font-size:14.5px"></p>
+        <button type="button" id="pdDesignerLink" class="lede" style="font-size:14px; text-decoration:underline; background:none; border:0; cursor:pointer; padding:0; text-align:start"></button>
+        <div id="pdPriceWrap" style="margin-block-start:14px">
+          <strong id="pdPrice" style="font-size:22px"></strong>
+        </div>
+        <dl class="pd-facts">
+          <div><dt id="pdFabricL"></dt><dd id="pdFabric"></dd></div>
+          <div><dt id="pdColourL"></dt><dd id="pdColour"></dd></div>
+          <div><dt id="pdSizesL"></dt><dd id="pdSizes"></dd></div>
+          <div><dt id="pdDeliveryL"></dt><dd id="pdDelivery"></dd></div>
+        </dl>
+        <p class="lede" id="pdDescription" style="font-size:14.5px; margin-block-start:10px"></p>
+        <details style="margin-block-start:10px">
+          <summary id="pdCareL" style="cursor:pointer; font-size:13.5px; font-weight:600"></summary>
+          <p class="lede" id="pdCare" style="font-size:13.5px; margin-block-start:6px"></p>
+        </details>
+
+        <div id="pdAddedPane" hidden class="ins-card" style="margin-block-start:18px; gap:12px; align-items:flex-start">
+          <strong id="pdAddedTitle" style="font-size:15px"></strong>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button type="button" class="btn btn-gold" id="pdViewCartBtn"></button>
+            <button type="button" class="btn btn-ghost" id="pdKeepBrowsingBtn"></button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold pd-add-btn" id="pdAddCartBtn" style="margin-block-start:18px"></button>
+      </div>
     </div>
   </section>
 
@@ -966,6 +1150,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
             <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewOrders" checked> <span id="adNewCapViewOrdersLbl"></span></label>
             <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapViewInterest" checked> <span id="adNewCapViewInterestLbl"></span></label>
             <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapManageAdmins"> <span id="adNewCapManageAdminsLbl"></span></label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px"><input type="checkbox" id="adNewCapManageOrders"> <span id="adNewCapManageOrdersLbl"></span></label>
           </div>
           <p class="lede" id="adAdminAddMsg" style="font-size:12.5px; min-height:16px"></p>
           <button type="button" class="btn btn-gold" id="adAdminAddBtn" style="align-self:flex-start; min-height:36px; padding:0 18px"></button>
@@ -998,7 +1183,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
         <p class="req-note"><span class="req-star">*</span><span data-i18n="reqNote"></span></p>
         <div class="wiz-grid2">
           <label class="field"><span><span data-i18n="stNameL">Your name</span><span class="req-star">*</span></span><input type="text" id="ccNameInput" autocomplete="name"><p class="field-error" id="ccNameErr" hidden></p></label>
-          <label class="field"><span><span data-i18n="stPhoneL">Phone (with country code)</span><span class="opt-tag" data-i18n="optionalTag">(optional)</span></span><input type="tel" id="ccPhoneInput" autocomplete="tel"></label>
+          <label class="field"><span><span data-i18n="stPhoneL">Phone (with country code)</span><span class="req-star">*</span></span><input type="tel" id="ccPhoneInput" autocomplete="tel" placeholder="+9665XXXXXXXX"><p class="field-error" id="ccPhoneErr" hidden></p><span class="lede" style="font-size:12px" data-i18n="ccPhoneHelp">We'll call or WhatsApp you on this number to confirm your order.</span></label>
         </div>
         <div class="wiz-grid2">
           <label class="field"><span><span data-i18n="jnCityL">City</span><span class="req-star">*</span></span><select id="ccCityInput"></select></label>
@@ -1019,11 +1204,14 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
     </div>
 
     <div id="cartDonePane" hidden>
-      <div class="wiz-card" style="max-width:520px">
+      <div class="wiz-card" style="max-width:560px">
         <h2 style="font-size:20px" data-i18n="cartDoneTitle">Order received.</h2>
         <p class="lede" style="font-size:14px" data-i18n="cartDoneSub">Thank you — our team will contact you within a business day to confirm payment, shipping and your measurements.</p>
-        <div class="wiz-actions"><span></span><button type="button" class="btn btn-ghost" id="cartDoneBackBtn" data-i18n="cartBackToShop">Browse designers</button></div>
+        <p class="lede" style="font-size:13px" id="cartDoneOrderNo"></p>
+        <div id="cartDoneTracker"></div>
+        <div class="wiz-actions"><button type="button" class="btn btn-ghost" id="cartDoneOrdersBtn"></button><button type="button" class="btn btn-ghost" id="cartDoneBackBtn" data-i18n="cartBackToShop">Browse designers</button></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -1036,7 +1224,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
       <span id="footLine"></span>
     </div>
     <div class="foot-links">
-      <button type="button" data-go="start" id="footStart"></button>
+      <!-- "Start a custom order" footer link removed — not in phase one (C3) -->
       <button type="button" data-go="join" id="footJoin"></button>
       <button type="button" data-go="designers" id="footBrowse"></button>
     </div>
@@ -1053,6 +1241,9 @@ footer{border-top:1px solid var(--line); padding-block:30px; margin-block-start:
    Faceless by design: fabric, embroidery and craft close-ups only, so no
    stock model is ever presented as a real designer or client. */
 function photo(id,w,h){
+  // D4: a real designer's own product photo is already a full URL (pasted
+  // or uploaded), not an Unsplash id — pass it straight through.
+  if(typeof id === 'string' && /^https?:\/\//.test(id)) return id;
   return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&h='+h+'&q=80';
 }
 var PH = {
@@ -1086,7 +1277,7 @@ var L = {
   heroTitle:['Your abaya, drawn by her hand.','عبايتكِ، بريشة مصممتها.'],
   heroSub:['Meet verified abaya designers from across Saudi Arabia, sketch your idea together in the AI Atelier, and watch it become a piece made only for you — then follow every step in The Salon.',
            'تعرّفي على مصممات عبايات موثّقات في مختلف مناطق السعودية، وارسمي فكرتك معًا في الأتيليه الذكي، وشاهديها تتحوّل إلى قطعة لا تُصنع إلا لكِ — وتابعي كل خطوة في الصالون.'],
-  cta1:['Start your custom order','ابدئي طلب قطعتك'], cta2:['Enter the AI Atelier','ادخلي الأتيليه الذكي'],
+  cta1:['Browse designers','تصفّحي المصممات'], cta2:['Enter the AI Atelier','ادخلي الأتيليه الذكي'],
   howEyebrow:['How it works','كيف تتم التجربة'], howTitle:['From a first idea to a finished piece.','من أول فكرة إلى قطعة مكتملة.'],
   homeCollEyebrow:['Shop the collections','تسوّقي من المجموعات'],
   homeCollTitle:['This season’s collections','مجموعات هذا الموسم'],
@@ -1135,7 +1326,18 @@ var L = {
   csBoxSub:['Tell us you\u2019re interested and we\u2019ll reach out the moment it\u2019s ready.','أخبرينا باهتمامك وسنتواصل معكِ فور جاهزيته.'],
   csInterestBtn:['I\u2019m interested','أنا مهتمة'],
   csInterestDone:['You\u2019re marked as interested — we\u2019ll let you know first.','تم تسجيل اهتمامك — سنُعلمكِ أولًا.'],
+  /* C2 appendix: the Salon's own coming-soon copy (exact wording), shown
+     only when she arrived via a Salon entry point — not the combined
+     AI-Atelier-and-Salon teaser above. */
+  csEyebrowSalon:['Coming soon \u00b7 The Salon','قريبًا \u00b7 الصالون'],
+  csTitleSalon:['Your private line to your designer.','خطّك الخاص مع مصممتك.'],
+  csSubSalon:['The Salon is where you and your designer talk through your abaya, one to one. Share your idea, see her sketches, ask for changes, and follow your order from the first message to delivery, all in one conversation.',
+    'الصالون هو المكان الذي تتحدثين فيه مع مصممتك مباشرةً عن عبايتك. شاركي فكرتك، وشاهدي رسوماتها، واطلبي التعديلات، وتابعي طلبك من أول رسالة حتى التوصيل، في محادثة واحدة.'],
+  csBoxTitleSalon:['We\u2019re finishing the Salon now.','نضع اللمسات الأخيرة على الصالون الآن.'],
+  csBoxSubSalon:['Tell us you\u2019re interested and we\u2019ll let you know the moment it opens.','أخبرينا باهتمامك وسنبلغك فور افتتاحه.'],
+  csInterestBtnSalon:['I\u2019m interested','يهمّني ذلك'],
   csBack:['Back to Home','العودة للرئيسية'],
+  csBackDesigner:['Back to the designer','العودة لصفحة المصممة'],
   /* ---- admin page ---- */
   adminTitle:['Admin','لوحة الإدارة'], adminSub:['Everything happening on The Showroom, in one place.','كل ما يحدث في Showroom، في مكان واحد.'],
   adminTabApps:['Designer applications','طلبات المصممات'], adminTabRequests:['Commission requests','طلبات التفصيل الخاصة'],
@@ -1154,6 +1356,7 @@ var L = {
   capViewOrders:['View orders','عرض الطلبات'],
   capViewInterest:['View "interested" signups','عرض المهتمّات'],
   capManageAdmins:['Manage other admins','إدارة باقي المسؤولين'],
+  capManageOrders:['Advance order status (tracking)','تحديث حالة الطلبات (التتبع)'],
   adminNewEmailLbl:['Email address','البريد الإلكتروني'],
   adminNewPhoneLbl:['Phone (optional)','رقم الجوال (اختياري)'],
   adminAddBtn:['+ Add admin','+ إضافة مسؤول'],
@@ -1167,7 +1370,7 @@ var L = {
   adminDuplicateEmail:['That email already has admin access \u2014 edit their capabilities in the list below instead.','هذا البريد لديه صلاحية إدارة بالفعل \u2014 عدّل صلاحياته من القائمة أدناه بدلاً من ذلك.'],
   adminAddOk:['Added. They\u2019ll see the Admin link the next time they sign in.','تمت الإضافة. سيظهر لهم رابط الإدارة عند تسجيل الدخول القادم.'],
   adminSaving:['Saving\u2026','جارٍ الحفظ…'],
-  footStart:['Start a custom order','ابدئي طلبًا'], footJoin:['Apply as a designer','قدّمي كمصممة'], footBrowse:['Browse designers','تصفّحي المصممات'],
+  footJoin:['Apply as a designer','قدّمي كمصممة'], footBrowse:['Browse designers','تصفّحي المصممات'],
   footLine:['© 2026 The Showroom · Riyadh, Saudi Arabia','© 2026 ذا شوروم · الرياض، المملكة العربية السعودية'],
 
   /* ---- start-commission quiz (client onboarding) ---- */
@@ -1206,7 +1409,7 @@ var L = {
   jnEyebrow:['Apply as a designer','قدّمي كمصممة'],
   jnTitle:['Bring your atelier to The Showroom.','وصّلي أتيليهكِ بذا شوروم.'],
   jnSub:['Three short steps, and your application reaches our team right away.','ثلاث خطوات قصيرة، ويصل طلبكِ لفريقنا مباشرة.'],
-  jnStep0:['Why join','لماذا تنضمين'], jnStep1:['Your details','تفاصيلكِ'], jnStepConfirm:['Confirm email','تأكيد البريد الإلكتروني'], jnStep4:['Review','المراجعة'],
+  jnStep0:['Why join','لماذا تنضمين'], jnStep1:['Your details','تفاصيلكِ'], jnStepSocial:['Connect Instagram','ربط إنستغرام'], jnStepConfirm:['Confirm email','تأكيد البريد الإلكتروني'], jnStep4:['Review','المراجعة'],
   jnB0t:['Reach shoppers Kingdom-wide','وصول لمتسوقات في كل المملكة'], jnB0d:['Your profile is shown to shoppers looking for exactly your style.','يظهر ملفك لمتسوقات يبحثن عن أسلوبك تحديدًا.'],
   jnB1t:['Sketch and quote faster','ارسمي وسعّري أسرع'], jnB1d:['The AI Atelier turns a brief into concepts in minutes, so you spend your time refining, not starting from zero.','يحوّل الأتيليه الذكي الطلب إلى تصاميم خلال دقائق، فيتبقى لكِ وقت التعديل لا البدء من الصفر.'],
   jnB2t:['One place for every order','كل الطلبات في مكان واحد','0'],
@@ -1224,8 +1427,6 @@ var L = {
   jnCityL:['City','المدينة'],
   jnYearsL:['Years designing abayas','سنوات العمل في تصميم العبايات'],
   jnSpecL:['Specialty','التخصص'],
-  jnLinkL:['Instagram or portfolio link','رابط إنستغرام أو معرض أعمال'],
-  jnLinkPh:['@yourstudio or a website','‎@يوتيليك أو موقع إلكتروني'],
   jnAboutL:['Tell us about your work','حدّثينا عن أعمالكِ'],
   jnAboutPh:['Three pieces you are proud of, the fabrics you love working with, how long a typical custom order takes…','ثلاث قطع تفخرين بها، الأقمشة التي تحبين العمل بها، كم تستغرق القطعة الواحدة عادة…'],
   jnPhotosL:['Upload photos of abayas you want to sell','ارفعي صور العبايات التي ترغبين ببيعها'],
@@ -1237,6 +1438,43 @@ var L = {
   jnPhotosNotImg:['skipped — only images or PDF files are accepted','تم تجاهلها — يُقبل فقط ملفات الصور أو PDF'],
   jnPhotosMax:['You can upload up to 8 photos.','يمكنكِ رفع حتى 8 صور.'],
   jnPhotosRemove:['Remove','إزالة'],
+  /* ---- D1: "Connect your Instagram" onboarding step — exact appendix wording ---- */
+  jnSocialHeading:['Bring your abayas in from Instagram.','أضيفي عباياتك من إنستغرام.'],
+  jnSocialText:['On Showroom, your pieces come straight from your social media, so there is nothing to upload. Add your Instagram link and we\u2019ll bring in your posts as drafts. Nothing is shown to clients until you confirm it, and you can hide any piece at any time.','في ذا شوروم، تأتي قطعك مباشرةً من حساباتك في وسائل التواصل، فلا حاجة لرفع أي صور. أضيفي رابط حسابك في إنستغرام وسنجلب منشوراتك كمسودات. لن يظهر شيء للعميلات قبل أن تؤكديه، ويمكنك إخفاء أي قطعة في أي وقت.'],
+  jnInstagramL:['Instagram profile link','رابط حساب إنستغرام'],
+  jnTiktokL:['TikTok link','رابط تيك توك'],
+  jnSnapchatL:['Snapchat link','رابط سناب شات'],
+  jnSocialConsentL:['I agree that The Showroom may use the photos, videos and captions from my linked social-media account and display them on The Showroom website.','أوافق على أن يستخدم ذا شوروم الصور والفيديوهات والنصوص من حسابي المرتبط في وسائل التواصل وأن يعرضها على موقع ذا شوروم.'],
+  jnSocialCta:['Connect and continue','ربط ومتابعة'],
+  jnSocialWarnRequired:['Please add your Instagram link and agree to the consent above.','يرجى إضافة رابط إنستغرام والموافقة على الإذن أعلاه.'],
+  jnSocialNextNote:['Once you\u2019re approved, your Instagram posts arrive in My products as drafts — nothing shows to clients until you confirm it.','بمجرد الموافقة على طلبك، ستصل منشوراتك من إنستغرام إلى "منتجاتي" كمسودات — لن يظهر شيء للعميلات قبل أن تؤكديه.'],
+  jnSocialSummaryTitle:['Your social media','حساباتك في التواصل الاجتماعي'],
+  /* D5: Insights wired to real data */
+  anLastUpdated:['Last updated','آخر تحديث'],
+  anRefresh:['Refresh','تحديث'],
+  anKpiProducts:['Published products','منتجات منشورة'],
+  anKpiOrders:['Orders','الطلبات'],
+  anKpiSold:['Items sold','القطع المباعة'],
+  anKpiRevenue:['Revenue','الإيرادات'],
+  anPeriodToday:['Today','اليوم'],
+  anPeriod7d:['Last 7 days','آخر 7 أيام'],
+  anPeriod30d:['Last 30 days','آخر 30 يومًا'],
+  anKpiRating:['Average rating','متوسط التقييم'],
+  anKpiViews:['Total views','إجمالي المشاهدات'],
+  anKpiRevenueNote:['SAR','ر.س'],
+  anKpiNoneYet:['None yet','لا شيء بعد'],
+  anSoldReal:['Items sold per month','القطع المباعة شهريًا'],
+  anOrdersByStatus:['Orders by status','الطلبات حسب الحالة'],
+  anOrdersByStatusNote:['{n} orders in total.','إجمالي {n} طلبًا.'],
+  anRecentOrders:['Recent orders','أحدث الطلبات'],
+  anRecentOrdersEmpty:['No orders yet — once a client buys one of your pieces, it\u2019ll show up here.','لا توجد طلبات بعد — بمجرد أن تشتري إحدى العميلات قطعة من قطعك، ستظهر هنا.'],
+  anRatingNone:['No ratings yet','لا توجد تقييمات بعد'],
+  anRatingOf:['average from {n} ratings','بمتوسط من {n} تقييمًا'],
+  anReviewsEmpty:['No reviews yet.','لا توجد مراجعات بعد.'],
+  anBestReal:['Best sellers','الأكثر مبيعًا'],
+  anBestEmpty:['Nothing sold yet.','لا شيء مباع بعد.'],
+  anNotifyNote:['WhatsApp or email alerts on new orders aren\u2019t connected yet — check back here for now.','تنبيهات واتساب أو البريد عند الطلبات الجديدة غير مفعّلة بعد — تابعي هذه الصفحة في الوقت الحالي.'],
+  jnSocialChange:['Change','تعديل'],
   jnTermsL:['I understand the platform fee and terms are shared once I\u2019m approved, and I agree to be contacted about my application.',
             'أتفهّم أن عمولة المنصة وشروطها تُشارَك بعد اعتماد طلبي، وأوافق على التواصل معي بخصوص طلبي.'],
   jnSubmit:['Submit application','إرسال الطلب'],
@@ -1270,7 +1508,9 @@ var L = {
   reqStatus0:['New request','طلب جديد'], reqStatus1:['Sketching','قيد الرسم'], reqStatus2:['Awaiting client','بانتظار المتسوقة'], reqStatus3:['In tailoring','قيد التفصيل'], reqStatus4:['Delivered','تم التسليم'],
   reqAction0:['Start sketching','ابدئي الرسم'], reqAction1:['Share with client','شاركي مع المتسوقة'], reqAction2:['Begin tailoring','ابدئي التفصيل'], reqAction3:['Mark delivered','تحديد كمسلَّمة'], reqAction4:['Completed','مكتمل'],
   reqNeededBy:['Needed by','المطلوب بحلول'],
-  task0:['Upload at least 3 photos of your work','ارفعي 3 صور على الأقل من أعمالكِ'], task1:['Write about your work','اكتبي نبذة عن أعمالكِ'], task2:['Add a social link','أضيفي رابط تواصل اجتماعي'], task3:['Add your portfolio link','أضيفي رابط معرض أعمالكِ'], task4:['Reply to your first request','ردّي على أول طلب لكِ'],
+  /* D1: "Upload at least 3 photos of your work" removed — abayas come from
+     Instagram now, there's nothing to upload. Remaining to-dos renumbered. */
+  task0:['Write about your work','اكتبي نبذة عن أعمالكِ'], task1:['Confirm your first product from Instagram','أكّدي أول منتج من إنستغرام'], task2:['Complete your profile photo','أكملي صورة ملفكِ الشخصي'],
 
   /* ---- designer log in ---- */
   dlEyebrow2:['Sign in','تسجيل الدخول'], dlTitle2:['Welcome back.','مرحبًا بعودتكِ.'],
@@ -1305,6 +1545,15 @@ var L = {
      team member follows up to confirm payment and measurements) ---- */
   pieceAddCart:['Add to cart','أضيفي للسلة'], pieceInCart:['Added ✓ — remove','أُضيفت ✓ — إزالة'],
   pieceBespokeCta:['Love this? Start a similar order','أعجبتكِ؟ ابدئي طلبًا مشابهًا'],
+  /* C1: full-screen product detail page */
+  pdBack:['Back to collections','العودة للمجموعات'],
+  pdFabricL:['Fabric','القماش'], pdColourL:['Colour','اللون'], pdSizesL:['Available sizes','المقاسات المتاحة'], pdDeliveryL:['Delivery time','مدة التوصيل'],
+  pdCareL:['Care instructions','تعليمات العناية'],
+  pdAddCart:['Add to cart','أضيفي للسلة'],
+  pdAddedTitle:['Added to your cart ✓','أُضيفت لسلتكِ ✓'],
+  pdViewCart:['View cart','عرض السلة'],
+  pdKeepBrowsing:['Keep browsing','متابعة التصفّح'],
+  pdLikeLabel:['Save to likes','أضيفي لمفضلاتي'],
   cartNavLabel:['Cart','السلة'],
   cartEyebrow:['Your cart','سلتكِ'],
   cartTitle:['Pieces you’re ready to order.','القطع التي تريدين طلبها.'],
@@ -1316,6 +1565,103 @@ var L = {
   cartCheckoutTitle:['Where should we send it?','إلى أين نرسلها؟'],
   cartAddressL:['Address','العنوان'],
   cartWarnFields:['Please fill in your name, phone, city and address.','يرجى تعبئة الاسم والجوال والمدينة والعنوان.'],
+  ccPhoneHelp:['We\u2019ll call or WhatsApp you on this number to confirm your order.','سنتواصل معكِ عبر الاتصال أو واتساب على هذا الرقم لتأكيد طلبكِ.'],
+  ccPhoneRequired:['Please add your phone number so we can confirm your order.','يرجى إضافة رقم جوالكِ حتى نتمكن من تأكيد طلبكِ.'],
+  ccPhoneInvalid:['Please enter a valid Saudi mobile number.','يرجى إدخال رقم جوال سعودي صحيح.'],
+  existsLoginLink:['Log in','تسجيل الدخول'],
+  forgotPassword:['Forgot password?','نسيتِ كلمة المرور؟'],
+  forgotPasswordSent:['If an account exists for that email, we\u2019ve sent a reset link.','إذا كان هناك حساب بهذا البريد، فقد أرسلنا رابط إعادة التعيين.'],
+  /* ---- C5: the 6-step order progress tracker ---- */
+  otStepReceived:['Order received','تم استلام الطلب'],
+  otStepReceivedNext:['We\u2019re reviewing your order.','نراجع طلبك الآن.'],
+  otStepConfirming:['Confirmation call','مكالمة التأكيد'],
+  otStepConfirmingNext:['Our team will call or WhatsApp you to confirm your size, address and payment.','سيتواصل فريقنا معك عبر الاتصال أو واتساب لتأكيد المقاس والعنوان والدفع.'],
+  otStepPayment:['Payment confirmed','تم تأكيد الدفع'],
+  otStepPaymentNext:['Your designer will begin preparing your piece.','ستبدأ المصممة بتجهيز قطعتك.'],
+  otStepPreparing:['Being prepared by your designer','قيد التجهيز من قِبل المصممة'],
+  otStepPreparingNext:['Your piece is being made. We\u2019ll let you know when it ships.','يتم تجهيز قطعتك الآن. سنخبرك عند الشحن.'],
+  otStepOut:['Out for delivery','خرج للتوصيل'],
+  otStepOutNext:['Your piece is on its way to you.','قطعتك في طريقها إليك.'],
+  otStepDelivered:['Delivered','تم التوصيل'],
+  otStepDeliveredNext:['We hope you love it.','نتمنى أن تنال إعجابك.'],
+  otTracking:['Tracking number','رقم التتبع'],
+  otExpected:['Expected delivery','التوصيل المتوقع'],
+  otOrderNo:['Order number','رقم الطلب'],
+  otRatePrompt:['How was your piece?','كيف كانت قطعتك؟'],
+  otRateSub:['Your designer would love to know.','ستسعد مصممتك بمعرفة رأيك.'],
+  otRateSubmit:['Submit rating','إرسال التقييم'],
+  otRateThanks:['Thank you for your rating!','شكرًا على تقييمك!'],
+  /* ---- My orders (My account → My orders) ---- */
+  myOrdersTitle:['My orders','طلباتي'],
+  myOrdersSub:['Track every order from placed to delivered.','تابعي كل طلب من لحظة تقديمه حتى توصيله.'],
+  myOrdersEmpty:['No orders yet — your orders will appear here once you place one.','لا توجد طلبات بعد — ستظهر طلباتك هنا بمجرد تقديم أحدها.'],
+  myOrdersLoading:['Loading your orders…','جارٍ تحميل طلباتك…'],
+  myOrdersItemCount:['item(s)','قطعة/قطع'],
+  myOrdersViewDetails:['View details','عرض التفاصيل'],
+  myOrdersHide:['Hide details','إخفاء التفاصيل'],
+  /* ---- D4: My profile (designer) ---- */
+  mpTitle:['My profile','ملفي الشخصي'],
+  mpSub:['Manage how clients see you, and the pieces you sell.','تحكّمي بكيفية ظهورك للعميلات وبالقطع التي تبيعينها.'],
+  mpTabProfile:['Profile','الملف الشخصي'],
+  mpTabProducts:['My products','منتجاتي'],
+  mpTabSettings:['Account settings','إعدادات الحساب'],
+  /* ---- D6: delete my account ---- */
+  mpDangerTitle:['Delete my account','حذف حسابي'],
+  mpDangerBody:['If you delete your account, here\u2019s exactly what happens:','إذا حذفتِ حسابك، إليكِ بالضبط ما سيحدث:'],
+  mpDangerPoint1:['Your profile and products are removed from Showroom immediately.','يُزال ملفك الشخصي ومنتجاتك من Showroom فورًا.'],
+  mpDangerPoint2:['Your Instagram connection to Showroom ends. We never touch your actual Instagram posts \u2014 they stay exactly as they are.','ينتهي ربط إنستغرام بـ Showroom. نحن لا نلمس منشوراتك الفعلية على إنستغرام أبدًا \u2014 تبقى كما هي تمامًا.'],
+  mpDangerPoint3:['Your account can be restored within 30 days by logging back in. After that, it\u2019s permanent.','يمكن استعادة حسابك خلال 30 يومًا بتسجيل الدخول مجددًا. بعد ذلك يصبح الحذف نهائيًا.'],
+  mpDeleteStartBtn:['Delete my account','حذف حسابي'],
+  mpDangerBlockedMsg:['You have an order that hasn\u2019t been delivered yet. Please finish it \u2014 or let our team take over \u2014 before deleting your account, so your client isn\u2019t left waiting.','لديكِ طلب لم يُسلَّم بعد. يرجى إنهاؤه \u2014 أو السماح لفريقنا بالمتابعة \u2014 قبل حذف حسابك حتى لا تنتظر العميلة دون داعٍ.'],
+  mpDangerCodeMsg:['We\u2019ve sent a 6-digit code to your email to confirm this. This also ends your Instagram connection and hides your products from Showroom.','أرسلنا رمزًا من 6 أرقام إلى بريدكِ لتأكيد ذلك. هذا سينهي أيضًا ربط إنستغرام ويخفي منتجاتك من Showroom.'],
+  mpDangerCodeL:['6-digit code','رمز من 6 أرقام'],
+  mpDangerCodeWarn:['That code didn\u2019t match. Please try again.','الرمز غير مطابق. يرجى المحاولة مرة أخرى.'],
+  mpDangerCancelBtn:['Cancel','إلغاء'],
+  mpDangerConfirmBtn:['Permanently delete','حذف نهائيًا'],
+  mpDangerDoneMsg:['Your account has been deleted. You can restore it within 30 days by logging back in with the same email. We keep order and payment records for as long as the law requires.','تم حذف حسابك. يمكنك استعادته خلال 30 يومًا بتسجيل الدخول بنفس البريد الإلكتروني. نحتفظ بسجلات الطلبات والمدفوعات للمدة التي يتطلبها القانون.'],
+  raEyebrow:['Account settings','إعدادات الحساب'],
+  raTitle:['Your account is scheduled for deletion.','حسابك مجدوَل للحذف.'],
+  raSub:['You can restore it any time before the date below. After that, deletion is permanent.','يمكنك استعادته في أي وقت قبل التاريخ أدناه. بعد ذلك يصبح الحذف نهائيًا.'],
+  raRestoreBtn:['Restore my account','استعادة حسابي'],
+  mpEditBtn:['Edit','تعديل'],
+  mpCancelBtn:['Cancel','إلغاء'],
+  mpSaveBtn:['Save','حفظ'],
+  mpFieldNameL:['Name','الاسم'],
+  mpFieldCityL:['City','المدينة'],
+  mpFieldSpecL:['Specialty','التخصص'],
+  mpFieldYearsL:['Years designing abayas','سنوات العمل في تصميم العبايات'],
+  mpFieldAboutL:['About','نبذة'],
+  mpSaved:['Saved ✓','تم الحفظ ✓'],
+  mpAddBtn:['Add product','إضافة منتج'],
+  mpSyncBtn:['Sync from Instagram','مزامنة من إنستغرام'],
+  mpSyncNote:['Real automatic import from Instagram needs Meta\u2019s Business API and isn\u2019t connected yet — add a product below with its details and a photo link for now.','الاستيراد التلقائي الحقيقي من إنستغرام يحتاج واجهة Meta للأعمال وغير مُفعّلة بعد — أضيفي المنتج أدناه ببياناته ورابط صورته حاليًا.'],
+  mpFilterAll:['All','الكل'],
+  mpStatusDraft:['Draft','مسودة'],
+  mpStatusPublished:['Published','منشور'],
+  mpStatusHidden:['Hidden','مخفي'],
+  mpProductsEmpty:['No products yet — add your first piece to get started.','لا توجد منتجات بعد — أضيفي أول قطعة للبدء.'],
+  mpProductsLoading:['Loading your products…','جارٍ تحميل منتجاتك…'],
+  mpPublishBtn:['Publish to Showroom','نشر في ذا شوروم'],
+  mpHideBtn:['Hide','إخفاء'],
+  mpShowBtn:['Show','إظهار'],
+  mpEditProductBtn:['Edit','تعديل'],
+  mpRemoveBtn:['Remove from Showroom','إزالة من ذا شوروم'],
+  mpRemoveConfirm:['Remove this piece from Showroom? Clients won\u2019t see it any more. Your Instagram post is untouched. This can\u2019t be undone here — you\u2019d add it again to bring it back.','إزالة هذه القطعة من ذا شوروم؟ لن تظهر للعميلات بعد الآن. منشورك في إنستغرام لن يتأثر. لا يمكن التراجع عن هذا هنا — يمكنكِ إضافتها مجددًا لإعادتها.'],
+  mpPublishConfirm:['Publish this piece? Clients will be able to see and buy it right away.','نشر هذه القطعة؟ ستتمكن العميلات من رؤيتها وشرائها فورًا.'],
+  mpAddProductTitle:['Add a product','إضافة منتج'],
+  mpEditProductTitle:['Edit product','تعديل المنتج'],
+  mpFPNameL:['Name','الاسم'],
+  mpFPPriceL:['Price (SAR)','السعر (ر.س)'],
+  mpFPCollectionL:['Collection','المجموعة'],
+  mpFPFabricL:['Fabric','القماش'],
+  mpFPColourL:['Colour','اللون'],
+  mpFPSizesL:['Sizes','المقاسات'],
+  mpFPDeliveryL:['Delivery time','مدة التوصيل'],
+  mpFPImageL:['Photo link','رابط الصورة'],
+  mpFPDescriptionL:['Description','الوصف'],
+  mpFPCareL:['Care instructions','تعليمات العناية'],
+  mpFPInstagramL:['Instagram post link (optional)','رابط منشور إنستغرام (اختياري)'],
+  mpPWarnRequired:['Please add a name, price and photo link at least.','يرجى إضافة الاسم والسعر ورابط الصورة على الأقل.'],
   cartWarnNameEmail:['Name and email are required.','الاسم والبريد الإلكتروني مطلوبان.'],
   cartWarnPass:['Choose a password of at least 6 characters.','اختاري كلمة مرور من 6 أحرف على الأقل.'],
   cartWarnExists:['You already have an account with this email — sign in, then come back to your cart.','لديكِ حساب بهذا البريد الإلكتروني بالفعل — سجّلي الدخول ثم عودي إلى سلتكِ.'],
@@ -1337,6 +1683,40 @@ function reqNoteHtml(){ return '<p class="req-note"><span class="req-star">*</sp
 function fieldErrorHtml(id){ return '<p class="field-error" id="'+id+'" hidden></p>'; }
 function showFieldError(id, msg){ var el=document.getElementById(id); if(el){ el.textContent=msg; el.hidden=false; } }
 function clearFieldErrors(ids){ ids.forEach(function(id){ var el=document.getElementById(id); if(el){ el.hidden=true; el.textContent=''; } }); }
+/* ---- D2: "You already have an account… use Log in instead" is a real
+   link everywhere it appears, not plain text — it carries her typed
+   email into the log-in form and offers "Forgot password?" beside it. ---- */
+function forgotPasswordNow(email){
+  if(sb && email) sb.auth.resetPasswordForEmail(email).catch(function(e){ console.error('resetPasswordForEmail failed', e); });
+}
+function showExistsWarning(el, email, msgKey, onBeforeLogin){
+  if(!el) return;
+  el.hidden = false;
+  el.innerHTML = t(msgKey) + ' ' +
+    '<button type="button" class="join-link" data-exists-login style="font-size:inherit">'+t('existsLoginLink')+'</button>' +
+    ' \u00b7 <button type="button" class="join-link" data-exists-forgot style="font-size:inherit">'+t('forgotPassword')+'</button>' +
+    '<span class="lede" data-exists-forgot-msg style="font-size:11.5px; display:block; margin-top:4px" hidden></span>';
+  var loginBtn = el.querySelector('[data-exists-login]');
+  if(loginBtn) loginBtn.onclick = function(){ if(onBeforeLogin) onBeforeLogin(); S.dlEmail = email; S.qsMode = 'signin'; S.dlError = false; go('dlogin'); };
+  var forgotBtn = el.querySelector('[data-exists-forgot]');
+  if(forgotBtn) forgotBtn.onclick = function(){
+    forgotPasswordNow(email);
+    var msgEl = el.querySelector('[data-exists-forgot-msg]');
+    if(msgEl){ msgEl.hidden = false; msgEl.textContent = t('forgotPasswordSent'); }
+  };
+}
+/* ---- Saudi mobile phone check (C4): accepts 05XXXXXXXX, 5XXXXXXXX,
+   +9665XXXXXXXX or 9665XXXXXXXX and normalises to +9665XXXXXXXX.
+   Returns null when the input isn't a valid Saudi mobile number. ---- */
+function normalizeSaudiPhone(raw){
+  var digits = (raw||'').replace(/[^\d+]/g,'');
+  digits = digits.replace(/^\+/, '');
+  if(digits.indexOf('00966') === 0) digits = digits.slice(2);
+  if(digits.indexOf('966') === 0) digits = digits.slice(3);
+  else if(digits.indexOf('0') === 0) digits = digits.slice(1);
+  if(!/^5\d{8}$/.test(digits)) return null;
+  return '+966' + digits;
+}
 
 /* ---------------- static domain data ---------------- */
 var DESIGNERS = [
@@ -1374,20 +1754,20 @@ function fetchAdminCaps(cb){
   if(!sb || !S.authUser){ S.adminCaps = null; if(cb) cb(); return; }
   if(OWNER_EMAILS.indexOf(S.authUser.email.toLowerCase()) !== -1){
     // the owner never needs the round trip — every capability is true by definition
-    S.adminCaps = { is_admin:true, can_view_apps:true, can_approve_apps:true, can_view_requests:true, can_view_orders:true, can_view_interest:true, can_manage_admins:true };
+    S.adminCaps = { is_admin:true, can_view_apps:true, can_approve_apps:true, can_view_requests:true, can_view_orders:true, can_view_interest:true, can_manage_admins:true, can_manage_orders:true };
     if(cb) cb();
     return;
   }
   S.adminCapsLoading = true;
-  sb.rpc('get_my_admin_capabilities').then(function(res){
+  sb.rpc('get_my_admin_capabilities_v2').then(function(res){
     S.adminCapsLoading = false;
     var row = (res && res.data && res.data[0]) || null;
-    S.adminCaps = row || { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false };
+    S.adminCaps = row || { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false, can_manage_orders:false };
     if(cb) cb();
   }).catch(function(e){
     console.error('fetch admin capabilities failed', e);
     S.adminCapsLoading = false;
-    S.adminCaps = { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false };
+    S.adminCaps = { is_admin:false, can_view_apps:false, can_approve_apps:false, can_view_requests:false, can_view_orders:false, can_view_interest:false, can_manage_admins:false, can_manage_orders:false };
     if(cb) cb();
   });
 }
@@ -1405,7 +1785,7 @@ function designerPhotoSrc(d, w, h){
 }
 function loadRealDesigners(){
   if(!sb) return;
-  sb.from('designer_applications').select('*').eq('status','approved').order('created_at',{ascending:true})
+  sb.from('designer_applications').select('*').eq('status','approved').is('deleted_at', null).order('created_at',{ascending:true})
     .then(function(res){
       if(res && res.error){ console.error('Supabase fetch approved designers failed:', res.error); return; }
       var rows = (res && res.data) || [];
@@ -1446,13 +1826,40 @@ var MOTIFS = [['None','بدون'],['Floral','أزهار'],['Geometric','هندس
 var PLACEMENTS = [['Hem','الذيل'],['Cuffs','الأكمام'],['Neckline','الياقة'],['All over','كامل القطعة']];
 var EMB_THREADS = [['Gold','ذهبي','#B8903D'],['Tonal (matches fabric)','نفس لون القماش','self'],['Ivory','عاجي','#E8E1D3'],['Silver','فضي','#C7C7C7']];
 
+/* C1: a 6th slot on each piece carries the full-detail-screen fields
+   (fabric, colour, sizes, description, care instructions, delivery
+   time) — sample content, same convention as the rest of this array. */
 var COLLECTIONS = [
-  [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1},PH.hoop,2400],
-  [['Burgundy evening abaya','عباية سهرة عنابية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:2,emb:1},PH.pattern,1950],
-  [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1},PH.lace,1700],
-  [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0},PH.satin,1250],
-  [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1},PH.emb,2100],
-  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nada','يومي · ندى'],{cut:0,colour:1,emb:0},PH.silk,980]
+  [['Embroidered bisht abaya','عباية بشت مطرزة'],['Winter couture · Chiffon and crepe','كوتور الشتاء · شيفون وكريب'],{cut:3,colour:0,emb:1},PH.hoop,2400,
+    {fabric:['Chiffon and crepe','شيفون وكريب'],colour:['Black, gold embroidery','أسود بتطريز ذهبي'],sizes:['XS','S','M','L','XL'],
+     description:['A bisht-inspired abaya with hand-finished gold embroidery along the front panel and cuffs, cut for a relaxed, flowing silhouette.','عباية مستوحاة من البشت مع تطريز ذهبي يدوي على اللوحة الأمامية والأكمام، بقصة مرسلة ومريحة.'],
+     care:['Dry clean only. Store on a padded hanger.','تنظيف جاف فقط. يُحفظ على علّاقة مبطّنة.'],
+     delivery:['7–10 business days','٧–١٠ أيام عمل']}],
+  [['Burgundy evening abaya','عباية سهرة عنابية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:2,emb:1},PH.pattern,1950,
+    {fabric:['Velvet','مخمل'],colour:['Burgundy','عنابي'],sizes:['S','M','L','XL'],
+     description:['A fitted evening abaya in rich burgundy velvet with subtle tonal embroidery at the shoulder.','عباية سهرة عنابية بقصة محددة من المخمل الفاخر مع تطريز ناعم عند الكتف.'],
+     care:['Dry clean only.','تنظيف جاف فقط.'],
+     delivery:['7–10 business days','٧–١٠ أيام عمل']}],
+  [['Occasion abaya, ivory edging','عباية مناسبات بحواف عاجية'],['Eid collection · Silk crepe','مجموعة العيد · كريب حرير'],{cut:0,colour:3,emb:1},PH.lace,1700,
+    {fabric:['Silk crepe','كريب حرير'],colour:['Ivory edging on black','حواف عاجية على أسود'],sizes:['XS','S','M','L'],
+     description:['An occasion abaya in silk crepe finished with delicate ivory lace edging along the front opening.','عباية مناسبات من كريب الحرير مع حافة دانتيل عاجية ناعمة على طول الفتحة الأمامية.'],
+     care:['Dry clean only.','تنظيف جاف فقط.'],
+     delivery:['5–7 business days','٥–٧ أيام عمل']}],
+  [['Back-pleated abaya','عباية بكسرات خلفية'],['Eid collection · Crepe','مجموعة العيد · كريب'],{cut:2,colour:0,emb:0},PH.satin,1250,
+    {fabric:['Crepe','كريب'],colour:['Black','أسود'],sizes:['XS','S','M','L','XL'],
+     description:['A clean, minimal abaya with a structured back pleat for ease of movement — an everyday piece that still feels occasion-ready.','عباية بسيطة بكسرة خلفية مُهيكلة لسهولة الحركة — قطعة يومية تناسب المناسبات أيضًا.'],
+     care:['Machine wash cold, hang to dry.','غسيل بالغسالة بماء بارد، ويُجفَّف معلّقًا.'],
+     delivery:['5–7 business days','٥–٧ أيام عمل']}],
+  [['Velvet abaya, gold sleeves','عباية مخمل بأكمام ذهبية'],['Winter couture · Velvet','كوتور الشتاء · مخمل'],{cut:1,colour:3,emb:1},PH.emb,2100,
+    {fabric:['Velvet','مخمل'],colour:['Black with gold sleeve embroidery','أسود بتطريز ذهبي على الأكمام'],sizes:['S','M','L','XL'],
+     description:['A winter couture abaya in deep velvet, with gold embroidery concentrated along the sleeves for a striking silhouette.','عباية كوتور شتوية من المخمل الفاخر، مع تطريز ذهبي مركّز على الأكمام لإطلالة مميزة.'],
+     care:['Dry clean only.','تنظيف جاف فقط.'],
+     delivery:['10–14 business days','١٠–١٤ يوم عمل']}],
+  [['Navy kimono abaya','عباية كيمونو كحلية'],['Everyday · Nada','يومي · ندى'],{cut:0,colour:1,emb:0},PH.silk,980,
+    {fabric:['Soft silk blend','مزيج حرير ناعم'],colour:['Navy','كحلي'],sizes:['XS','S','M','L','XL'],
+     description:['A relaxed kimono-cut abaya in soft navy silk blend — lightweight, easy to layer, and built for everyday wear.','عباية بقصة كيمونو مرسلة من مزيج الحرير الناعم باللون الكحلي — خفيفة وسهلة الارتداء يوميًا.'],
+     care:['Hand wash cold, hang to dry.','غسيل يدوي بماء بارد، ويُجفَّف معلّقًا.'],
+     delivery:['3–5 business days','٣–٥ أيام عمل']}]
 ];
 var BESPOKE = [
   [['Wedding guest abaya','عباية لحضور زواج'],['Made for a shopper','صُممت لمتسوقة'],{cut:1,colour:2,emb:1},PH.abaya1],
@@ -1472,16 +1879,24 @@ var S = {
   draft:'', rating:0, ratingD:0, liked:{0:true}, likedD:{1:true},
   extra:{0:[],1:[],2:[]}, extraD:[],
   stStep:0, stOcc:0, stMood:0, stDate:'', stBudget:0, stIdea:'', stName:'', stEmail:'', stPhone:'', stPassword:'',
-  jnStep:0, jn:{name:'',email:'',phone:'',password:'',city:0,years:'',spec:'',link:'',about:'',termsAck:false,photos:[]}, jnDone:false,
+  jnStep:0, jn:{name:'',email:'',phone:'',password:'',city:0,years:'',spec:'',about:'',termsAck:false,instagram:'',tiktok:'',snapchat:'',socialConsent:false,socialConsentAt:null}, jnDone:false,
   jnEmailLocked:'', jnCode:'', jnCodeError:false, jnCodeErrorMsg:'', jnCodeBusy:false, jnCodeJustResent:false,
   jnEmailEditingOnReview:false, jnReviewEmailDraft:'',
   dlEmail:'', dlError:false, dlErrorMsg:'', dlBusy:false,
   /* ---- shopper piece likes + recently-viewed, and the lightweight quick sign-up on the sign-in screen ---- */
   pieceLikes:{}, viewedPieces:[],
-  qsMode:'signin', qsName:'', qsEmail:'', qsPassword:'', qsError:false, qsErrorMsg:'', qsBusy:false,
+  qsMode:'signin', qsName:'', qsEmail:'', qsPassword:'', qsError:false, qsErrorMsg:'', qsBusy:false, qsExistsEmail:null,
   /* ---- cart + checkout (no payment gateway yet; a real order request is
      logged and the team follows up to arrange payment) ---- */
-  cart:{}, cartStep:'cart', cartName:'', cartPhone:'', cartCity:0, cartAddress:'', cartEmail:'', cartPassword:'',
+  cart:{}, cartStep:'cart', cartName:'', cartPhone:'', cartCity:0, cartAddress:'', cartEmail:'', cartPassword:'', cartExistsEmail:null, lastOrder:null,
+  myOrders:null, myOrdersLoading:false, myOrdersOpenId:null, myOrdersRatingDraft:{},
+  /* D4: My profile (designer) — Profile tab + My products tab */
+  realProductsCache:{}, realProductsById:{},
+  mpTab:'profile', mpEditingApp:false,
+  mpDeleteStep:'intro', mpDeleteBusy:false, mpDeleteCodeWarn:false,
+  myProducts:null, myProductsLoading:false, myProductsFilter:'all', myProductsEditingId:null, myProductDraft:null, myProductBusy:false,
+  /* C1: full-screen product detail page */
+  productKey:null, productBackTarget:'home', pdJustAdded:false,
   cartError:false, cartErrorMsg:'', cartBusy:false,
   /* ---- the "register on first action" gate: a visitor browses freely,
      and only taking a real action (cart, like, custom order, atelier
@@ -1490,6 +1905,8 @@ var S = {
   pendingGateAction:null, gateName:'', gateEmail:'', gatePassword:'', gateError:false, gateErrorMsg:'', gateBusy:false,
   /* ---- designer landing page ("My account" for a designer) ---- */
   designerApp:null, designerAppLoading:false,
+  /* D5: Insights wired to real products/orders */
+  designerProducts:null, designerOrders:null, insightsDataLoading:false, insightsLastUpdated:null, insightsPeriod:'7d',
   dashReqStatus:{0:0, 1:2, 2:3}, dashTasksDone:{}, dashSocialBusy:false,
   /* ---- real, approved designers merged in alongside the 3 sample ones
      (Change: designer publish). Loaded once from Supabase. ---- */
@@ -1500,7 +1917,7 @@ var S = {
   /* ---- "coming soon" teaser for AI Atelier / the Salon, and the
      seamless "I'm interested" box on it ---- */
   interestSaved:false, interestBusy:false, interestChecked:false,
-  _salonBypass:false,
+  _salonBypass:false, csBackTarget:'home',
   /* ---- admin delegation: which capabilities the signed-in account has
      (Change: admin delegation). null = not fetched yet for this account. ---- */
   adminCaps:null, adminCapsLoading:false,
@@ -1797,7 +2214,7 @@ function renderNav(){
   var joinBtn = document.getElementById('joinLinkTop');
   var dloginBtn = document.getElementById('dloginLinkTop');
   if(S.loggedIn){
-    if(joinBtn){ joinBtn.textContent = t('nAccount'); joinBtn.onclick = function(){ go(isD ? 'insights' : 'account'); }; }
+    if(joinBtn){ joinBtn.textContent = t('nAccount'); joinBtn.onclick = function(){ go(isD ? 'myprofile' : 'account'); }; }
     if(dloginBtn){ dloginBtn.textContent = t('nLogOut'); dloginBtn.onclick = function(){ signOut(); }; }
   } else {
     if(joinBtn){ joinBtn.textContent = t('nJoinShort'); joinBtn.onclick = function(){ go('join'); }; }
@@ -1815,17 +2232,21 @@ function renderNav(){
 function go(screen){
   if(screen === 'insights' && S.role !== 'designer') screen = 'dlogin';
   if(screen === 'account' && !(S.loggedIn && S.role !== 'designer')) screen = 'dlogin';
+  if(screen === 'myorders' && !(S.loggedIn && S.role !== 'designer')) screen = 'dlogin';
+  if(screen === 'myprofile' && !(S.loggedIn && S.role === 'designer')) screen = S.loggedIn ? 'account' : 'dlogin';
+  if(screen === 'restoreAccount' && !(S.loggedIn && S.role === 'designer')) screen = 'dlogin';
+  if((screen === 'myprofile' || screen === 'insights') && S.designerApp && S.designerApp.deleted_at) screen = 'restoreAccount';
+  if(screen === 'product' && !(S.productKey && resolvePieceKey(S.productKey))) screen = 'home';
   if(screen === 'cart' && S.role === 'designer') screen = 'insights';
   if(screen === 'admin' && !isAdminUser()) screen = 'home';
-  /* AI Atelier and the Salon-as-a-destination are "coming soon" for the
-     soft launch (per the team's December meeting) — the fancy/exploratory
-     discovery screens are teased, while messaging a SPECIFIC designer you
-     already know (a custom-order reply, "Open her Salon" from her profile)
-     keeps working, since that's core order-fulfilment plumbing rather than
-     a fancy feature. openSalonChatWith sets _salonBypass right before
-     calling go('salon') for that one legitimate case. */
-  if(screen === 'atelier') screen = 'comingSoon';
-  if(screen === 'salon' && !S._salonBypass) screen = 'comingSoon';
+  /* AI Atelier and the Salon are both "coming soon" for the phase-one
+     launch (per the 24 Dec review, item C2 — "Open her Salon" must lead
+     to the teaser too, not the chat, same as every other Salon entry
+     point). csBackTarget remembers whether we arrived from a designer's
+     profile (so the teaser's back button returns there) or anywhere else
+     (so it returns home). */
+  if(screen === 'atelier'){ S.csBackTarget = 'home'; if(S.csFeature !== 'atelier'){ S.interestChecked=false; S.interestSaved=false; } S.csFeature = 'atelier'; screen = 'comingSoon'; }
+  if(screen === 'salon' && !S._salonBypass){ S.csBackTarget = (S.screen === 'profile') ? 'profile' : 'home'; if(S.csFeature !== 'salon'){ S.interestChecked=false; S.interestSaved=false; } S.csFeature = 'salon'; screen = 'comingSoon'; }
   S._salonBypass = false;
   if(screen === 'salon'){ S.salonStep = 'boxes'; S.salonPick = null; }
   S.screen = screen;
@@ -1884,10 +2305,10 @@ function renderHome(){
   }).join('');
 
   var how = [
-    [['Share your brief','شاركي طلبك'],['Tell the designer the occasion, the mood and the date.','أخبري المصممة بالمناسبة والأسلوب والتاريخ.']],
-    [['She sketches with AI','ترسم بالذكاء الاصطناعي'],['Concepts arrive quickly, each refined by her own hand.','تصلك التصاميم بسرعة، وكل واحد منها بلمستها.']],
-    [['Refine it together','عدّلاها معًا'],['Rate, comment and exchange ideas in your Salon.','قيّمي وعلّقي وتبادلي الأفكار في صالونكِ.']],
-    [['Tailored to you','تُفصَّل على مقاسك'],['The approved design is made to your measurements.','يُنفَّذ التصميم المعتمد على مقاسك.']]
+    [['Browse real pieces','تصفّحي قطعًا حقيقية'],['Explore collections from verified designers across Saudi Arabia.','تصفّحي مجموعات من مصممات موثّقات حول السعودية.']],
+    [['See every detail','شاهدي كل التفاصيل'],['Photos, fabric, sizing and everything else on the piece you love.','صور وأقمشة ومقاسات وكل ما تحتاجينه عن القطعة التي أعجبتك.']],
+    [['Add it to your cart','أضيفيها إلى سلّتك'],['Choose your size and place your order in a few taps.','اختاري مقاسك وأتمّي طلبك بخطوات بسيطة.']],
+    [['Delivered to you','تصلك إلى بابك'],['Your piece is prepared and shipped, with you updated at every step.','تُجهَّز قطعتك وتُشحن، ونبقيكِ على اطّلاع في كل خطوة.']]
   ];
   document.getElementById('howGrid').innerHTML = how.map(function(h,i){
     return '<div class="how-step"><span class="n">'+ROMAN[i]+'</span><strong>'+h[0][li]+'</strong><span class="t">'+h[1][li]+'</span></div>';
@@ -1924,53 +2345,49 @@ function renderProfile(){
   document.getElementById('pfEyebrow').textContent = (li===1?'مصممة · ':'Designer · ') + d.city[li];
   document.getElementById('pfName').textContent = d.no + (d.spec[li] ? ' · ' + d.spec[li] : '');
   document.getElementById('pfBio').textContent = d.bio[li] || (li===1?'مصممة جديدة على Showroom.':'New to The Showroom.');
-  var badges = li===1 ? ['✓ مصممة موثّقة','✓ تقبل الطلبات الخاصة'] : ['✓ Verified designer','✓ Accepts custom orders'];
+  var badges = li===1 ? ['✓ مصممة موثّقة'] : ['✓ Verified designer']; // "Accepts custom orders" removed — not in phase one (C3)
   document.getElementById('pfBadges').innerHTML = badges.map(function(b){ return '<span class="badge">'+b+'</span>'; }).join('');
-  var cta1 = document.getElementById('pfCta1'); cta1.textContent = li===1?'افتحي صالونها':'Open her Salon';
-  cta1.onclick = function(){ openSalonChatWith(dIdx, 'clients'); };
+  var cta1 = document.getElementById('pfCta1');
+  cta1.innerHTML = (li===1?'افتحي صالونها':'Open her Salon') + ' <span style="font-size:10.5px; opacity:.7; font-weight:600">· '+(li===1?'قريبًا':'Coming soon')+'</span>';
+  cta1.onclick = function(){ go('salon'); }; // leads to the coming-soon teaser (C2) — no longer bypasses to the real chat
   var cta2 = document.getElementById('pfCta2'); cta2.textContent = isD ? (li===1?'شاهدي كيف ترسم بالذكاء الاصطناعي':'See how she sketches with AI') : (li===1?'ارسمي فكرتك بالذكاء الاصطناعي':'Sketch your idea with AI');
   cta2.onclick = function(){ go('atelier'); };
 
-  var tabLabels = [t('pfTabCollections'), t('pfTabBespoke'), t('pfTabReviews')];
+  /* C3: the "Bespoke" tab showcased sample custom-commission pieces with
+     a "Start a similar order" CTA into the full custom-order wizard —
+     exactly the kind of custom-ordering entry point phase one removed
+     elsewhere on this page. Only Collections and Reviews remain. */
+  var tabLabels = [t('pfTabCollections'), t('pfTabReviews')];
   document.getElementById('pfTabs').innerHTML = tabLabels.map(function(lab,i){
     return '<button type="button" class="tab" role="tab" aria-selected="'+(S.dtab===i)+'" data-tab="'+i+'">'+lab+'</button>';
   }).join('');
   document.querySelectorAll('#pfTabs [data-tab]').forEach(function(b){ b.addEventListener('click', function(){ S.dtab = Number(b.dataset.tab); renderProfile(); }); });
 
   var grid = document.getElementById('pfGrid'), reviews = document.getElementById('pfReviews');
-  if(S.dtab === 2){
+  if(S.dtab === 1){
     grid.hidden = true; reviews.hidden = false;
     reviews.innerHTML = '<div class="review"><strong style="font-size:14.5px">'+t('pfNoReviews')+'</strong><span class="lede" style="font-size:14px">'+t('pfNoReviewsSub')+'</span></div>';
   } else if(d.real){
-    /* A real, newly-approved designer has no catalogue yet (that's a
-       separate, bigger piece of work) — show an honest "message her
-       directly" state instead of generic sample pieces that aren't hers. */
+    /* D4: a real designer's grid is her own published products — loaded
+       (and cached) from designer_products, not sample data. */
     grid.hidden = false; reviews.hidden = true;
-    grid.innerHTML = '<div class="review"><strong style="font-size:14.5px">'+(li===1?'لا قطع معروضة بعد':'No pieces listed yet')+'</strong>'+
-      '<span class="lede" style="font-size:14px">'+(li===1?'هذه مصممة جديدة بالمنصة — راسليها مباشرة لطلب قطعة خاصة.':'This designer is new to the platform — message her directly to request a custom piece.')+'</span></div>';
+    function renderRealGrid(rows){
+      if(!rows.length){
+        grid.innerHTML = '<div class="review"><strong style="font-size:14.5px">'+(li===1?'لا قطع معروضة بعد':'No pieces listed yet')+'</strong>'+
+          '<span class="lede" style="font-size:14px">'+(li===1?'هذه مصممة جديدة بالمنصة.':'This designer is new to the platform.')+'</span></div>';
+        return;
+      }
+      grid.innerHTML = rows.map(function(p){ return pieceCardHtml(realProductPieceKey(p.id), li===1?'مجموعة':'Collection'); }).join('');
+      wirePieceCards(grid);
+    }
+    if(S.realProductsCache[d.uid]) renderRealGrid(S.realProductsCache[d.uid]);
+    else { grid.innerHTML = '<p class="lede">'+t('myOrdersLoading')+'</p>'; ensureRealProductsFor(d.uid, function(rows){ if(S.screen==='profile' && currentDesigner()===d) renderRealGrid(rows); }); }
   } else {
     grid.hidden = false; reviews.hidden = true;
-    var listName = S.dtab === 1 ? 'bespoke' : 'collections';
-    var items = S.dtab === 1 ? BESPOKE : COLLECTIONS;
-    var tag = S.dtab === 1 ? (li===1?'طلب خاص':'Bespoke') : (li===1?'مجموعة':'Collection');
-    grid.innerHTML = items.map(function(_p, i){ return pieceCardHtml(pieceKey(d.id, listName, i), tag); }).join('');
+    var tag = li===1?'مجموعة':'Collection';
+    grid.innerHTML = COLLECTIONS.map(function(_p, i){ return pieceCardHtml(pieceKey(d.id, 'collections', i), tag); }).join('');
     wirePieceCards(grid);
   }
-
-  document.getElementById('cmOcc').innerHTML = OCCASIONS.map(function(o){ return '<option>'+o[li]+'</option>'; }).join('');
-  document.getElementById('cmNote').textContent = li===1 ? 'ترد المصممة خلال 24 ساعة برسومات وعرض سعر.' : 'She replies within 24 hours with sketches and a quote.';
-  var cmDate = document.getElementById('cmDate');
-  if(S.stDate) cmDate.value = S.stDate;
-  var cmIdea = document.getElementById('cmIdea');
-  if(S.stIdea && !cmIdea.value) cmIdea.value = S.stIdea;
-  cmIdea.oninput = function(){ clearFieldErrors(['cmIdeaErr']); };
-  if(S.stOcc!=null){ var occSel = document.getElementById('cmOcc'); occSel.selectedIndex = S.stOcc; }
-  document.getElementById('cmSend').onclick = function(){
-    var idea = document.getElementById('cmIdea').value.trim();
-    if(!idea){ showFieldError('cmIdeaErr', t('cartWarnFields')); return; }
-    S.extra[dIdx] = (S.extra[dIdx]||[]).concat([{from:S.role, text:idea}]);
-    openSalonChatWith(dIdx, 'clients');
-  };
 }
 function starsHtml(n, fillColor){
   var out=''; for(var i=0;i<n;i++){ out += '<svg width="16" height="16" viewBox="0 0 24 24" fill="'+fillColor+'" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>'; }
@@ -2407,8 +2824,10 @@ function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s; re
 
 /* ---------------- render: insights ---------------- */
 function designerCompletenessChecks(app){
-  var photosCount = (app.photos && app.photos.length) || 0;
-  return [ photosCount >= 3, !!(app.about && app.about.trim()), !!(app.instagram || app.tiktok || app.snapchat), !!(app.portfolio_link && app.portfolio_link.trim()) ];
+  /* D1: no more photo uploads at onboarding — Instagram is required there
+     instead, so it's folded into the completeness bar along with the
+     consent timestamp, rather than a separate "upload 3 photos" check. */
+  return [ !!(app.about && app.about.trim()), !!(app.instagram && app.instagram.trim()), !!app.social_consent_at, !!(app.tiktok || app.snapchat) ];
 }
 function renderDesignerDashboardHeader(app){
   var brand = app.name || (S.authUser && S.authUser.name) || '';
@@ -2424,11 +2843,15 @@ function renderDesignerDashboardHeader(app){
   document.getElementById('dashCompletePct').textContent = pct+'%';
   document.getElementById('dashCompleteFill').style.width = pct+'%';
 
-  /* ---- requests list: real incoming commission requests once this
-     designer is a real, approved applicant with at least one matched
-     request (Change: live dashboard). Until then, falls back to the
-     original interactive sample data so the screen never looks empty or
-     broken during the soft launch. ---- */
+  /* ---- requests list: hidden for phase one (24 Dec review, C3 "to
+     decide" — custom ordering itself is out of phase one, so this list
+     of custom commission requests is hidden along with it). The whole
+     block below (fetching/rendering real or sample requests) is simply
+     skipped while it's hidden; bring it back by restoring the
+     "hidden = false" line once custom ordering returns in a later
+     phase. ---- */
+  document.getElementById('dashReqCard').hidden = true;
+  if(false){
   document.getElementById('dashReqTitle').textContent = t('dashReqTitle');
   if(S.myRealRequests === null && !S.myRealRequestsLoading && S.authUser){
     S.myRealRequestsLoading = true;
@@ -2459,8 +2882,7 @@ function renderDesignerDashboardHeader(app){
         });
       });
     });
-    return;
-  }
+  } else {
   var sampleReqs = [
     [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], ['Haya A.','هيا أ.'], '2026-02-10'],
     [['Eid abaya, ivory edging','عباية عيد بحواف عاجية'], ['Noura S.','نورة س.'], '2026-01-28'],
@@ -2483,11 +2905,13 @@ function renderDesignerDashboardHeader(app){
       renderDesignerDashboardHeader(S.designerApp||{});
     });
   });
+  }
+  } /* end of the hidden-in-phase-one requests block */
 
   /* ---- task checklist: her own to-do list, manually ticked and
      remembered on her account. ---- */
   document.getElementById('dashTasksTitle').textContent = t('dashTasksTitle');
-  document.getElementById('dashTaskList').innerHTML = [0,1,2,3,4].map(function(i){
+  document.getElementById('dashTaskList').innerHTML = [0,1,2].map(function(i){
     return '<label class="check-row"><input type="checkbox" data-task-idx="'+i+'" '+(S.dashTasksDone[i]?'checked':'')+'><span>'+t('task'+i)+'</span></label>';
   }).join('');
   document.querySelectorAll('#dashTaskList [data-task-idx]').forEach(function(cb){
@@ -2526,6 +2950,7 @@ function renderInsights(){
       S.designerApp = row || {};
       S.dashTasksDone = (row && row.tasks_done) || {};
       S.designerAppLoading = false;
+      if(row && row.deleted_at){ go('restoreAccount'); return; }
       if(S.screen === 'insights') renderInsights();
     });
     return; // nothing to show until her application loads (a beat, at most)
@@ -2542,73 +2967,163 @@ function renderInsights(){
   renderDesignerDashboardHeader(app);
   document.getElementById('anEyebrow').textContent = li===1?'التحليلات · لوحة المصممة':'Insights · Designer dashboard';
   document.getElementById('anTitle').textContent = li===1?'دارك في نظرة واحدة.':'Your atelier at a glance.';
-  document.getElementById('anSub').textContent = li===1?'المبيعات والطلبات المعلّقة والتقييمات وأداء رسوماتك في مكان واحد.':'Sales, orders on hold, ratings and how your sketches perform, in one place.';
-  document.getElementById('anSample').textContent = li===1?'بيانات تجريبية للنموذج':'Sample data for the prototype';
+  document.getElementById('anSub').textContent = li===1?'مبيعاتك الحقيقية وطلباتك وتقييماتك وأداء قطعك، محدّثة فور حدوثها.':'Your real sales, orders, ratings and how your pieces perform — updated the moment they happen.';
+  document.getElementById('anRefreshBtn').textContent = t('anRefresh');
+  document.getElementById('anRefreshBtn').onclick = function(){ S.designerProducts = null; S.designerOrders = null; renderInsights(); };
+
+  /* D5: fetch (and cache) her real products + the orders that contain
+     them — the fetch itself is gated by a dedicated RLS policy so she
+     only ever sees orders with at least one of her own pieces in them. */
+  if((S.designerProducts === null || S.designerOrders === null) && !S.insightsDataLoading){
+    S.insightsDataLoading = true;
+    document.getElementById('anSample').textContent = li===1?'جارٍ التحميل…':'Loading…';
+    fetchDesignerInsightsData(function(data){
+      S.designerProducts = data.products;
+      S.designerOrders = data.orders;
+      S.insightsLastUpdated = new Date();
+      S.insightsDataLoading = false;
+      if(S.screen === 'insights') renderInsights();
+    });
+    return;
+  }
+  var products = S.designerProducts || [];
+  var myProductIds = products.map(function(p){ return String(p.id); });
+  var orders = (S.designerOrders || []).map(function(o){
+    var mine = (o.items||[]).filter(function(it){ return it.piece_key && it.piece_key.indexOf('rp|')===0 && myProductIds.indexOf(it.piece_key.slice(3)) > -1; });
+    return { order:o, mine:mine, revenue: mine.reduce(function(s,it){ return s + (Number(it.price)||0) * (Number(it.qty)||1); }, 0), qty: mine.reduce(function(s,it){ return s + (Number(it.qty)||1); }, 0) };
+  }).filter(function(x){ return x.mine.length > 0; });
+  document.getElementById('anSample').textContent = t('anLastUpdated') + ': ' + (S.insightsLastUpdated ? S.insightsLastUpdated.toLocaleString(li===1?'ar-SA':'en-US') : '—');
+
+  /* D3: "key numbers first" with a today / 7-day / 30-day filter. */
+  var periods = [['today', t('anPeriodToday')], ['7d', t('anPeriod7d')], ['30d', t('anPeriod30d')]];
+  document.getElementById('anPeriodTabs').innerHTML = periods.map(function(pd){
+    return '<button type="button" class="tab" role="tab" aria-selected="'+(S.insightsPeriod===pd[0])+'" data-an-period="'+pd[0]+'">'+pd[1]+'</button>';
+  }).join('');
+  document.querySelectorAll('#anPeriodTabs [data-an-period]').forEach(function(b){
+    b.addEventListener('click', function(){ S.insightsPeriod = b.dataset.anPeriod; renderInsights(); });
+  });
+
+  var now = new Date();
+  var periodStart = new Date(now);
+  if(S.insightsPeriod === 'today'){ periodStart.setHours(0,0,0,0); }
+  else if(S.insightsPeriod === '30d'){ periodStart.setTime(now.getTime() - 30*24*60*60*1000); }
+  else { periodStart.setTime(now.getTime() - 7*24*60*60*1000); }
+  var inPeriod = function(d){ return new Date(d).getTime() >= periodStart.getTime(); };
+  var ordersThisMonth = orders.filter(function(x){ return inPeriod(x.order.created_at); });
+  var soldThisMonth = ordersThisMonth.reduce(function(s,x){ return s + x.qty; }, 0);
+  var revenueThisMonth = ordersThisMonth.reduce(function(s,x){ return s + x.revenue; }, 0);
+  var publishedCount = products.filter(function(p){ return p.status === 'published'; }).length;
+  var totalViews = products.reduce(function(s,p){ return s + (p.views_count||0); }, 0);
+  var ratedOrders = orders.filter(function(x){ return x.order.rating; });
+  var avgRating = ratedOrders.length ? (ratedOrders.reduce(function(s,x){ return s + x.order.rating; },0) / ratedOrders.length) : null;
 
   var kpis = [
-    [['Sold this month','المباعة هذا الشهر'],'42',['+6 vs last month','+6 عن الشهر الماضي']],
-    [['On hold','معلّقة'],'7',['Need your action','تحتاج إجراءً منك']],
-    [['In tailoring','قيد التفصيل'],'12',['On schedule','حسب الجدول']],
-    [['Average rating','متوسط التقييم'],'4.6',['From 36 reviews','من 36 تقييمًا']],
-    [['New requests','طلبات جديدة'],'5',['Awaiting your reply','بانتظار ردّك']],
-    [['Revenue','الإيرادات'], '64,500', ['SAR, this month','ر.س هذا الشهر']]
+    [t('anKpiOrders'), String(ordersThisMonth.length), ''],
+    [t('anKpiSold'), String(soldThisMonth), ''],
+    [t('anKpiRevenue'), formatSAR(revenueThisMonth).replace('SAR ',''), t('anKpiRevenueNote')],
+    [t('anKpiProducts'), String(publishedCount), ''],
+    [t('anKpiRating'), avgRating ? avgRating.toFixed(1) : '—', ''],
+    [t('anKpiViews'), String(totalViews), '']
   ];
   document.getElementById('kpiRow').innerHTML = kpis.map(function(k){
-    return '<div class="kpi"><span class="l">'+k[0][li]+'</span><span class="v">'+k[1]+'</span><span class="n">'+k[2][li]+'</span></div>';
+    return '<div class="kpi"><span class="l">'+k[0]+'</span><span class="v">'+k[1]+'</span><span class="n">'+k[2]+'</span></div>';
   }).join('');
 
-  var months = [['Jul','يوليو',18],['Aug','أغسطس',22],['Sep','سبتمبر',27],['Oct','أكتوبر',31],['Nov','نوفمبر',36],['Dec','ديسمبر',42]];
-  document.getElementById('anSoldTitle').textContent = li===1?'العبايات المباعة شهريًا':'Abayas sold per month';
-  document.getElementById('soldChart').innerHTML = months.map(function(m,i){
-    return '<div class="bar-col" title="'+m[li]+': '+m[2]+'"><span class="v">'+m[2]+'</span><span class="b" style="height:'+(m[2]*4.6)+'px; background:'+(i===5?'#B8903D':'#D8C197')+'"></span></div>';
+  /* Items sold per month — the last 6 months, real. */
+  document.getElementById('anSoldTitle').textContent = t('anSoldReal');
+  var monthNames = li===1 ? ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var monthBuckets = [];
+  for(var mi=5; mi>=0; mi--){
+    var md = new Date(now.getFullYear(), now.getMonth()-mi, 1);
+    monthBuckets.push({ y: md.getFullYear(), m: md.getMonth(), label: monthNames[md.getMonth()], qty: 0 });
+  }
+  orders.forEach(function(x){
+    var od = new Date(x.order.created_at);
+    var bucket = monthBuckets.find(function(b){ return b.y===od.getFullYear() && b.m===od.getMonth(); });
+    if(bucket) bucket.qty += x.qty;
+  });
+  var maxQty = Math.max.apply(null, monthBuckets.map(function(b){ return b.qty; }).concat([1]));
+  document.getElementById('soldChart').innerHTML = monthBuckets.map(function(b,i){
+    return '<div class="bar-col" title="'+b.label+': '+b.qty+'"><span class="v">'+b.qty+'</span><span class="b" style="height:'+(b.qty/maxQty*140+(b.qty?6:0))+'px; background:'+(i===5?'#B8903D':'#D8C197')+'"></span></div>';
   }).join('');
-  document.getElementById('soldLabels').innerHTML = months.map(function(m){ return '<span>'+m[li]+'</span>'; }).join('');
+  document.getElementById('soldLabels').innerHTML = monthBuckets.map(function(b){ return '<span>'+b.label+'</span>'; }).join('');
 
-  document.getElementById('anHoldTitle').textContent = li===1?'المعلّقة حسب السبب':'On hold, by reason';
-  var holdReasons = [[['Awaiting shopper approval','بانتظار موافقة المتسوقة'],3],[['Awaiting payment','بانتظار الدفع'],2],[['Awaiting fabric','بانتظار القماش'],2]];
-  document.getElementById('holdBars').innerHTML = holdReasons.map(function(r){
-    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/3*100)+'%"></div></div></div>';
+  /* Orders by status — the real C5 pipeline, not the removed custom-order
+     "on hold" queue (there is no custom ordering in phase one). */
+  document.getElementById('anHoldTitle').textContent = t('anOrdersByStatus');
+  var statusCounts = ORDER_STEP_KEYS.map(function(k){ return { key:k, n: orders.filter(function(x){ return x.order.status===k; }).length }; });
+  var maxStatus = Math.max.apply(null, statusCounts.map(function(s){ return s.n; }).concat([1]));
+  document.getElementById('holdBars').innerHTML = statusCounts.map(function(s){
+    return '<div class="row-wrap"><div class="row"><span>'+t(ORDER_STEP_LABEL_KEY[s.key])+'</span><strong>'+s.n+'</strong></div><div class="track"><div class="fill" style="width:'+(s.n/maxStatus*100)+'%"></div></div></div>';
   }).join('');
-  document.getElementById('anHoldNote').textContent = li===1?'المجموع 7 طلبات معلّقة.':'7 orders on hold in total.';
+  document.getElementById('anHoldNote').textContent = orders.length ? t('anOrdersByStatusNote').replace('{n}', orders.length) : t('anRecentOrdersEmpty');
 
-  document.getElementById('anQueueTitle').textContent = li===1?'الأطول تعليقًا':'Longest on hold';
-  document.getElementById('anQueueCta').textContent = li===1?'راسلي المتسوقات في الصالون':'Message shoppers in the Salon';
-  document.getElementById('anQueueCta').onclick = function(){ go('salon'); };
-  var queue = [
-    [['Wedding abaya, burgundy crepe','عباية زواج، كريب عنابي'], li===1?'طلب خاص':'Private order', ['Awaiting shopper approval','بانتظار موافقة المتسوقة'], ['6 days','6 أيام']],
-    [['Eid abaya, ivory edging','عباية عيد بحواف عاجية'], li===1?'طلب خاص':'Private order', ['Awaiting payment','بانتظار الدفع'], ['4 days','4 أيام']],
-    [['Velvet evening abaya','عباية سهرة مخمل'], li===1?'طلب خاص':'Private order', ['Awaiting fabric','بانتظار القماش'], ['3 days','3 أيام']]
-  ];
-  document.getElementById('queueTable').innerHTML =
-    '<thead><tr><th>'+(li===1?'القطعة':'Piece')+'</th><th>'+(li===1?'المتسوقة':'Shopper')+'</th><th>'+(li===1?'السبب':'Reason')+'</th><th>'+(li===1?'مدة التعليق':'On hold for')+'</th></tr></thead>'+
-    '<tbody>'+queue.map(function(q){ return '<tr><th scope="row" style="font-weight:500">'+q[0][li]+'</th><td>'+q[1]+'</td><td>'+q[2][li]+'</td><td>'+q[3][li]+'</td></tr>'; }).join('')+'</tbody>';
+  /* Recent orders — replaces the removed custom-commission queue table. */
+  document.getElementById('anQueueTitle').textContent = t('anRecentOrders');
+  document.getElementById('anQueueCta').hidden = true;
+  var recent = orders.slice(0, 6);
+  if(!recent.length){
+    document.getElementById('queueTable').innerHTML = '<tbody><tr><td style="padding:10px 0" class="lede">'+t('anRecentOrdersEmpty')+'</td></tr></tbody>';
+  } else {
+    document.getElementById('queueTable').innerHTML =
+      '<thead><tr><th>'+(li===1?'القطعة':'Piece')+'</th><th>'+(li===1?'الكمية':'Qty')+'</th><th>'+(li===1?'الحالة':'Status')+'</th><th>'+(li===1?'التاريخ':'Date')+'</th></tr></thead>'+
+      '<tbody>'+recent.map(function(x){
+        var names = x.mine.map(function(it){ return it.name; }).join(', ');
+        var stIdx = orderStepIndex(x.order.status);
+        var stLab = t(ORDER_STEP_LABEL_KEY[x.order.status] || 'otStepReceived');
+        var d8 = x.order.created_at ? new Date(x.order.created_at).toLocaleDateString(li===1?'ar-SA':'en-US') : '';
+        return '<tr><th scope="row" style="font-weight:500">'+escapeHtml(names)+'</th><td>'+x.qty+'</td><td>'+stLab+'</td><td>'+d8+'</td></tr>';
+      }).join('')+'</tbody>';
+  }
 
+  /* Ratings — real, from her delivered + rated orders. */
   document.getElementById('anRateTitle').textContent = li===1?'التقييمات':'Ratings';
-  document.getElementById('anRateOf').textContent = li===1?'المتوسط من 36 تقييمًا':'average from 36 reviews';
-  var ratingRows = [[5,26],[4,7],[3,2],[2,1],[1,0]];
+  document.getElementById('anRateAvg').textContent = avgRating ? avgRating.toFixed(1) : '—';
+  document.getElementById('anRateOf').textContent = ratedOrders.length ? t('anRatingOf').replace('{n}', ratedOrders.length) : t('anRatingNone');
+  var ratingRows = [5,4,3,2,1].map(function(n){ return [n, ratedOrders.filter(function(x){ return x.order.rating===n; }).length]; });
+  var maxRating = Math.max.apply(null, ratingRows.map(function(r){ return r[1]; }).concat([1]));
   document.getElementById('ratingBars').innerHTML = ratingRows.map(function(r){
     var lab = r[0] + (r[0]===1 ? (li===1?' نجمة':' star') : (li===1?' نجوم':' stars'));
-    return '<div class="row-wrap"><div class="row"><span>'+lab+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/26*100)+'%"></div></div></div>';
+    return '<div class="row-wrap"><div class="row"><span>'+lab+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/maxRating*100)+'%"></div></div></div>';
   }).join('');
 
+  /* Latest reviews — real rating_comment text from her rated orders. */
   document.getElementById('anRevTitle').textContent = li===1?'أحدث التقييمات':'Latest reviews';
   document.getElementById('anRevCta').textContent = li===1?'كل التقييمات':'See all reviews';
-  document.getElementById('anRevCta').onclick = function(){ S.dtab=2; go('profile'); };
-  document.getElementById('revList').innerHTML = '<div style="padding-top:4px"><strong style="font-size:14.5px">'+t('pfNoReviews')+'</strong><div class="lede" style="font-size:13.5px">'+t('pfNoReviewsSub')+'</div></div>';
+  document.getElementById('anRevCta').onclick = function(){ S.dtab=1; go('profile'); };
+  var withComments = ratedOrders.filter(function(x){ return x.order.rating_comment && x.order.rating_comment.trim(); }).slice(0,4);
+  document.getElementById('revList').innerHTML = withComments.length
+    ? withComments.map(function(x){
+        return '<div class="review"><div>'+starsHtml(x.order.rating, 'var(--gold)')+'</div><p class="lede" style="font-size:13.5px; margin-block-start:4px">'+escapeHtml(x.order.rating_comment)+'</p></div>';
+      }).join('')
+    : '<div style="padding-top:4px"><strong style="font-size:14.5px">'+t('pfNoReviews')+'</strong><div class="lede" style="font-size:13.5px">'+t('pfNoReviewsSub')+'</div></div>';
 
-  document.getElementById('anBestTitle').textContent = li===1?'الأكثر مبيعًا هذا الشهر':'Best sellers this month';
-  var best = [[COLLECTIONS[0][0],14],[COLLECTIONS[1][0],11],[COLLECTIONS[2][0],8]];
-  document.getElementById('bestBars').innerHTML = best.map(function(r){
-    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/14*100)+'%"></div></div></div>';
-  }).join('');
+  /* Best sellers — her real products ranked by sold_count. */
+  document.getElementById('anBestTitle').textContent = t('anBestReal');
+  var best = products.filter(function(p){ return (p.sold_count||0) > 0; }).sort(function(a,b){ return (b.sold_count||0)-(a.sold_count||0); }).slice(0,5);
+  var maxSold = Math.max.apply(null, best.map(function(p){ return p.sold_count||0; }).concat([1]));
+  document.getElementById('bestBars').innerHTML = best.length
+    ? best.map(function(p){
+        return '<div class="row-wrap"><div class="row"><span>'+escapeHtml(p.name||'')+'</span><strong>'+p.sold_count+'</strong></div><div class="track"><div class="fill" style="width:'+((p.sold_count||0)/maxSold*100)+'%"></div></div></div>';
+      }).join('')
+    : '<p class="lede" style="font-size:13.5px">'+t('anBestEmpty')+'</p>';
 
-  document.getElementById('anAiTitle').textContent = li===1?'الأتيليه الذكي والصالون':'AI Atelier and the Salon';
-  var funnel = [[['AI concepts generated','تصاميم مولّدة بالذكاء الاصطناعي'],64],[['Shared with shoppers','تمت مشاركتها مع المتسوقات'],38],[['Approved by shoppers','اعتمدتها المتسوقات'],29]];
-  document.getElementById('funnelBars').innerHTML = funnel.map(function(r){
-    return '<div class="row-wrap"><div class="row"><span>'+r[0][li]+'</span><strong>'+r[1]+'</strong></div><div class="track"><div class="fill" style="width:'+(r[1]/64*100)+'%"></div></div></div>';
-  }).join('');
-  var extras = [['3h',['Average reply time','متوسط وقت الرد']],['1,240',['Profile views this month','زيارات الملف هذا الشهر']]];
-  document.getElementById('extraGrid').innerHTML = extras.map(function(k){ return '<div><span class="v">'+k[0]+'</span><span class="l">'+k[1][li]+'</span></div>'; }).join('');
+  /* D3: AI Atelier and the Salon aren't live yet for phase one, so their
+     numbers are removed from Insights rather than shown as sample data. */
+  var aiCard = document.getElementById('anAiTitle'); if(aiCard && aiCard.closest('.ins-card')) aiCard.closest('.ins-card').hidden = true;
+}
+function fetchDesignerInsightsData(cb){
+  if(!sb || !S.authUser){ cb({products:[], orders:[]}); return; }
+  Promise.all([
+    sb.from('designer_products').select('*').eq('designer_user_id', S.authUser.id),
+    sb.from('orders').select('*').order('created_at',{ascending:false})
+  ]).then(function(results){
+    var products = (results[0] && !results[0].error && results[0].data) || [];
+    var orders = (results[1] && !results[1].error && results[1].data) || [];
+    if(results[0] && results[0].error) console.error('fetch designer products for insights failed', results[0].error);
+    if(results[1] && results[1].error) console.error('fetch designer orders for insights failed', results[1].error);
+    cb({ products: products, orders: orders });
+  }).catch(function(e){ console.error('fetch designer insights data failed', e); cb({products:[], orders:[]}); });
 }
 
 /* ---------------- render: start-commission quiz (client onboarding) ---------------- */
@@ -2734,7 +3249,41 @@ S.theme = loadLocalJSON('showroom_theme', 'dark');
 
 function homeDesignerFor(idx){ return DESIGNERS[idx % DESIGNERS.length]; }
 function pieceKey(ctx, list, idx){ return ctx + '|' + list + '|' + idx; }
+/* D4/C1: a real designer's own published products, loaded from
+   designer_products and cached in memory so resolvePieceKey (used
+   everywhere — cards, cart, likes, viewed) can stay synchronous. */
+function realProductPieceKey(productId){ return 'rp|'+productId; }
+function ensureRealProductsFor(uid, cb){
+  if(!uid){ if(cb) cb([]); return; }
+  if(S.realProductsCache[uid]){ if(cb) cb(S.realProductsCache[uid]); return; }
+  if(!sb){ S.realProductsCache[uid] = []; if(cb) cb([]); return; }
+  sb.from('designer_products').select('*').eq('designer_user_id', uid).eq('status','published')
+    .order('created_at',{ascending:false}).then(function(res){
+      var rows = (res && res.error) ? [] : ((res && res.data) || []);
+      if(res && res.error) console.error('fetch real products failed', res.error);
+      S.realProductsCache[uid] = rows;
+      rows.forEach(function(p){ S.realProductsById[String(p.id)] = p; });
+      if(cb) cb(rows);
+    }).catch(function(e){ console.error('fetch real products failed', e); S.realProductsCache[uid] = []; if(cb) cb([]); });
+}
+function realProductToItem(p){
+  var name = p.name || (li===1?'قطعة':'Piece');
+  var subtitle = p.collection || p.fabric || '';
+  var dash = li===1 ? '\u2014' : '\u2014'; // em dash: shown when the designer hasn't filled a field in yet
+  var pair = function(v){ return v ? [v,v] : [dash,dash]; };
+  return [[name,name], [subtitle,subtitle], {}, p.image_url || PH.silk, p.price || null,
+    { fabric: pair(p.fabric), colour: pair(p.colour), sizes: pair(p.sizes),
+      description: pair(p.description), care: pair(p.care_instructions), delivery: pair(p.delivery_time) }];
+}
 function resolvePieceKey(key){
+  if(key.indexOf('rp|') === 0){
+    var pid = key.slice(3);
+    var p = S.realProductsById[pid];
+    if(!p) return null;
+    var rd; allDesigners().forEach(function(x){ if(x.real && String(x.uid) === String(p.designer_user_id)) rd = x; });
+    if(!rd) return null;
+    return { item: realProductToItem(p), designer: rd, list: 'realproduct', idx: pid, product: p };
+  }
   var parts = key.split('|');
   var ctx = parts[0], list = parts[1], idx = Number(parts[2]);
   var items = list === 'bespoke' ? BESPOKE : COLLECTIONS;
@@ -2747,13 +3296,26 @@ function resolvePieceKey(key){
 }
 function isPieceLiked(key){ return !!S.pieceLikes[key]; }
 function toggleLike(key){
-  if(S.pieceLikes[key]) delete S.pieceLikes[key]; else S.pieceLikes[key] = true;
+  var wasLiked = !!S.pieceLikes[key];
+  if(wasLiked) delete S.pieceLikes[key]; else S.pieceLikes[key] = true;
   saveLocalJSON('showroom_likes', S.pieceLikes);
   syncLikeToSupabase(key, !!S.pieceLikes[key]);
+  /* D5: count a like against a real designer product's Insights. */
+  if(!wasLiked && key.indexOf('rp|') === 0) bumpRealProductCounter(key.slice(3), 'likes_count');
 }
 function recordViewed(key){
+  var wasMostRecent = S.viewedPieces[0] === key;
   S.viewedPieces = [key].concat(S.viewedPieces.filter(function(k){ return k !== key; })).slice(0, 12);
   saveLocalJSON('showroom_viewed', S.viewedPieces);
+  /* D5: count a view against a real designer product's Insights (not a
+     re-view of the piece she's already looking at). */
+  if(!wasMostRecent && key.indexOf('rp|') === 0) bumpRealProductCounter(key.slice(3), 'views_count');
+}
+function bumpRealProductCounter(productId, counter, qty){
+  if(!sb) return;
+  sb.rpc('bump_product_counter', { p_product_id: productId, p_counter: counter, p_qty: qty || 1 }).then(function(res){
+    if(res && res.error) console.error('bump product counter failed', res.error);
+  }).catch(function(e){ console.error('bump product counter failed', e); });
 }
 function syncLikeToSupabase(key, liked){
   if(!sb || !S.loggedIn || S.role === 'designer' || !S.authUser) return;
@@ -2798,10 +3360,14 @@ function cartSubtotal(){
 function isInCart(key){ return !!S.cart[key]; }
 function addToCart(key){
   var r = resolvePieceKey(key);
-  if(!r || r.list !== 'collections' || !r.item[4]) return; // only priced, ready pieces are buyable right now
-  if(S.cart[key]) delete S.cart[key]; else S.cart[key] = 1;
+  if(!r || (r.list !== 'collections' && r.list !== 'realproduct') || !r.item[4]) return; // only priced, ready pieces are buyable right now
+  var wasInCart = !!S.cart[key];
+  if(wasInCart) delete S.cart[key]; else S.cart[key] = 1;
   saveLocalJSON('showroom_cart', S.cart);
   updateCartBadge();
+  /* D5: count a real designer product's cart-adds for her Insights. Only
+     counts the add, not the remove, and only for her own products. */
+  if(!wasInCart && r.list === 'realproduct') bumpRealProductCounter(r.product.id, 'cart_adds_count');
 }
 function setCartQty(key, qty){
   if(!S.cart[key]) return;
@@ -2822,7 +3388,7 @@ function updateCartBadge(){
   b.textContent = n > 9 ? '9+' : String(n);
 }
 function submitOrder(){
-  if(!sb) return Promise.resolve();
+  if(!sb) return Promise.resolve(null);
   var items = Object.keys(S.cart).map(function(k){
     var r = resolvePieceKey(k);
     if(!r) return null;
@@ -2836,17 +3402,101 @@ function submitOrder(){
     shipping_phone: S.cartPhone.trim() || null,
     shipping_city: CITIES[S.cartCity] ? CITIES[S.cartCity][0] : null,
     shipping_address: S.cartAddress.trim() || null,
-    status: 'pending_payment',
+    status: 'received', // C5: the 6-step order progress pipeline starts here
     lang: li===1?'ar':'en'
-  }).then(function(res){
-    if(res && res.error) console.error('Supabase insert error (orders):', res.error);
-  }).catch(function(e){ console.error('Supabase insert failed (orders):', e); });
+  }).select().single().then(function(res){
+    if(res && res.error){ console.error('Supabase insert error (orders):', res.error); return null; }
+    /* D5: a sale against a real designer product counts toward her
+       Insights straight away. */
+    items.forEach(function(it){
+      if(it.piece_key.indexOf('rp|') === 0) bumpRealProductCounter(it.piece_key.slice(3), 'sold_count', it.qty);
+    });
+    return (res && res.data) || null;
+  }).catch(function(e){ console.error('Supabase insert failed (orders):', e); return null; });
+}
+/* ---- C5: the 6-step order progress tracker, shared by the "Order
+   received" screen and My account → My orders ---- */
+var ORDER_STEP_KEYS = ['received','confirming','payment_confirmed','preparing','out_for_delivery','delivered'];
+var ORDER_STEP_LABEL_KEY = { received:'otStepReceived', confirming:'otStepConfirming', payment_confirmed:'otStepPayment', preparing:'otStepPreparing', out_for_delivery:'otStepOut', delivered:'otStepDelivered' };
+function orderStepIndex(status){
+  var i = ORDER_STEP_KEYS.indexOf(status);
+  return i < 0 ? 0 : i;
+}
+function orderStepDateCol(key){
+  return { received:'received_at', confirming:'confirmed_at', payment_confirmed:'payment_confirmed_at', preparing:'preparing_at', out_for_delivery:'out_for_delivery_at', delivered:'delivered_at' }[key];
+}
+function orderTrackerHtml(order){
+  var curIdx = orderStepIndex(order.status);
+  var steps = [
+    ['received', t('otStepReceived'), t('otStepReceivedNext')],
+    ['confirming', t('otStepConfirming'), t('otStepConfirmingNext')],
+    ['payment_confirmed', t('otStepPayment'), t('otStepPaymentNext')],
+    ['preparing', t('otStepPreparing'), t('otStepPreparingNext')],
+    ['out_for_delivery', t('otStepOut'), t('otStepOutNext')],
+    ['delivered', t('otStepDelivered'), t('otStepDeliveredNext')]
+  ];
+  return '<div class="order-tracker">' + steps.map(function(s,i){
+    var state = i < curIdx ? 'ot-done' : (i === curIdx ? 'ot-current' : 'ot-upcoming');
+    var dateVal = order[orderStepDateCol(s[0])];
+    var dateStr = (i <= curIdx && dateVal) ? String(dateVal).slice(0,10) : '';
+    var nextLine = state === 'ot-current' ? s[2] : '';
+    var extra = '';
+    if(s[0]==='out_for_delivery' && state!=='ot-upcoming' && order.tracking_number){
+      extra += '<span class="ot-extra">'+t('otTracking')+': '+order.tracking_number+(order.courier_name?' \u00b7 '+order.courier_name:'')+'</span>';
+    }
+    if(s[0]==='payment_confirmed' && state!=='ot-upcoming' && order.expected_delivery_date){
+      extra += '<span class="ot-extra">'+t('otExpected')+': '+String(order.expected_delivery_date).slice(0,10)+'</span>';
+    }
+    return '<div class="ot-step '+state+'">'+
+      '<span class="ot-dot" aria-hidden="true"></span>'+
+      '<div class="ot-body"><strong>'+s[1]+'</strong>'+
+      (dateStr ? '<span class="ot-date">'+dateStr+'</span>' : '')+
+      (nextLine ? '<span class="ot-next">'+nextLine+'</span>' : '')+
+      extra+
+      '</div></div>';
+  }).join('') + '</div>';
+}
+function orderRatingHtml(order){
+  if(order.status !== 'delivered') return '';
+  if(order.rating){
+    return '<div class="lede" style="font-size:13px; margin-block-start:10px">'+t('otRateThanks')+' '+'\u2605'.repeat(order.rating)+'</div>';
+  }
+  var draft = S.myOrdersRatingDraft[order.id] || 0;
+  return '<div class="order-rate" data-rate-order="'+order.id+'" style="margin-block-start:14px; padding-top:14px; border-top:1px solid var(--line)">'+
+    '<strong style="font-size:14px; display:block">'+t('otRatePrompt')+'</strong>'+
+    '<span class="lede" style="font-size:12.5px">'+t('otRateSub')+'</span>'+
+    '<div class="order-rate-stars" style="margin-block:8px; font-size:22px; letter-spacing:4px; cursor:pointer">'+
+      [1,2,3,4,5].map(function(n){ return '<span data-star="'+n+'" style="color:'+(n<=draft?'var(--gold)':'var(--line)')+'">\u2605</span>'; }).join('')+
+    '</div>'+
+    '<button type="button" class="btn btn-gold" data-submit-rating style="min-height:36px; padding:0 16px; font-size:13px" '+(draft?'':'disabled')+'>'+t('otRateSubmit')+'</button>'+
+  '</div>';
+}
+function wireOrderRating(containerEl, order){
+  var box = containerEl.querySelector('[data-rate-order="'+order.id+'"]');
+  if(!box) return;
+  box.querySelectorAll('[data-star]').forEach(function(starEl){
+    starEl.onclick = function(){
+      S.myOrdersRatingDraft[order.id] = Number(starEl.dataset.star);
+      renderMyOrders();
+    };
+  });
+  var submitBtn = box.querySelector('[data-submit-rating]');
+  if(submitBtn) submitBtn.onclick = function(){
+    var stars = S.myOrdersRatingDraft[order.id];
+    if(!stars || !sb) return;
+    submitBtn.disabled = true;
+    sb.from('orders').update({ rating: stars }).eq('id', order.id).then(function(res){
+      if(res && res.error){ console.error('submit order rating failed', res.error); submitBtn.disabled = false; return; }
+      order.rating = stars;
+      renderMyOrders();
+    }).catch(function(e){ console.error('submit order rating failed', e); submitBtn.disabled = false; });
+  };
 }
 function pieceCardHtml(key, tagText){
   var resolved = resolvePieceKey(key);
   if(!resolved) return '';
   var p = resolved.item, liked = isPieceLiked(key);
-  var buyable = resolved.list === 'collections' && p[4];
+  var buyable = (resolved.list === 'collections' || resolved.list === 'realproduct') && p[4];
   var footHtml = buyable
     ? '<span class="piece-price">'+formatSAR(p[4])+'</span>'+
       '<button type="button" class="piece-cart-btn" data-cart-key="'+key+'" aria-pressed="'+isInCart(key)+'">'+(isInCart(key) ? t('pieceInCart') : t('pieceAddCart'))+'</button>'
@@ -2865,11 +3515,14 @@ function wirePieceCards(containerEl){
       var resolved = resolvePieceKey(key);
       if(!resolved) return;
       recordViewed(key);
-      var dtabForKey = resolved.list === 'bespoke' ? 1 : 0;
-      var alreadyThere = S.screen === 'profile' && S.designer === resolved.designer.id && S.dtab === dtabForKey;
-      if(alreadyThere) return; // she's already looking at this exact grid — don't re-navigate or scroll
-      S.designer = resolved.designer.id; S.dtab = dtabForKey;
-      go('profile');
+      /* C1: clicking a piece anywhere (home collections, a designer's
+         page, My account likes, Recently viewed) opens the full-screen
+         product page, not the designer's page. */
+      if(S.screen === 'product' && S.productKey === key) return;
+      S.productKey = key;
+      S.productBackTarget = (S.screen === 'profile') ? 'profile' : (S.screen === 'account' ? 'account' : 'home');
+      S.pdJustAdded = false;
+      go('product');
     }
     function isActionTarget(el){ return !!(el.closest('.piece-like') || el.closest('.piece-cart-btn')); }
     card.addEventListener('click', function(e){ if(!isActionTarget(e.target)) openPiece(); });
@@ -2905,7 +3558,481 @@ function wirePieceCards(containerEl){
     btn.addEventListener('click', function(e){ e.stopPropagation(); requireAuth(function(){ go('start'); }); });
   });
 }
+/* ---------------- C1: full-screen product detail page ---------------- */
+function renderProductDetail(){
+  var resolved = resolvePieceKey(S.productKey);
+  if(!resolved){ go('home'); return; }
+  var p = resolved.item, d = resolved.designer, details = p[5] || {};
+  var liked = isPieceLiked(S.productKey);
+  var buyable = (resolved.list === 'collections' || resolved.list === 'realproduct') && p[4];
+
+  document.getElementById('pdBackBtn').textContent = t('pdBack');
+  document.getElementById('pdBackBtn').onclick = function(){
+    if(S.productBackTarget === 'profile'){ S.designer = d.id; S.dtab = 0; go('profile'); }
+    else go(S.productBackTarget || 'home');
+  };
+
+  var img = document.getElementById('pdGalleryImg');
+  img.src = photo(p[3], 900, 1100);
+  img.alt = p[0][li];
+
+  document.getElementById('pdTag').textContent = li===1?'مجموعة':'Collection';
+  document.getElementById('pdName').textContent = p[0][li];
+  document.getElementById('pdCollection').textContent = p[1][li];
+  var dlink = document.getElementById('pdDesignerLink');
+  dlink.textContent = d.no;
+  dlink.onclick = function(){ S.designer = d.id; S.dtab = 0; go('profile'); };
+
+  document.getElementById('pdPriceWrap').hidden = !buyable;
+  if(buyable) document.getElementById('pdPrice').textContent = formatSAR(p[4]);
+
+  document.getElementById('pdFabricL').textContent = t('pdFabricL');
+  document.getElementById('pdColourL').textContent = t('pdColourL');
+  document.getElementById('pdSizesL').textContent = t('pdSizesL');
+  document.getElementById('pdDeliveryL').textContent = t('pdDeliveryL');
+  document.getElementById('pdCareL').textContent = t('pdCareL');
+  document.getElementById('pdFabric').textContent = details.fabric ? details.fabric[li] : '';
+  document.getElementById('pdColour').textContent = details.colour ? details.colour[li] : '';
+  document.getElementById('pdSizes').textContent = details.sizes ? details.sizes[li] : '';
+  document.getElementById('pdDelivery').textContent = details.delivery ? details.delivery[li] : '';
+  document.getElementById('pdDescription').textContent = details.description ? details.description[li] : '';
+  document.getElementById('pdCare').textContent = details.care ? details.care[li] : '';
+
+  var likeBtn = document.getElementById('pdLikeBtn');
+  likeBtn.innerHTML = HEART_ICON;
+  likeBtn.setAttribute('aria-pressed', liked);
+  likeBtn.setAttribute('aria-label', t('pdLikeLabel'));
+  likeBtn.onclick = function(){ requireAuth(function(){ toggleLike(S.productKey); renderProductDetail(); }); };
+
+  var addBtn = document.getElementById('pdAddCartBtn');
+  var addedPane = document.getElementById('pdAddedPane');
+  addedPane.hidden = !S.pdJustAdded;
+  addBtn.hidden = !buyable || !!S.pdJustAdded;
+  if(buyable){
+    addBtn.textContent = isInCart(S.productKey) ? t('pieceInCart') : t('pdAddCart');
+    addBtn.onclick = function(){
+      requireAuth(function(){
+        addToCart(S.productKey);
+        S.pdJustAdded = true;
+        renderProductDetail();
+      });
+    };
+  }
+  document.getElementById('pdAddedTitle').textContent = t('pdAddedTitle');
+  document.getElementById('pdViewCartBtn').textContent = t('pdViewCart');
+  document.getElementById('pdViewCartBtn').onclick = function(){ go('cart'); };
+  document.getElementById('pdKeepBrowsingBtn').textContent = t('pdKeepBrowsing');
+  document.getElementById('pdKeepBrowsingBtn').onclick = function(){ S.pdJustAdded = false; renderProductDetail(); };
+}
+/* ---------------- D4: My profile (designer) — Profile tab + My products ---------------- */
+function fetchMyProducts(cb){
+  if(!sb || !S.authUser){ if(cb) cb([]); return; }
+  sb.from('designer_products').select('*').eq('designer_user_id', S.authUser.id).order('created_at',{ascending:false})
+    .then(function(res){
+      if(res && res.error){ console.error('fetch my products failed', res.error); if(cb) cb([]); return; }
+      if(cb) cb((res && res.data) || []);
+    }).catch(function(e){ console.error('fetch my products failed', e); if(cb) cb([]); });
+}
+function invalidateMyPublicProducts(){
+  if(S.authUser) delete S.realProductsCache[S.authUser.id];
+}
+function openProductEditor(product){
+  S.myProductsEditingId = product ? product.id : null;
+  S.myProductDraft = product ? Object.assign({}, product) : { name:'', price:'', collection:'', fabric:'', colour:'', sizes:'', delivery_time:'', image_url:'', description:'', care_instructions:'', source_instagram_url:'' };
+  S.mpTab = 'products';
+  renderMyProfile();
+}
+function saveProductDraft(){
+  var get = function(id){ return document.getElementById(id).value.trim(); };
+  var name = get('mpPName'), price = get('mpPPrice'), image = get('mpPImage');
+  var warn = document.getElementById('mpPWarn');
+  if(!name || !price || !image){ warn.hidden = false; warn.textContent = t('mpPWarnRequired'); return; }
+  warn.hidden = true;
+  var patch = {
+    name: name, price: Number(price) || null, collection: get('mpPCollection') || null,
+    fabric: get('mpPFabric') || null, colour: get('mpPColour') || null, sizes: get('mpPSizes') || null,
+    delivery_time: get('mpPDelivery') || null, image_url: image,
+    description: get('mpPDescription') || null, care_instructions: get('mpPCare') || null,
+    source_instagram_url: get('mpPInstagram') || null
+  };
+  var btn = document.getElementById('mpPSaveBtn'); btn.disabled = true;
+  if(S.myProductsEditingId){
+    sb.from('designer_products').update(patch).eq('id', S.myProductsEditingId).then(function(res){
+      btn.disabled = false;
+      if(res && res.error){ console.error('update product failed', res.error); return; }
+      invalidateMyPublicProducts();
+      S.myProductsEditingId = null; S.myProductDraft = null; S.myProducts = null;
+      renderMyProfile();
+    }).catch(function(e){ console.error('update product failed', e); btn.disabled = false; });
+  } else {
+    patch.designer_user_id = S.authUser.id; patch.status = 'draft';
+    sb.from('designer_products').insert(patch).then(function(res){
+      btn.disabled = false;
+      if(res && res.error){ console.error('insert product failed', res.error); return; }
+      S.myProductsEditingId = null; S.myProductDraft = null; S.myProducts = null;
+      renderMyProfile();
+    }).catch(function(e){ console.error('insert product failed', e); btn.disabled = false; });
+  }
+}
+function setProductStatus(id, status){
+  var patch = { status: status };
+  if(status === 'published') patch.published_at = new Date().toISOString();
+  if(status === 'hidden') patch.hidden_at = new Date().toISOString();
+  sb.from('designer_products').update(patch).eq('id', id).then(function(res){
+    if(res && res.error){ console.error('update product status failed', res.error); return; }
+    invalidateMyPublicProducts();
+    S.myProducts = null;
+    renderMyProfile();
+  }).catch(function(e){ console.error('update product status failed', e); });
+}
+function removeMyProduct(id){
+  sb.from('designer_products').delete().eq('id', id).then(function(res){
+    if(res && res.error){ console.error('remove product failed', res.error); return; }
+    invalidateMyPublicProducts();
+    S.myProducts = null;
+    renderMyProfile();
+  }).catch(function(e){ console.error('remove product failed', e); });
+}
+function renderMyProfile(){
+  if(!S.designerApp && !S.designerAppLoading){
+    S.designerAppLoading = true;
+    fetchMyDesignerApplication(function(row){
+      S.designerApp = row || {};
+      S.dashTasksDone = (row && row.tasks_done) || {};
+      S.designerAppLoading = false;
+      if(row && row.deleted_at){ go('restoreAccount'); return; }
+      if(S.screen === 'myprofile') renderMyProfile();
+    });
+    return; // nothing to show until her application loads (a beat, at most)
+  }
+  document.getElementById('mpEyebrow').textContent = li===1?'حسابي':'My account';
+  document.getElementById('mpTitle').textContent = t('mpTitle');
+  document.getElementById('mpSub').textContent = t('mpSub');
+
+  var tabs = [['profile', t('mpTabProfile')], ['products', t('mpTabProducts')], ['settings', t('mpTabSettings')]];
+  document.getElementById('mpTabs').innerHTML = tabs.map(function(tb){
+    return '<button type="button" class="tab" role="tab" aria-selected="'+(S.mpTab===tb[0])+'" data-mptab="'+tb[0]+'">'+tb[1]+'</button>';
+  }).join('');
+  document.querySelectorAll('#mpTabs [data-mptab]').forEach(function(b){
+    b.addEventListener('click', function(){ S.mpTab = b.dataset.mptab; S.myProductsEditingId=null; S.myProductDraft=null; S.mpDeleteStep='intro'; S.mpDeleteCodeWarn=false; renderMyProfile(); });
+  });
+
+  var profilePane = document.getElementById('mpProfilePane');
+  var productsPane = document.getElementById('mpProductsPane');
+  var editorPane = document.getElementById('mpProductEditPane');
+  var settingsPane = document.getElementById('mpSettingsPane');
+  var showEditor = S.mpTab === 'products' && S.myProductDraft !== null;
+  profilePane.hidden = S.mpTab !== 'profile';
+  productsPane.hidden = !(S.mpTab === 'products' && !showEditor);
+  editorPane.hidden = !showEditor;
+  settingsPane.hidden = S.mpTab !== 'settings';
+  if(S.mpTab === 'settings'){ renderAccountSettings(); }
+
+  var app = S.designerApp || {};
+  if(S.mpTab === 'profile'){
+    var viewEl = document.getElementById('mpProfileView'), editEl = document.getElementById('mpProfileEdit');
+    viewEl.hidden = S.mpEditingApp; editEl.hidden = !S.mpEditingApp;
+    document.getElementById('mpPortrait').src = photo(PH.hands, 160, 160);
+    document.getElementById('mpViewName').textContent = app.name || (S.authUser && S.authUser.name) || '';
+    document.getElementById('mpViewMeta').textContent = (app.city||'') + (app.specialty ? ' \u00b7 '+app.specialty : '');
+    document.getElementById('mpViewBio').textContent = app.about || (li===1?'لم تتم إضافة نبذة بعد.':'No bio added yet.');
+    document.getElementById('mpEditBtn').textContent = t('mpEditBtn');
+    document.getElementById('mpEditBtn').onclick = function(){ S.mpEditingApp = true; renderMyProfile(); };
+    document.getElementById('mpFieldNameL').textContent = t('mpFieldNameL');
+    document.getElementById('mpFieldCityL').textContent = t('mpFieldCityL');
+    document.getElementById('mpFieldSpecL').textContent = t('mpFieldSpecL');
+    document.getElementById('mpFieldYearsL').textContent = t('mpFieldYearsL');
+    document.getElementById('mpFieldAboutL').textContent = t('mpFieldAboutL');
+    document.getElementById('mpCancelBtn').textContent = t('mpCancelBtn');
+    document.getElementById('mpSaveBtn').textContent = t('mpSaveBtn');
+    if(S.mpEditingApp){
+      document.getElementById('mpEditName').value = app.name || '';
+      var citySel = document.getElementById('mpEditCity');
+      citySel.innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+((app.city===c[0])?'selected':'')+'>'+c[li]+'</option>'; }).join('');
+      document.getElementById('mpEditSpec').value = app.specialty || '';
+      document.getElementById('mpEditYears').value = app.years_experience || '';
+      document.getElementById('mpEditAbout').value = app.about || '';
+      document.getElementById('mpCancelBtn').onclick = function(){ S.mpEditingApp = false; renderMyProfile(); };
+      document.getElementById('mpSaveBtn').onclick = function(){
+        var patch = {
+          name: document.getElementById('mpEditName').value.trim() || null,
+          city: CITIES[Number(document.getElementById('mpEditCity').value)][0],
+          specialty: document.getElementById('mpEditSpec').value.trim() || null,
+          years_experience: document.getElementById('mpEditYears').value || null,
+          about: document.getElementById('mpEditAbout').value.trim() || null
+        };
+        sb.from('designer_applications').update(patch).eq('id', app.id).then(function(res){
+          if(res && res.error){ console.error('update designer profile failed', res.error); return; }
+          S.designerApp = Object.assign({}, app, patch);
+          S.mpEditingApp = false;
+          loadRealDesigners();
+          renderMyProfile();
+        }).catch(function(e){ console.error('update designer profile failed', e); });
+      };
+    }
+  }
+
+  if(S.mpTab === 'products' && !showEditor){
+    var filters = ['all','draft','published','hidden'];
+    document.getElementById('mpFilterTabs').innerHTML = filters.map(function(f){
+      var lab = f==='all' ? t('mpFilterAll') : t('mpStatus'+f.charAt(0).toUpperCase()+f.slice(1));
+      return '<button type="button" class="tab" role="tab" aria-selected="'+(S.myProductsFilter===f)+'" data-mpfilter="'+f+'">'+lab+'</button>';
+    }).join('');
+    document.querySelectorAll('#mpFilterTabs [data-mpfilter]').forEach(function(b){
+      b.addEventListener('click', function(){ S.myProductsFilter = b.dataset.mpfilter; renderMyProfile(); });
+    });
+    document.getElementById('mpAddBtn').textContent = t('mpAddBtn');
+    document.getElementById('mpAddBtn').onclick = function(){ openProductEditor(null); };
+    document.getElementById('mpSyncBtn').textContent = t('mpSyncBtn');
+    document.getElementById('mpSyncBtn').disabled = true;
+    document.getElementById('mpSyncNote').textContent = t('mpSyncNote');
+
+    var loadingEl = document.getElementById('mpProductsLoading'), emptyEl = document.getElementById('mpProductsEmpty'), listEl = document.getElementById('mpProductsList');
+    emptyEl.textContent = t('mpProductsEmpty');
+    loadingEl.textContent = t('mpProductsLoading');
+    if(S.myProducts === null && !S.myProductsLoading){
+      S.myProductsLoading = true;
+      loadingEl.hidden = false; emptyEl.hidden = true; listEl.innerHTML = '';
+      fetchMyProducts(function(rows){
+        S.myProductsLoading = false; S.myProducts = rows;
+        if(S.screen==='myprofile') renderMyProfile();
+      });
+    } else if(S.myProductsLoading){
+      loadingEl.hidden = false; emptyEl.hidden = true; listEl.innerHTML = '';
+    } else {
+      loadingEl.hidden = true;
+      var all = S.myProducts || [];
+      var shown = S.myProductsFilter === 'all' ? all : all.filter(function(p){ return p.status === S.myProductsFilter; });
+      emptyEl.hidden = shown.length > 0;
+      listEl.innerHTML = shown.map(function(p){
+        var statusLab = t('mpStatus'+p.status.charAt(0).toUpperCase()+p.status.slice(1));
+        var actions = '<button type="button" class="btn btn-ghost" data-mp-edit="'+p.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('mpEditProductBtn')+'</button>';
+        if(p.status !== 'published') actions += '<button type="button" class="btn btn-gold" data-mp-publish="'+p.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('mpPublishBtn')+'</button>';
+        if(p.status === 'published') actions += '<button type="button" class="btn btn-ghost" data-mp-hide="'+p.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('mpHideBtn')+'</button>';
+        if(p.status === 'hidden') actions += '<button type="button" class="btn btn-ghost" data-mp-show="'+p.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px">'+t('mpShowBtn')+'</button>';
+        actions += '<button type="button" class="btn btn-ghost" data-mp-remove="'+p.id+'" style="min-height:34px; padding:0 12px; font-size:12.5px; color:var(--mark)">'+t('mpRemoveBtn')+'</button>';
+        return '<div class="ins-card" style="flex-direction:row; align-items:center; gap:16px; flex-wrap:wrap">'+
+          '<img src="'+photo(p.image_url||PH.silk,120,150)+'" alt="" style="width:64px; height:80px; object-fit:cover; border-radius:8px; flex:none">'+
+          '<div style="flex:1 1 200px; min-width:0"><strong style="font-size:14.5px">'+escapeHtml(p.name||'')+'</strong>'+
+            '<div class="lede" style="font-size:12.5px">'+formatSAR(p.price||0)+' \u00b7 <span class="badge" style="font-size:11px">'+statusLab+'</span></div></div>'+
+          '<div style="display:flex; gap:8px; flex-wrap:wrap">'+actions+'</div>'+
+        '</div>';
+      }).join('');
+      listEl.querySelectorAll('[data-mp-edit]').forEach(function(b){ b.onclick = function(){ var p = all.find(function(x){return String(x.id)===b.dataset.mpEdit;}); openProductEditor(p); }; });
+      listEl.querySelectorAll('[data-mp-publish]').forEach(function(b){ b.onclick = function(){ if(window.confirm(t('mpPublishConfirm'))) setProductStatus(b.dataset.mpPublish, 'published'); }; });
+      listEl.querySelectorAll('[data-mp-hide]').forEach(function(b){ b.onclick = function(){ setProductStatus(b.dataset.mpHide, 'hidden'); }; });
+      listEl.querySelectorAll('[data-mp-show]').forEach(function(b){ b.onclick = function(){ setProductStatus(b.dataset.mpShow, 'published'); }; });
+      listEl.querySelectorAll('[data-mp-remove]').forEach(function(b){ b.onclick = function(){ if(window.confirm(t('mpRemoveConfirm'))) removeMyProduct(b.dataset.mpRemove); }; });
+    }
+  }
+
+  if(showEditor){
+    var d = S.myProductDraft;
+    document.getElementById('mpEditProductTitle').textContent = S.myProductsEditingId ? t('mpEditProductTitle') : t('mpAddProductTitle');
+    document.getElementById('mpFPNameL').textContent = t('mpFPNameL');
+    document.getElementById('mpFPPriceL').textContent = t('mpFPPriceL');
+    document.getElementById('mpFPCollectionL').textContent = t('mpFPCollectionL');
+    document.getElementById('mpFPFabricL').textContent = t('mpFPFabricL');
+    document.getElementById('mpFPColourL').textContent = t('mpFPColourL');
+    document.getElementById('mpFPSizesL').textContent = t('mpFPSizesL');
+    document.getElementById('mpFPDeliveryL').textContent = t('mpFPDeliveryL');
+    document.getElementById('mpFPImageL').textContent = t('mpFPImageL');
+    document.getElementById('mpFPDescriptionL').textContent = t('mpFPDescriptionL');
+    document.getElementById('mpFPCareL').textContent = t('mpFPCareL');
+    document.getElementById('mpFPInstagramL').textContent = t('mpFPInstagramL');
+    document.getElementById('mpPName').value = d.name || '';
+    document.getElementById('mpPPrice').value = d.price || '';
+    document.getElementById('mpPCollection').value = d.collection || '';
+    document.getElementById('mpPFabric').value = d.fabric || '';
+    document.getElementById('mpPColour').value = d.colour || '';
+    document.getElementById('mpPSizes').value = d.sizes || '';
+    document.getElementById('mpPDelivery').value = d.delivery_time || '';
+    document.getElementById('mpPImage').value = d.image_url || '';
+    document.getElementById('mpPDescription').value = d.description || '';
+    document.getElementById('mpPCare').value = d.care_instructions || '';
+    document.getElementById('mpPInstagram').value = d.source_instagram_url || '';
+    document.getElementById('mpPCancelBtn').textContent = t('mpCancelBtn');
+    document.getElementById('mpPSaveBtn').textContent = t('mpSaveBtn');
+    document.getElementById('mpPCancelBtn').onclick = function(){ S.myProductsEditingId=null; S.myProductDraft=null; renderMyProfile(); };
+    document.getElementById('mpPSaveBtn').onclick = saveProductDraft;
+  }
+}
+/* ---- D6: delete my account ---- */
+function renderAccountSettings(){
+  document.getElementById('mpDangerTitle').textContent = t('mpDangerTitle');
+  document.getElementById('mpDangerBody').textContent = t('mpDangerBody');
+  document.getElementById('mpDangerPoint1').textContent = t('mpDangerPoint1');
+  document.getElementById('mpDangerPoint2').textContent = t('mpDangerPoint2');
+  document.getElementById('mpDangerPoint3').textContent = t('mpDangerPoint3');
+  document.getElementById('mpDeleteStartBtn').textContent = t('mpDeleteStartBtn');
+  document.getElementById('mpDangerBlockedMsg').textContent = t('mpDangerBlockedMsg');
+  document.getElementById('mpDangerCodeMsg').textContent = t('mpDangerCodeMsg');
+  document.getElementById('mpDangerCodeL').textContent = t('mpDangerCodeL');
+  document.getElementById('mpDangerCodeWarn').textContent = t('mpDangerCodeWarn');
+  document.getElementById('mpDangerCancelBtn').textContent = t('mpDangerCancelBtn');
+  document.getElementById('mpDangerConfirmBtn').textContent = t('mpDangerConfirmBtn');
+  document.getElementById('mpDangerDoneMsg').textContent = t('mpDangerDoneMsg');
+
+  document.getElementById('mpDangerIntro').hidden = S.mpDeleteStep !== 'intro';
+  document.getElementById('mpDangerBlocked').hidden = S.mpDeleteStep !== 'blocked';
+  document.getElementById('mpDangerCode').hidden = S.mpDeleteStep !== 'code';
+  document.getElementById('mpDangerDone').hidden = S.mpDeleteStep !== 'done';
+  document.getElementById('mpDangerCodeWarn').hidden = !S.mpDeleteCodeWarn;
+
+  document.getElementById('mpDeleteStartBtn').onclick = function(){
+    if(S.mpDeleteBusy) return;
+    S.mpDeleteBusy = true;
+    fetchMyOpenOrders(function(hasOpen){
+      S.mpDeleteBusy = false;
+      S.mpDeleteStep = hasOpen ? 'blocked' : 'code';
+      renderAccountSettings();
+      if(S.mpDeleteStep === 'code') sendAccountDeleteCode(S.authUser.email, function(){});
+    });
+  };
+  document.getElementById('mpDangerCancelBtn').onclick = function(){ S.mpDeleteStep = 'intro'; S.mpDeleteCodeWarn = false; renderAccountSettings(); };
+  document.getElementById('mpDangerConfirmBtn').onclick = function(){
+    if(S.mpDeleteBusy) return;
+    var code = document.getElementById('mpDangerCodeInput').value.trim();
+    if(!code) return;
+    S.mpDeleteBusy = true;
+    verifyAccountDeleteCode(S.authUser.email, code, function(ok){
+      if(!ok){ S.mpDeleteBusy = false; S.mpDeleteCodeWarn = true; renderAccountSettings(); return; }
+      performAccountDeletion(function(){
+        S.mpDeleteBusy = false;
+        S.mpDeleteStep = 'done';
+        renderAccountSettings();
+      });
+    });
+  };
+}
+function fetchMyOpenOrders(cb){
+  /* "Open" = any order containing one of her own products that hasn't
+     reached the final delivered step yet (C5's 6-step pipeline). */
+  if(!sb || !S.authUser){ cb(false); return; }
+  sb.from('designer_products').select('id').eq('designer_user_id', S.authUser.id).then(function(pres){
+    var ids = ((pres && pres.data) || []).map(function(p){ return String(p.id); });
+    if(!ids.length){ cb(false); return; }
+    sb.from('orders').select('*').then(function(ores){
+      var orders = (ores && ores.data) || [];
+      var hasOpen = orders.some(function(o){
+        if(o.status === 'delivered') return false;
+        return (o.items||[]).some(function(it){ return it.piece_key && it.piece_key.indexOf('rp|')===0 && ids.indexOf(it.piece_key.slice(3)) > -1; });
+      });
+      cb(hasOpen);
+    }).catch(function(){ cb(false); });
+  }).catch(function(){ cb(false); });
+}
+function sendAccountDeleteCode(email, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false } }).then(function(res){
+    if(res.error){ console.error('Supabase account-delete code send error:', res.error); cb && cb(false); return; }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase account-delete code send failed:', e); cb && cb(false); });
+}
+function verifyAccountDeleteCode(email, token, cb){
+  if(!sb){ cb && cb(false); return; }
+  sb.auth.verifyOtp({ email: email.trim(), token: token.trim(), type: 'email' }).then(function(res){
+    if(res.error){ cb && cb(false); return; }
+    cb && cb(true);
+  }).catch(function(e){ console.error('Supabase account-delete code verify failed:', e); cb && cb(false); });
+}
+function performAccountDeletion(cb){
+  if(!sb || !S.authUser){ cb && cb(false); return; }
+  var now = new Date();
+  var restoreBy = new Date(now.getTime() + 30*24*60*60*1000);
+  var patch = {
+    deleted_at: now.toISOString(),
+    restore_available_until: restoreBy.toISOString(),
+    instagram: null, tiktok: null, snapchat: null, social_consent_at: null
+  };
+  sb.from('designer_applications').update(patch).eq('user_id', S.authUser.id).then(function(res){
+    if(res && res.error){ console.error('Supabase account-deletion update failed:', res.error); cb && cb(false); return; }
+    sb.from('designer_products').update({ status:'hidden', hidden_at: now.toISOString() }).eq('designer_user_id', S.authUser.id).then(function(){
+      invalidateMyPublicProducts();
+      S.designerApp = Object.assign({}, S.designerApp, patch);
+      cb && cb(true);
+    }).catch(function(){ cb && cb(true); });
+  }).catch(function(e){ console.error('Supabase account-deletion failed:', e); cb && cb(false); });
+}
+function renderRestoreAccount(){
+  var app = S.designerApp || {};
+  document.getElementById('raEyebrow').textContent = t('raEyebrow');
+  document.getElementById('raTitle').textContent = t('raTitle');
+  document.getElementById('raSub').textContent = t('raSub');
+  document.getElementById('raRestoreBtn').textContent = t('raRestoreBtn');
+  var until = app.restore_available_until ? new Date(app.restore_available_until).toLocaleDateString(li===1?'ar-SA':'en-US') : '';
+  document.getElementById('raNote').textContent = (li===1?'يمكن الاستعادة حتى ':'Restorable until ') + until + '.';
+  document.getElementById('raRestoreBtn').onclick = function(){
+    if(!sb || !S.authUser) return;
+    sb.from('designer_applications').update({ deleted_at:null, restore_available_until:null }).eq('user_id', S.authUser.id).then(function(res){
+      if(res && res.error){ console.error('Supabase restore-account failed:', res.error); return; }
+      S.designerApp = Object.assign({}, S.designerApp, { deleted_at:null, restore_available_until:null });
+      go('myprofile');
+    }).catch(function(e){ console.error('Supabase restore-account failed:', e); });
+  };
+}
+function renderMyOrders(){
+  document.getElementById('moEyebrow').textContent = li===1?'حسابي':'My account';
+  document.getElementById('moTitle').textContent = t('myOrdersTitle');
+  document.getElementById('moSub').textContent = t('myOrdersSub');
+  var loadingEl = document.getElementById('moLoading'), emptyEl = document.getElementById('moEmpty'), listEl = document.getElementById('moList');
+  loadingEl.textContent = t('myOrdersLoading');
+  emptyEl.textContent = t('myOrdersEmpty');
+
+  if(S.myOrders === null && !S.myOrdersLoading){
+    if(!sb || !S.authUser){ S.myOrders = []; }
+    else {
+      S.myOrdersLoading = true;
+      loadingEl.hidden = false; emptyEl.hidden = true; listEl.innerHTML = '';
+      sb.from('orders').select('*').eq('user_id', S.authUser.id).order('created_at',{ascending:false}).then(function(res){
+        S.myOrdersLoading = false;
+        S.myOrders = (res && res.data) || [];
+        if(S.screen === 'myorders') renderMyOrders();
+      }).catch(function(e){
+        console.error('fetch my orders failed', e);
+        S.myOrdersLoading = false; S.myOrders = [];
+        if(S.screen === 'myorders') renderMyOrders();
+      });
+      return;
+    }
+  }
+  if(S.myOrdersLoading){ loadingEl.hidden = false; emptyEl.hidden = true; listEl.innerHTML = ''; return; }
+  loadingEl.hidden = true;
+
+  var orders = S.myOrders || [];
+  emptyEl.hidden = orders.length > 0;
+  listEl.innerHTML = orders.map(function(o){
+    var itemCount = (o.items && o.items.length) || 0;
+    var open = S.myOrdersOpenId !== null && String(S.myOrdersOpenId) === String(o.id);
+    var curIdx = orderStepIndex(o.status);
+    var stepLabels = [t('otStepReceived'),t('otStepConfirming'),t('otStepPayment'),t('otStepPreparing'),t('otStepOut'),t('otStepDelivered')];
+    return '<div class="ins-card" data-mo-card="'+o.id+'">'+
+      '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap">'+
+        '<div><strong style="font-size:15px">'+t('otOrderNo')+' #'+o.id+'</strong>'+
+        '<div class="lede" style="font-size:12.5px">'+itemCount+' '+t('myOrdersItemCount')+' \u00b7 '+String(o.created_at||'').slice(0,10)+' \u00b7 '+formatSAR(o.subtotal||0)+'</div>'+
+        '<div class="lede" style="font-size:13px; margin-block-start:4px"><strong style="color:var(--gold-ink)">'+stepLabels[curIdx]+'</strong></div></div>'+
+        '<button type="button" class="btn btn-ghost" data-mo-toggle="'+o.id+'" style="min-height:34px; padding:0 14px; font-size:12.5px">'+(open?t('myOrdersHide'):t('myOrdersViewDetails'))+'</button>'+
+      '</div>'+
+      (open ? orderTrackerHtml(o) + orderRatingHtml(o) : '') +
+    '</div>';
+  }).join('');
+
+  listEl.querySelectorAll('[data-mo-toggle]').forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.dataset.moToggle;
+      S.myOrdersOpenId = (String(S.myOrdersOpenId) === id) ? null : id;
+      renderMyOrders();
+    };
+  });
+  orders.forEach(function(o){
+    if(S.myOrdersOpenId !== null && String(S.myOrdersOpenId) === String(o.id)) wireOrderRating(listEl, o);
+  });
+}
 function renderAccount(){
+  document.getElementById('acOrdersTitle').textContent = t('myOrdersTitle');
+  document.getElementById('acOrdersSub').textContent = t('myOrdersSub');
+  document.getElementById('acOrdersBtn').textContent = t('myOrdersViewDetails');
+  document.getElementById('acOrdersBtn').onclick = function(){ go('myorders'); };
   var likeKeys = Object.keys(S.pieceLikes);
   var likesGrid = document.getElementById('acLikesGrid'), likesEmpty = document.getElementById('acLikesEmpty');
   likesGrid.innerHTML = likeKeys.map(function(k){ return pieceCardHtml(k, t('homeCollTag')); }).join('');
@@ -2968,7 +4095,7 @@ function renderCart(){
     authFields.hidden = loggedShopper;
 
     var ccName = document.getElementById('ccNameInput'); ccName.value = S.cartName; ccName.oninput = function(){ S.cartName = ccName.value; clearFieldErrors(['ccNameErr']); };
-    var ccPhone = document.getElementById('ccPhoneInput'); ccPhone.value = S.cartPhone; ccPhone.oninput = function(){ S.cartPhone = ccPhone.value; };
+    var ccPhone = document.getElementById('ccPhoneInput'); ccPhone.value = S.cartPhone; ccPhone.oninput = function(){ S.cartPhone = ccPhone.value; clearFieldErrors(['ccPhoneErr']); };
     var ccCity = document.getElementById('ccCityInput');
     ccCity.innerHTML = CITIES.map(function(c,i){ return '<option value="'+i+'" '+(S.cartCity===i?'selected':'')+'>'+c[li]+'</option>'; }).join('');
     ccCity.onchange = function(){ S.cartCity = Number(ccCity.value); };
@@ -2977,33 +4104,39 @@ function renderCart(){
     var ccPass = document.getElementById('ccPassInput'); if(ccPass){ ccPass.value = S.cartPassword; ccPass.oninput = function(){ S.cartPassword = ccPass.value; }; }
 
     var ccWarn = document.getElementById('ccWarn');
-    ccWarn.hidden = !S.cartError; ccWarn.textContent = S.cartErrorMsg;
+    if(S.cartExistsEmail){ showExistsWarning(ccWarn, S.cartExistsEmail, 'cartWarnExists'); }
+    else { ccWarn.hidden = !S.cartError; ccWarn.textContent = S.cartErrorMsg; }
 
     document.getElementById('ccBackBtn').onclick = function(){ S.cartStep = 'cart'; renderCart(); };
     var placeBtn = document.getElementById('ccPlaceBtn');
     placeBtn.disabled = !!S.cartBusy;
     placeBtn.textContent = S.cartBusy ? t('cartPlacing') : t('cartCheckoutCta');
     placeBtn.onclick = function(){
-      clearFieldErrors(['ccNameErr','ccAddressErr','ccEmailErr']);
+      clearFieldErrors(['ccNameErr','ccAddressErr','ccEmailErr','ccPhoneErr']);
+      S.cartExistsEmail = null;
       var ok = true;
       if(!S.cartName.trim()){ showFieldError('ccNameErr', t('cartWarnFields')); ok = false; }
+      var normalizedPhone = normalizeSaudiPhone(S.cartPhone);
+      if(!S.cartPhone.trim()){ showFieldError('ccPhoneErr', t('ccPhoneRequired')); ok = false; }
+      else if(!normalizedPhone){ showFieldError('ccPhoneErr', t('ccPhoneInvalid')); ok = false; }
       if(!S.cartAddress.trim()){ showFieldError('ccAddressErr', t('cartWarnFields')); ok = false; }
       if(!loggedShopper){
         if(!S.cartEmail.trim()){ showFieldError('ccEmailErr', t('cartWarnNameEmail')); ok = false; }
         else if(S.cartPassword.trim().length < 6){ S.cartError = true; S.cartErrorMsg = t('cartWarnPass'); renderCart(); return; }
       }
       if(!ok){ S.cartError = false; renderCart(); return; }
+      S.cartPhone = normalizedPhone; // store the clean +966… form
       S.cartError = false; S.cartBusy = true; renderCart();
       function afterAuth(){
-        submitOrder().then(function(){
+        submitOrder().then(function(order){
           S.cart = {}; saveLocalJSON('showroom_cart', S.cart); updateCartBadge();
-          S.cartBusy = false; S.cartStep = 'done'; renderCart();
+          S.cartBusy = false; S.cartStep = 'done'; S.lastOrder = order; renderCart();
           window.scrollTo({top:0, behavior:'smooth'});
         });
       }
       if(loggedShopper){ afterAuth(); return; }
       quickSignUpShopper(S.cartName, S.cartEmail, S.cartPassword, function(result){
-        if(result === 'exists'){ S.cartBusy = false; S.cartError = true; S.cartErrorMsg = t('cartWarnExists'); renderCart(); return; }
+        if(result === 'exists'){ S.cartBusy = false; S.cartExistsEmail = S.cartEmail; renderCart(); return; }
         if(result === 'error'){ S.cartBusy = false; S.cartError = true; S.cartErrorMsg = t('cartWarnGeneric'); renderCart(); return; }
         afterAuth();
       });
@@ -3011,6 +4144,19 @@ function renderCart(){
   }
 
   if(S.cartStep === 'done'){
+    var orderNoEl = document.getElementById('cartDoneOrderNo');
+    var trackerEl = document.getElementById('cartDoneTracker');
+    if(S.lastOrder){
+      orderNoEl.hidden = false;
+      orderNoEl.textContent = t('otOrderNo') + ': #' + S.lastOrder.id;
+      trackerEl.innerHTML = orderTrackerHtml(S.lastOrder);
+    } else {
+      orderNoEl.hidden = true;
+      trackerEl.innerHTML = '';
+    }
+    var ordersBtn = document.getElementById('cartDoneOrdersBtn');
+    ordersBtn.textContent = t('myOrdersTitle');
+    ordersBtn.onclick = function(){ go('myorders'); };
     document.getElementById('cartDoneBackBtn').onclick = function(){ S.cartStep = 'cart'; go('designers'); };
   }
 }
@@ -3151,16 +4297,20 @@ function advanceRealRequestStatus(id, newStatus, cb){
 }
 /* ---------------- "coming soon" teaser: AI Atelier + the Salon ---------------- */
 function renderComingSoon(){
-  document.getElementById('csEyebrowEl').textContent = t('csEyebrow');
-  document.getElementById('csTitleEl').textContent = t('csTitle');
-  document.getElementById('csSubEl').textContent = t('csSub');
+  /* C2: the Salon has its own exact coming-soon copy (appendix); every
+     other entry point (AI Atelier) keeps the combined teaser. */
+  var isSalon = S.csFeature === 'salon';
+  document.getElementById('csEyebrowEl').textContent = isSalon ? t('csEyebrowSalon') : t('csEyebrow');
+  document.getElementById('csTitleEl').textContent = isSalon ? t('csTitleSalon') : t('csTitle');
+  document.getElementById('csSubEl').textContent = isSalon ? t('csSubSalon') : t('csSub');
   var img = document.getElementById('csHeroImg');
   img.src = photo(PH.hoop, 1600, 900);
-  img.alt = t('csTitle');
-  document.getElementById('csBoxTitleEl').textContent = t('csBoxTitle');
-  document.getElementById('csBoxSubEl').textContent = t('csBoxSub');
-  document.getElementById('csBackBtn').textContent = t('csBack');
-  document.getElementById('csBackBtn').onclick = function(){ go('home'); };
+  img.alt = isSalon ? t('csTitleSalon') : t('csTitle');
+  document.getElementById('csBoxTitleEl').textContent = isSalon ? t('csBoxTitleSalon') : t('csBoxTitle');
+  document.getElementById('csBoxSubEl').textContent = isSalon ? t('csBoxSubSalon') : t('csBoxSub');
+  var csBackTarget = S.csBackTarget || 'home';
+  document.getElementById('csBackBtn').textContent = csBackTarget === 'profile' ? t('csBackDesigner') : t('csBack');
+  document.getElementById('csBackBtn').onclick = function(){ go(csBackTarget); };
   renderInterestBox();
 }
 /* Seamless "I'm interested": logged out → the usual register gate, then
@@ -3176,7 +4326,7 @@ function renderInterestBox(){
     return;
   }
   done.hidden = true; btn.hidden = false;
-  btn.textContent = t('csInterestBtn');
+  btn.textContent = S.csFeature === 'salon' ? t('csInterestBtnSalon') : t('csInterestBtn');
   btn.disabled = !!S.interestBusy;
   btn.onclick = function(){ requireAuth(submitInterest); };
   if(S.loggedIn && S.authUser && !S.interestChecked){
@@ -3191,7 +4341,7 @@ function submitInterest(){
   if(!sb || !S.authUser) return;
   S.interestBusy = true; renderInterestBox();
   sb.from('interest_signals').upsert(
-    { user_id:S.authUser.id, email:S.authUser.email, feature:'ai_atelier_salon' },
+    { user_id:S.authUser.id, email:S.authUser.email, feature: S.csFeature || 'ai_atelier_salon' },
     { onConflict:'user_id,feature' }
   ).then(function(res){
     S.interestBusy = false;
@@ -3202,7 +4352,7 @@ function submitInterest(){
 }
 function fetchMyInterest(cb){
   if(!sb || !S.authUser){ cb(false); return; }
-  sb.from('interest_signals').select('id').eq('user_id', S.authUser.id).eq('feature','ai_atelier_salon').limit(1)
+  sb.from('interest_signals').select('id').eq('user_id', S.authUser.id).eq('feature', S.csFeature || 'ai_atelier_salon').limit(1)
     .then(function(res){ cb(!!(res && res.data && res.data.length)); })
     .catch(function(e){ console.error('Supabase fetch interest failed:', e); cb(false); });
 }
@@ -3241,7 +4391,7 @@ function renderAdmin(){
   document.getElementById('adNewAdminPhoneLbl').textContent = t('adminNewPhoneLbl');
   document.getElementById('adAdminAddBtn').textContent = t('adminAddBtn');
   document.getElementById('adAdminAddBtn').onclick = addAdminUser;
-  ['ViewApps','ApproveApps','ViewRequests','ViewOrders','ViewInterest','ManageAdmins'].forEach(function(key){
+  ['ViewApps','ApproveApps','ViewRequests','ViewOrders','ViewInterest','ManageAdmins','ManageOrders'].forEach(function(key){
     var lbl = document.getElementById('adNewCap'+key+'Lbl');
     if(lbl) lbl.textContent = t('cap'+key);
   });
@@ -3335,16 +4485,57 @@ function renderAdminReqs(rows){
     );
   }).join('');
 }
+function advanceOrderStatus(id, newStatus, extra){
+  if(!sb) return;
+  var payload = Object.assign({ status: newStatus }, extra || {});
+  var col = orderStepDateCol(newStatus);
+  if(col && !payload[col]) payload[col] = new Date().toISOString();
+  sb.from('orders').update(payload).eq('id', id).then(function(res){
+    if(res && res.error){ console.error('advance order status failed', res.error); return; }
+    sb.from('orders').select('*').order('created_at',{ascending:false}).then(function(res2){
+      renderAdminOrders((res2 && res2.data) || []);
+    }).catch(function(e){ console.error('admin re-fetch orders failed', e); });
+  }).catch(function(e){ console.error('advance order status failed', e); });
+}
 function renderAdminOrders(rows){
   var list = document.getElementById('adOrdList');
   if(!rows.length){ list.innerHTML = t('adminNoRows'); return; }
+  var canManage = hasAdminCap('manage_orders');
+  var stepLabels = [t('otStepReceived'),t('otStepConfirming'),t('otStepPayment'),t('otStepPreparing'),t('otStepOut'),t('otStepDelivered')];
   list.innerHTML = rows.map(function(r){
     var itemCount = (r.items && r.items.length) || 0;
+    var manageHtml = '';
+    if(canManage){
+      manageHtml = '<div data-ord-manage="'+r.id+'" style="flex:1 1 100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-block-start:10px; padding-top:10px; border-top:1px solid var(--line)">'+
+        '<select data-ord-status style="min-height:34px; font-size:12.5px">'+ORDER_STEP_KEYS.map(function(k,i){ return '<option value="'+k+'" '+(r.status===k?'selected':'')+'>'+stepLabels[i]+'</option>'; }).join('')+'</select>'+
+        '<input type="text" data-ord-courier placeholder="'+(li===1?'شركة الشحن':'Courier')+'" value="'+(r.courier_name||'')+'" style="min-height:34px; font-size:12.5px; width:120px">'+
+        '<input type="text" data-ord-track placeholder="'+t('otTracking')+'" value="'+(r.tracking_number||'')+'" style="min-height:34px; font-size:12.5px; width:140px">'+
+        '<input type="date" data-ord-expected value="'+(r.expected_delivery_date||'')+'" style="min-height:34px; font-size:12.5px">'+
+        '<button type="button" class="btn btn-gold" data-ord-save="'+r.id+'" style="min-height:34px; padding:0 14px; font-size:12.5px">'+(li===1?'حفظ':'Save')+'</button>'+
+      '</div>';
+    }
     return adminRow(
-      '<strong style="font-size:14px">'+(r.shipping_name||'—')+'</strong><div class="lede" style="font-size:12.5px">'+itemCount+' item(s) \u00b7 '+(r.shipping_city||'')+'</div>',
+      '<strong style="font-size:14px">'+(r.shipping_name||'—')+'</strong><div class="lede" style="font-size:12.5px">#'+r.id+' \u00b7 '+itemCount+' item(s) \u00b7 '+(r.shipping_city||'')+'</div>',
       '<strong style="font-size:13.5px">'+formatSAR(r.subtotal||0)+'</strong><span class="badge" style="font-size:11.5px">'+(r.status||'')+'</span>'
-    );
+    ) + manageHtml;
   }).join('');
+  if(canManage){
+    list.querySelectorAll('[data-ord-save]').forEach(function(btn){
+      btn.onclick = function(){
+        var id = btn.dataset.ordSave;
+        var box = list.querySelector('[data-ord-manage="'+id+'"]');
+        var newStatus = box.querySelector('[data-ord-status]').value;
+        var courier = box.querySelector('[data-ord-courier]').value.trim();
+        var tracking = box.querySelector('[data-ord-track]').value.trim();
+        var expected = box.querySelector('[data-ord-expected]').value;
+        advanceOrderStatus(id, newStatus, {
+          courier_name: courier || null,
+          tracking_number: tracking || null,
+          expected_delivery_date: expected || null
+        });
+      };
+    });
+  }
 }
 function renderAdminInterest(rows){
   var list = document.getElementById('adIntList');
@@ -3358,7 +4549,7 @@ function renderAdminInterest(rows){
    delegation). Only visible/loadable when hasAdminCap('manage_admins')
    is true — enforced again at the database by admin_users' own RLS
    policies, which check that exact same capability. ---- */
-var ADMIN_CAP_FIELDS = ['can_view_apps','can_approve_apps','can_view_requests','can_view_orders','can_view_interest','can_manage_admins'];
+var ADMIN_CAP_FIELDS = ['can_view_apps','can_approve_apps','can_view_requests','can_view_orders','can_view_interest','can_manage_admins','can_manage_orders'];
 function fetchAdminUsersList(){
   sb.from('admin_users').select('*').order('created_at',{ascending:false}).then(function(res){
     S.adminUsers = (res && res.data) || [];
@@ -3376,7 +4567,8 @@ function renderAdminUsersList(rows){
     }
     var caps = capBox('can_view_apps','capViewApps') + capBox('can_approve_apps','capApproveApps') +
       capBox('can_view_requests','capViewRequests') + capBox('can_view_orders','capViewOrders') +
-      capBox('can_view_interest','capViewInterest') + capBox('can_manage_admins','capManageAdmins');
+      capBox('can_view_interest','capViewInterest') + capBox('can_manage_admins','capManageAdmins') +
+      capBox('can_manage_orders','capManageOrders');
     var statusLabel = r.active ? t('adminActiveLabel') : t('adminInactiveLabel');
     return '<div class="admin-user-row" data-row-id="'+r.id+'" style="background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:10px">'+
       '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between">'+
@@ -3433,6 +4625,7 @@ function addAdminUser(){
     can_view_orders: !!document.getElementById('adNewCapViewOrders').checked,
     can_view_interest: !!document.getElementById('adNewCapViewInterest').checked,
     can_manage_admins: !!document.getElementById('adNewCapManageAdmins').checked,
+    can_manage_orders: !!document.getElementById('adNewCapManageOrders').checked,
     active: true,
     added_by: (S.authUser && S.authUser.email) || null
   };
@@ -3452,6 +4645,7 @@ function addAdminUser(){
     document.getElementById('adNewCapViewOrders').checked = true;
     document.getElementById('adNewCapViewInterest').checked = true;
     document.getElementById('adNewCapManageAdmins').checked = false;
+    document.getElementById('adNewCapManageOrders').checked = false;
     fetchAdminUsersList();
   }).catch(function(e){ console.error('admin insert admin_users failed', e); msg.textContent = ''; });
 }
@@ -3466,43 +4660,26 @@ function saveMyTasksDone(tasksDone){
 function submitDesignerApplication(){
   if(!sb) return Promise.resolve();
   var cityName = CITIES[S.jn.city] ? CITIES[S.jn.city][0] : null;
-  var photos = S.jn.photos.slice();
-  function insertRow(photoUrls){
-    return sb.from('designer_applications').insert({
-      name: S.jn.name || null,
-      email: S.jn.email || null,
-      phone: S.jn.phone || null,
-      city: cityName,
-      years_experience: S.jn.years || null,
-      specialty: S.jn.spec || null,
-      portfolio_link: S.jn.link || null,
-      about: S.jn.about || null,
-      photos: photoUrls && photoUrls.length ? photoUrls : null,
-      user_id: (S.authUser && S.authUser.id) || null,
-      lang: li===1?'ar':'en',
-      status: 'pending_review'
-    }).then(function(res){
-      if(res && res.error) console.error('Supabase insert error (designer_applications):', res.error);
-    }).catch(function(e){ console.error('Supabase insert failed (designer_applications):', e); });
-  }
-  if(!photos.length){ return insertRow([]); }
-  // Upload every photo or PDF to Storage first; one failed file never blocks the rest
-  // or the application itself — whatever succeeds is attached, failures are only logged.
-  var folder = 'app-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
-  return Promise.allSettled(photos.map(function(file, i){
-    var ext = (file.name && file.name.includes('.')) ? file.name.split('.').pop().slice(0,5) : (file.type==='application/pdf' ? 'pdf' : 'jpg');
-    var path = folder + '/' + i + '.' + ext;
-    return sb.storage.from('designer-photos').upload(path, file, {contentType: file.type || 'image/jpeg'})
-      .then(function(res){
-        if(res.error) throw res.error;
-        return sb.storage.from('designer-photos').getPublicUrl(path).data.publicUrl;
-      });
-  })).then(function(results){
-    var urls = results.filter(function(r){ return r.status==='fulfilled'; }).map(function(r){ return r.value; });
-    var failed = results.length - urls.length;
-    if(failed) console.error('Supabase storage upload failed for', failed, 'of', results.length, 'photo(s)');
-    return insertRow(urls);
-  });
+  // D1: no photo upload any more — her pieces come from the Instagram link
+  // collected (and consented to) in the "Connect your Instagram" step.
+  return sb.from('designer_applications').insert({
+    name: S.jn.name || null,
+    email: S.jn.email || null,
+    phone: S.jn.phone || null,
+    city: cityName,
+    years_experience: S.jn.years || null,
+    specialty: S.jn.spec || null,
+    about: S.jn.about || null,
+    instagram: S.jn.instagram || null,
+    tiktok: S.jn.tiktok || null,
+    snapchat: S.jn.snapchat || null,
+    social_consent_at: S.jn.socialConsentAt || null,
+    user_id: (S.authUser && S.authUser.id) || null,
+    lang: li===1?'ar':'en',
+    status: 'pending_review'
+  }).then(function(res){
+    if(res && res.error) console.error('Supabase insert error (designer_applications):', res.error);
+  }).catch(function(e){ console.error('Supabase insert failed (designer_applications):', e); });
 }
 function renderStart(){
   document.getElementById('stEyebrow').textContent = t('stEyebrow');
@@ -3601,7 +4778,7 @@ function renderStart(){
       signUpShopper(function(err){
         if(err === 'exists'){
           btn.disabled = false; btn.textContent = t('stNext');
-          warn.hidden = false; warn.textContent = t('stWarnExists');
+          showExistsWarning(warn, S.stEmail, 'stWarnExists');
           return;
         }
         if(err){ warn.hidden = false; warn.textContent = t('stWarnGeneric'); }
@@ -3633,64 +4810,16 @@ function renderStart(){
   }
 }
 
-/* ---------------- designer photo upload (merchant onboarding) ---------------- */
-var JN_MAX_PHOTOS = 8, JN_MAX_BYTES = 20*1024*1024;
-function isJnAcceptedFile(f){ return /^image\//.test(f.type) || f.type === 'application/pdf'; }
-function addJnPhotos(fileList){
-  var warnEl = document.getElementById('jnPhotoWarn');
-  var warnings = [];
-  for(var i=0; i<fileList.length; i++){
-    var f = fileList[i];
-    if(S.jn.photos.length >= JN_MAX_PHOTOS){ warnings.push(t('jnPhotosMax')); break; }
-    if(!isJnAcceptedFile(f)){ warnings.push(f.name+' '+t('jnPhotosNotImg')); continue; }
-    if(f.size > JN_MAX_BYTES){ warnings.push(f.name+' '+t('jnPhotosTooBig')); continue; }
-    S.jn.photos.push(f);
-  }
-  if(warnEl){
-    if(warnings.length){ warnEl.hidden=false; warnEl.textContent = warnings.join(' · '); }
-    else { warnEl.hidden=true; warnEl.textContent=''; }
-  }
-  renderJnThumbs();
-}
-function renderJnThumbs(){
-  var box = document.getElementById('jnThumbs');
-  var label = document.getElementById('jnUploadBtnLabel');
-  if(!box) return;
-  box.innerHTML = S.jn.photos.map(function(f, i){
-    var isPdf = f.type === 'application/pdf';
-    var body;
-    if(isPdf){
-      body = '<div class="upload-thumb-pdf"><span class="pdf-badge">PDF</span><span class="pdf-name">'+escapeHtml(f.name||'')+'</span></div>';
-    } else {
-      var url; try{ url = URL.createObjectURL(f); }catch(e){ url=''; }
-      body = '<img src="'+url+'" alt="">';
-    }
-    return '<div class="upload-thumb'+(isPdf?' is-pdf':'')+'">'+body+'<button type="button" data-i="'+i+'" aria-label="'+t('jnPhotosRemove')+'">×</button></div>';
-  }).join('');
-  box.querySelectorAll('button[data-i]').forEach(function(b){
-    b.onclick = function(){ S.jn.photos.splice(Number(b.dataset.i), 1); renderJnThumbs(); };
-  });
-  if(label) label.textContent = S.jn.photos.length ? (S.jn.photos.length+' '+t('jnPhotosCount')+' · '+t('jnPhotosMore')) : t('jnPhotosBtn');
-}
-function wireJnPhotoUpload(){
-  var zone = document.getElementById('jnDropzone');
-  var input = document.getElementById('jnPhotoInput');
-  if(!zone || !input) return;
-  renderJnThumbs();
-  zone.addEventListener('click', function(){ input.click(); });
-  zone.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); input.click(); } });
-  input.addEventListener('change', function(){ addJnPhotos(input.files); input.value=''; });
-  ['dragover','dragenter'].forEach(function(ev){ zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.add('drag'); }); });
-  ['dragleave','drop'].forEach(function(ev){ zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.remove('drag'); }); });
-  zone.addEventListener('drop', function(e){ if(e.dataTransfer && e.dataTransfer.files) addJnPhotos(e.dataTransfer.files); });
-}
+/* Photo upload at onboarding was removed for phase one (D1) — a real
+   designer's abayas come from her connected Instagram, not an upload, so
+   there's nothing to drag/drop/choose here any more. */
 
 /* ---------------- render: apply-as-a-designer wizard (merchant onboarding) ---------------- */
 function renderJoin(){
   document.getElementById('jnEyebrow').textContent = t('jnEyebrow');
   document.getElementById('jnTitle').textContent = t('jnTitle');
   document.getElementById('jnSub').textContent = t('jnSub');
-  var steps = [t('jnStep1'), t('jnStepConfirm'), t('jnStep4')];
+  var steps = [t('jnStep1'), t('jnStepSocial'), t('jnStepConfirm'), t('jnStep4')];
   if(!S.jnDone && S.jnStep>0) stepper('jnStepper', steps, S.jnStep-1);
   else document.getElementById('jnStepper').innerHTML = '';
 
@@ -3730,17 +4859,7 @@ function renderJoin(){
         '<label class="field">'+optLbl('jnSpecL')+'<input type="text" id="jnSpec"></label>'+
         '<label class="field">'+reqLbl('jnPassL')+'<input type="password" id="jnPassInput" autocomplete="new-password">'+fieldErrorHtml('jnPassErr')+'</label>'+
       '</div>'+
-      '<label class="field">'+optLbl('jnLinkL')+'<input type="text" id="jnLink" placeholder="'+t('jnLinkPh')+'"></label>'+
       '<label class="field">'+optLbl('jnAboutL')+'<textarea id="jnAbout" rows="4" placeholder="'+t('jnAboutPh')+'"></textarea></label>'+
-      '<div class="field"><span>'+t('jnPhotosL')+' <span class="opt-tag">'+t('optionalTag')+'</span></span>'+
-        '<div class="upload-zone" id="jnDropzone" tabindex="0" role="button" aria-label="'+t('jnPhotosBtn')+'">'+
-          '<strong id="jnUploadBtnLabel">'+t('jnPhotosBtn')+'</strong>'+
-          '<span class="hint">'+t('jnPhotosHint')+'</span>'+
-          '<input type="file" id="jnPhotoInput" accept="image/png,image/jpeg,image/webp,application/pdf" multiple style="display:none">'+
-        '</div>'+
-        '<div class="upload-thumbs" id="jnThumbs"></div>'+
-        '<span class="upload-warn" id="jnPhotoWarn" hidden></span>'+
-      '</div>'+
       '<span class="lede" id="jnStep1Warn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
       '<div class="wiz-actions"><span></span><button type="button" class="btn btn-gold" id="jnNextBtn">'+t('stNext')+'</button></div>';
     document.getElementById('jnName').value = S.jn.name;
@@ -3750,9 +4869,7 @@ function renderJoin(){
     document.getElementById('jnYears').value = S.jn.years;
     document.getElementById('jnSpec').value = S.jn.spec;
     document.getElementById('jnPassInput').value = S.jn.password;
-    document.getElementById('jnLink').value = S.jn.link;
     document.getElementById('jnAbout').value = S.jn.about;
-    wireJnPhotoUpload();
     document.getElementById('jnNextBtn').onclick = function(){
       var name = document.getElementById('jnName').value;
       var email = document.getElementById('jnEmail').value;
@@ -3770,18 +4887,50 @@ function renderJoin(){
       S.jn.city = Number(document.getElementById('jnCity').value);
       S.jn.years = document.getElementById('jnYears').value;
       S.jn.spec = document.getElementById('jnSpec').value;
-      S.jn.link = document.getElementById('jnLink').value;
       S.jn.about = document.getElementById('jnAbout').value;
-      var btn = document.getElementById('jnNextBtn');
-      btn.disabled = true; btn.textContent = t('jnCreating');
-      sendDesignerEmailCode(email, function(sent){
-        btn.disabled = false; btn.textContent = t('stNext');
-        if(!sent){ warn.hidden = false; warn.textContent = t('jnWarnExists'); return; }
-        S.jnCodeJustResent = false;
-        S.jnStep=2; renderJoin();
-      });
+      S.jnStep=2; renderJoin();
     };
   } else if(S.jnStep===2){
+    /* D1: "Connect your Instagram" — her pieces come straight from her
+       social media, so there's nothing to upload here; just the link and
+       her timestamped consent to use it. Exact appendix wording. */
+    card.innerHTML =
+      '<h2 style="font-size:19px">'+t('jnSocialHeading')+'</h2>'+
+      '<p class="lede" style="font-size:14px">'+t('jnSocialText')+'</p>'+
+      '<label class="field">'+reqLbl('jnInstagramL')+'<input type="text" id="jnInstagram" placeholder="https://instagram.com/yourstudio" autocomplete="off"></label>'+
+      '<div class="wiz-grid2">'+
+        '<label class="field">'+optLbl('jnTiktokL')+'<input type="text" id="jnTiktok" placeholder="https://tiktok.com/@yourstudio"></label>'+
+        '<label class="field">'+optLbl('jnSnapchatL')+'<input type="text" id="jnSnapchat" placeholder="https://snapchat.com/add/yourstudio"></label>'+
+      '</div>'+
+      '<label class="check-row"><input type="checkbox" id="jnSocialConsent"><span>'+t('jnSocialConsentL')+'</span></label>'+
+      '<span class="lede" style="font-size:12.5px">'+t('jnSocialNextNote')+'</span>'+
+      '<span class="lede" id="jnSocialWarn" style="font-size:12.5px; color:var(--mark)" hidden></span>'+
+      '<div class="wiz-actions"><button type="button" class="btn btn-ghost" id="jnBackBtn">'+t('stBack')+'</button><button type="button" class="btn btn-gold" id="jnNextBtn">'+t('jnSocialCta')+'</button></div>';
+    document.getElementById('jnInstagram').value = S.jn.instagram;
+    document.getElementById('jnTiktok').value = S.jn.tiktok;
+    document.getElementById('jnSnapchat').value = S.jn.snapchat;
+    document.getElementById('jnSocialConsent').checked = S.jn.socialConsent;
+    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=1; renderJoin(); };
+    document.getElementById('jnNextBtn').onclick = function(){
+      var ig = document.getElementById('jnInstagram').value.trim();
+      var tt = document.getElementById('jnTiktok').value.trim();
+      var sc = document.getElementById('jnSnapchat').value.trim();
+      var consent = document.getElementById('jnSocialConsent').checked;
+      var warn = document.getElementById('jnSocialWarn');
+      if(!ig || !consent){ warn.hidden = false; warn.textContent = t('jnSocialWarnRequired'); return; }
+      warn.hidden = true;
+      S.jn.instagram = ig; S.jn.tiktok = tt; S.jn.snapchat = sc;
+      S.jn.socialConsent = true; S.jn.socialConsentAt = new Date().toISOString();
+      var btn = document.getElementById('jnNextBtn');
+      btn.disabled = true; btn.textContent = t('jnCreating');
+      sendDesignerEmailCode(S.jn.email, function(sent){
+        btn.disabled = false; btn.textContent = t('jnSocialCta');
+        if(!sent){ showExistsWarning(warn, S.jn.email, 'jnWarnExists'); return; }
+        S.jnCodeJustResent = false;
+        S.jnStep=3; renderJoin();
+      });
+    };
+  } else if(S.jnStep===3){
     card.innerHTML =
       '<p class="lede">'+t('jnCodeSentTo')+' <strong>'+escapeHtml(S.jn.email)+'</strong></p>'+
       '<label class="field">'+reqLbl('jnCodeL')+'<input type="text" inputmode="numeric" maxlength="6" id="jnCodeInput" autocomplete="one-time-code" style="letter-spacing:.3em; font-size:18px"></label>'+
@@ -3794,7 +4943,7 @@ function renderJoin(){
           '<button type="button" class="btn btn-gold" id="jnConfirmBtn">'+t('jnConfirmBtn')+'</button>'+
         '</span>'+
       '</div>';
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=1; renderJoin(); };
+    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=2; renderJoin(); };
     document.getElementById('jnResendBtn').onclick = function(){
       var btn = document.getElementById('jnResendBtn'); btn.disabled = true;
       sendDesignerEmailCode(S.jn.email, function(sent){
@@ -3814,7 +4963,7 @@ function renderJoin(){
         if(!okCode){ warn.hidden = false; warn.textContent = t('jnCodeWrong'); return; }
         warn.hidden = true;
         S.jnEmailLocked = S.jn.email;
-        S.jnStep = 3; renderJoin();
+        S.jnStep = 4; renderJoin();
       });
     };
   } else {
@@ -3830,16 +4979,15 @@ function renderJoin(){
         '<label class="field">'+optLbl('jnYearsL')+'<input type="number" min="0" id="jrYears"></label>'+
         '<label class="field">'+optLbl('jnSpecL')+'<input type="text" id="jrSpec"></label>'+
       '</div>'+
-      '<label class="field">'+optLbl('jnLinkL')+'<input type="text" id="jrLink"></label>'+
       '<label class="field">'+optLbl('jnAboutL')+'<textarea id="jrAbout" rows="4"></textarea></label>'+
-      '<div class="field"><span>'+t('jnPhotosL')+' <span class="opt-tag">'+t('optionalTag')+'</span></span>'+
-        '<div class="upload-zone" id="jnDropzone" tabindex="0" role="button" aria-label="'+t('jnPhotosBtn')+'">'+
-          '<strong id="jnUploadBtnLabel">'+t('jnPhotosBtn')+'</strong>'+
-          '<span class="hint">'+t('jnPhotosHint')+'</span>'+
-          '<input type="file" id="jnPhotoInput" accept="image/png,image/jpeg,image/webp,application/pdf" multiple style="display:none">'+
+      '<div class="ins-card" style="padding:14px 16px; gap:4px">'+
+        '<div style="display:flex; justify-content:space-between; align-items:center">'+
+          '<strong style="font-size:13.5px">'+t('jnSocialSummaryTitle')+'</strong>'+
+          '<button type="button" class="join-link" id="jrSocialChangeBtn" style="font-size:12.5px">'+t('jnSocialChange')+'</button>'+
         '</div>'+
-        '<div class="upload-thumbs" id="jnThumbs"></div>'+
-        '<span class="upload-warn" id="jnPhotoWarn" hidden></span>'+
+        '<span class="lede" style="font-size:13px">Instagram: '+escapeHtml(S.jn.instagram||'—')+'</span>'+
+        (S.jn.tiktok ? '<span class="lede" style="font-size:13px">TikTok: '+escapeHtml(S.jn.tiktok)+'</span>' : '')+
+        (S.jn.snapchat ? '<span class="lede" style="font-size:13px">Snapchat: '+escapeHtml(S.jn.snapchat)+'</span>' : '')+
       '</div>'+
       (emailChanged ?
         '<div style="border:1px solid var(--gold); background:var(--gold-soft); padding:14px; display:flex; flex-direction:column; gap:10px">'+
@@ -3857,14 +5005,13 @@ function renderJoin(){
     document.getElementById('jrPhone').value = S.jn.phone;
     document.getElementById('jrYears').value = S.jn.years;
     document.getElementById('jrSpec').value = S.jn.spec;
-    document.getElementById('jrLink').value = S.jn.link;
     document.getElementById('jrAbout').value = S.jn.about;
-    wireJnPhotoUpload();
+    document.getElementById('jrSocialChangeBtn').onclick = function(){ S.jnStep=2; renderJoin(); };
     var chk = document.getElementById('jnTerms'); chk.checked = S.jn.termsAck;
     chk.onchange = function(){ S.jn.termsAck = chk.checked; };
-    ['jrName','jrCity','jrPhone','jrYears','jrSpec','jrLink','jrAbout'].forEach(function(id){
+    ['jrName','jrCity','jrPhone','jrYears','jrSpec','jrAbout'].forEach(function(id){
       var el = document.getElementById(id);
-      var key = {jrName:'name',jrCity:'city',jrPhone:'phone',jrYears:'years',jrSpec:'spec',jrLink:'link',jrAbout:'about'}[id];
+      var key = {jrName:'name',jrCity:'city',jrPhone:'phone',jrYears:'years',jrSpec:'spec',jrAbout:'about'}[id];
       el.addEventListener('input', function(){ S.jn[key] = (key==='city') ? Number(el.value) : el.value; });
       if(id==='jrCity') el.addEventListener('change', function(){ S.jn.city = Number(el.value); });
     });
@@ -3896,7 +5043,7 @@ function renderJoin(){
         });
       };
     }
-    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=2; renderJoin(); };
+    document.getElementById('jnBackBtn').onclick = function(){ S.jnStep=3; renderJoin(); };
     document.getElementById('jnSubmitBtn').onclick = function(){
       var reviewWarn = document.getElementById('jnReviewWarn');
       clearFieldErrors(['jrNameErr','jrEmailErr']);
@@ -3964,11 +5111,11 @@ function renderDlogin(){
   var applyLink = document.getElementById('dlApplyLink');
   if(applyLink) applyLink.onclick = function(){ go('join'); };
   var startLink = document.getElementById('dlStartLink');
-  if(startLink) startLink.onclick = function(){ go('start'); };
+  if(startLink) startLink.onclick = function(){ go('designers'); };
 
   document.querySelectorAll('#qsTabs [data-qsmode]').forEach(function(b){
     b.setAttribute('aria-selected', S.qsMode === b.dataset.qsmode);
-    b.onclick = function(){ S.qsMode = b.dataset.qsmode; renderDlogin(); };
+    b.onclick = function(){ S.qsMode = b.dataset.qsmode; S.qsExistsEmail = null; renderDlogin(); };
   });
   var signinPane = document.getElementById('dlSigninPane'), signupPane = document.getElementById('dlSignupPane');
   signinPane.hidden = S.qsMode !== 'signin';
@@ -3977,7 +5124,10 @@ function renderDlogin(){
   var qsName = document.getElementById('qsNameInput'); if(qsName){ qsName.value = S.qsName; qsName.oninput = function(){ S.qsName = qsName.value; }; }
   var qsEmail = document.getElementById('qsEmailInput'); if(qsEmail){ qsEmail.value = S.qsEmail; qsEmail.oninput = function(){ S.qsEmail = qsEmail.value; }; }
   var qsWarn = document.getElementById('qsWarn');
-  if(qsWarn){ qsWarn.hidden = !S.qsError; qsWarn.textContent = S.qsErrorMsg; }
+  if(qsWarn){
+    if(S.qsExistsEmail) showExistsWarning(qsWarn, S.qsExistsEmail, 'qsWarnExists');
+    else { qsWarn.hidden = !S.qsError; qsWarn.textContent = S.qsErrorMsg; }
+  }
   var qsBtn = document.getElementById('qsCreateBtn');
   if(qsBtn){
     qsBtn.disabled = !!S.qsBusy;
@@ -3986,13 +5136,14 @@ function renderDlogin(){
       var qsPass = document.getElementById('qsPassInput');
       var nameVal = (qsName.value||'').trim(), emailVal = (qsEmail.value||'').trim(), passVal = (qsPass.value||'').trim();
       S.qsName = nameVal; S.qsEmail = emailVal; S.qsPassword = passVal;
+      S.qsExistsEmail = null;
       if(!nameVal || !emailVal){ S.qsError = true; S.qsErrorMsg = t('qsWarnNameEmail'); renderDlogin(); return; }
       if(passVal.length < 6){ S.qsError = true; S.qsErrorMsg = t('qsWarnPass'); renderDlogin(); return; }
       if(!sb){ S.qsError = true; S.qsErrorMsg = t('dlNoBackend'); renderDlogin(); return; }
       S.qsError = false; S.qsBusy = true; renderDlogin();
       quickSignUpShopper(S.qsName, S.qsEmail, S.qsPassword, function(result){
         S.qsBusy = false;
-        if(result === 'exists'){ S.qsError = true; S.qsErrorMsg = t('qsWarnExists'); renderDlogin(); return; }
+        if(result === 'exists'){ S.qsExistsEmail = S.qsEmail; renderDlogin(); return; }
         if(result === 'error'){ S.qsError = true; S.qsErrorMsg = t('qsWarnGeneric'); renderDlogin(); return; }
         go('account');
       });
@@ -4023,7 +5174,7 @@ function renderAll(){
   applyLang();
   applyTheme();
   renderNav();
-  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','cart','comingSoon','admin'].forEach(function(name){
+  ['home','designers','profile','atelier','salon','insights','start','join','dlogin','account','myorders','myprofile','restoreAccount','product','cart','comingSoon','admin'].forEach(function(name){
     var el = document.getElementById('screen-'+name);
     var wasHidden = el.hidden;
     el.hidden = S.screen !== name;
@@ -4039,12 +5190,15 @@ function renderAll(){
   else if(S.screen==='join') renderJoin();
   else if(S.screen==='dlogin') renderDlogin();
   else if(S.screen==='account') renderAccount();
+  else if(S.screen==='myorders') renderMyOrders();
+  else if(S.screen==='myprofile') renderMyProfile();
+  else if(S.screen==='restoreAccount') renderRestoreAccount();
+  else if(S.screen==='product') renderProductDetail();
   else if(S.screen==='cart') renderCart();
   else if(S.screen==='comingSoon') renderComingSoon();
   else if(S.screen==='admin') renderAdmin();
 
   document.getElementById('footLine').textContent = t('footLine');
-  document.getElementById('footStart').textContent = t('footStart');
   document.getElementById('footJoin').textContent = t('footJoin');
   document.getElementById('footBrowse').textContent = t('footBrowse');
   document.querySelectorAll('.foot-links [data-go]').forEach(function(b){ b.onclick = function(){ dataGoHandler(b.dataset.go); }; });
@@ -4109,7 +5263,7 @@ document.querySelectorAll('#themeSeg button').forEach(function(b){
     if(pass.length < 6){ warn.hidden=false; warn.textContent = t('cartWarnPass'); return; }
     warn.hidden = true;
     quickSignUpShopper(name, email, pass, function(result){
-      if(result === 'exists'){ warn.hidden=false; warn.textContent = t('cartWarnExists'); return; }
+      if(result === 'exists'){ showExistsWarning(warn, email, 'cartWarnExists', function(){ overlay.hidden = true; S.pendingGateAction = null; }); return; }
       if(result !== 'ok'){ warn.hidden=false; warn.textContent = t('cartWarnGeneric'); return; }
       overlay.hidden = true;
       var pending = S.pendingGateAction; S.pendingGateAction = null;
